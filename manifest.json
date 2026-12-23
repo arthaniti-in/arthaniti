@@ -1,0 +1,19 @@
+{
+  "name": "ArthaNiti — Policy, 8th CPC, Markets & Exams",
+  "short_name": "ArthaNiti",
+  "description": "6th, 7th & 8th Pay Commission, DA Calculator, Geopolitics, Business News, Competitive Exams & Deals.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFE4D1",
+  "theme_color": "#162A45",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192 512x512 1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
