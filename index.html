@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ArthaNiti — 8th Pay Commission, DA Calculator, Markets & Exam Prep</title>
+  <meta name="description" content="ArthaNiti PWA: 6th, 7th & 8th Pay Commission OM rulings, Pay on Promotion & DA Calculator, Geopolitics GK, Business News & Markets, Competitive Exams, and Budget Deals." />
+  <meta name="theme-color" content="#162A45" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ArthaNiti",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "8th Pay Commission DA tables, Pay on Promotion & DA Calculators, Geopolitics GK, Market Tracker & Exam Prep PWA."
+  }
+  </script>
+
+  <style>
+    :root {
+      --navy: #162A45;
+      --navy-dark: #0F1E33;
+      --saffron: #F59E0B;
+      --green: #10B981;
+      --red: #DC2626;
+      --peach: #FFE4D1;
+      --yellow: #FFF5C2;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #F1F5F9;
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--white);
+      min-height: 100vh;
+      box-shadow: 0 0 24px rgba(15, 30, 51, 0.12);
+      padding-bottom: 24px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      object-fit: cover;
+      background: var(--navy-dark);
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.2px; line-height: 1.1; }
+    .brand p { font-size: 11px; color: #CBD5E1; margin-top: 2px; }
+    .header-actions { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+    .btn-install {
+      background: var(--saffron);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-feedback {
+      background: #FFF7D6;
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Breaking Bar */
+    .ticker-bar {
+      background: #B91C1C;
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-block;
+      animation: marquee 24s linear infinite;
+    }
+    .ticker-bar:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Quick Jump Bar */
+    .quick-bar {
+      background: #F8FAFC;
+      padding: 8px 10px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .quick-bar::-webkit-scrollbar { display: none; }
+    .pill {
+      border: 1px solid #CBD5E1;
+      background: var(--white);
+      color: var(--navy);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* Alternating Sections */
+    .sec { padding: 10px; }
+    .sec-peach { background: var(--peach); }
+    .sec-yellow { background: var(--yellow); }
+    .sec-head {
+      background: var(--navy);
+      color: var(--white);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 9px;
+      padding: 9px;
+      border: 1px solid rgba(22, 42, 69, 0.1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .right-box {
+      background: var(--white);
+      border-radius: 9px;
+      padding: 8px;
+      border: 1px solid rgba(22, 42, 69, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .right-box-green { background: #ECFDF5; border-color: #A7F3D0; }
+    .small-muted { font-size: 11px; color: var(--muted); }
+    .bold-title { font-size: 12.5px; font-weight: 800; color: var(--navy); }
+    .search-inp {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      margin: 6px 0;
+      outline: none;
+    }
+    .pinned-om {
+      background: #F8FAFC;
+      border-left: 3px solid var(--red);
+      padding: 6px 7px;
+      border-radius: 5px;
+      font-size: 11.5px;
+    }
+    .action-btn {
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .flip-tile {
+      background: #EFF6FF;
+      border: 1.5px solid #93C5FD;
+      border-radius: 7px;
+      padding: 7px;
+      cursor: pointer;
+    }
+    .flip-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #1D4ED8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .dots { display: flex; justify-content: center; gap: 4px; margin-top: 5px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #CBD5E1; }
+    .dot.active { background: var(--navy); }
+
+    /* Country Chips */
+    .country-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .c-btn {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      padding: 5px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .c-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+    .c-btn.full { grid-column: span 2; }
+
+    /* Market & Personal Log */
+    .mkt-strip {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 7px;
+      border: 1px solid rgba(22,42,69,0.1);
+      cursor: pointer;
+    }
+    .mkt-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; color: var(--navy); margin-bottom: 3px; }
+    .mkt-line { font-size: 11.5px; font-weight: 700; color: var(--text); }
+    .up { color: #059669; }
+    .dn { color: #DC2626; }
+    .red-pill {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 999px;
+      margin: 4px 0 6px;
+      line-height: 1.25;
+    }
+    table.log-tbl { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+    table.log-tbl th { text-align: left; border-bottom: 1px solid #CBD5E1; padding: 3px 2px; color: var(--muted); }
+    table.log-tbl td { padding: 4px 2px; border-bottom: 1px solid #F1F5F9; font-weight: 600; vertical-align: top; }
+    .log-date { display: block; font-size: 9px; color: #64748B; font-weight: 500; }
+    .st-bought { color: #059669; font-weight: 800; }
+    .st-sold { color: #DC2626; font-weight: 800; }
+    .disc-note { font-size: 9.5px; color: #991B1B; margin-top: 5px; line-height: 1.3; }
+
+    /* Exams & Store Blank Slots */
+    .exam-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 6px; }
+    .ex-mini { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 5px; font-size: 10.5px; }
+    .trick-box { background: #FEFCE8; border: 1px solid #FDE047; border-radius: 6px; padding: 6px; font-size: 11px; }
+    .slot-box {
+      border: 1.5px dashed #94A3B8;
+      background: #F8FAFC;
+      border-radius: 7px;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .btn-primary {
+      display: inline-block;
+      width: 100%;
+      background: #2563EB;
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-amber { background: var(--saffron); color: var(--navy-dark); }
+    .btn-green { background: #16A34A; color: var(--white); }
+
+    /* Deal Flipper */
+    .deal-img {
+      height: 48px;
+      background: #F1F5F9;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin: 3px 0;
+    }
+    .price-now { color: #059669; font-weight: 900; font-size: 13px; }
+    .price-mrp { color: #94A3B8; text-decoration: line-through; font-size: 10.5px; margin-left: 4px; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 10.5px;
+      color: var(--muted);
+      background: #F8FAFC;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      background: var(--navy);
+      color: var(--white);
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-body { padding: 14px; font-size: 12.5px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+    .result-box {
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .res-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dashed #A7F3D0; }
+    .res-row:last-child { border-bottom: none; font-weight: 800; color: var(--navy); font-size: 13.5px; padding-top: 6px; }
+    .calc-thanks {
+      margin-top: 10px;
+      padding: 8px;
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 11.5px;
+    }
+    .calc-thanks button {
+      margin-top: 5px;
+      background: var(--saffron);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.png" alt="ArthaNiti Logo" />
+        <div>
+          <h1>ArthaNiti</h1>
+          <p>Policy • 8th CPC • Markets • Exams</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-install" id="installBtn">📲 Install App</button>
+        <button class="btn-feedback" onclick="openModal('thanksModal')">💡 Feedback / Thanks</button>
+      </div>
+    </header>
+
+    <!-- BREAKING TICKER -->
+    <div class="ticker-bar">
+      <div class="ticker-track" id="tickerTrack">
+        🔴 LAST 3 HRS: Cabinet clears infra corridor • India-Bangladesh talks • Defence UAV upgrade • 8th CPC update &nbsp;&nbsp;|&nbsp;&nbsp;
+        🔴 LAST 3 HRS: Cabinet clears infra corridor • India-Bangladesh talks • Defence UAV upgrade • 8th CPC update &nbsp;&nbsp;|&nbsp;&nbsp;
+      </div>
+    </div>
+
+    <!-- QUICK JUMP BAR -->
+    <nav class="quick-bar" id="quickBar">
+      <button class="pill active" onclick="filterSec('all', this)">All</button>
+      <button class="pill" onclick="filterSec('sec-cpc', this)">Pay & DA</button>
+      <button class="pill" onclick="filterSec('sec-geo', this)">Geopolitics</button>
+      <button class="pill" onclick="filterSec('sec-mkt', this)">Markets</button>
+      <button class="pill" onclick="filterSec('sec-exam', this)">Exams & GK</button>
+      <button class="pill" onclick="filterSec('sec-store', this)">Deals</button>
+    </nav>
+
+    <!-- SECTION 1: PAY COMMISSION (LIGHT PEACH) -->
+    <section class="sec sec-peach" id="sec-cpc">
+      <div class="sec-head">🏛️ 6th, 7th & 8th Pay Commission</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="bold-title">Highlights: 8th CPC Latest Progression</div>
+          <input class="search-inp" id="omSearch" type="text" placeholder="🔍 Search OM No., DA, LTC, MACP..." oninput="filterOM()" />
+          <div id="omList">
+            <div class="pinned-om" id="omPinnedBox" data-key="da dr 63 8th cpc om">
+              <strong>📌 Pinned Ruling:</strong><br />
+              <span id="omPinnedText">OM No. 1/4/2026-E.II(B) — Revised DA/DR (63% DA)</span>
+            </div>
+            <div class="pinned-om" id="omBriefBox" style="margin-top:6px; border-left-color:#162A45;" data-key="macp promotion ltc dopt">
+              <strong>DoPT Rule Brief:</strong> <span id="omBriefText">MACP upgradation & Promotion fixation (FR 22) quick guide.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-box">
+          <button class="action-btn" onclick="openModal('daTableModal')">
+            📅 Present DA Rate Table<br />
+            <span class="small-muted">From CPC Date (7th/8th)</span>
+          </button>
+
+          <div class="flip-tile" id="calcFlipTile" onclick="openActiveCalc()">
+            <div class="flip-badge">
+              <span id="calcFlipTag">CALCULATOR 1/2</span>
+              <span>5s Flip ↻</span>
+            </div>
+            <div class="bold-title" id="calcFlipTitle">📈 Pay on Promotion Calc</div>
+            <div class="small-muted" id="calcFlipSub">Fixation on promotion (Excl. TPTL)</div>
+            <div class="dots">
+              <span class="dot active" id="cdot0"></span>
+              <span class="dot" id="cdot1"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GEOPOLITICS (LIGHT YELLOW) -->
+    <section class="sec sec-yellow" id="sec-geo">
+      <div class="sec-head">🌐 Geopolitics & Hot News</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="small-muted" style="font-weight:700; color:#B91C1C;">📌 Pinned Trending Story</div>
+          <div class="bold-title" id="geoHeadline" style="margin:3px 0;">[Defence] DAC clears indigenous radar & UAV upgrade for border surveillance</div>
+          <div style="font-size:11px; color:#1E40AF; font-weight:700; margin-bottom:4px;" id="geoGK">📘 GK: Chaired by Union Defence Minister</div>
+          <p class="small-muted" id="geoSummary">Indigenous border surveillance radar and tactical UAV upgrades approved for rapid deployment along sensitive sectors.</p>
+        </div>
+
+        <div class="right-box">
+          <div class="country-grid">
+            <button class="c-btn full active" onclick="setCountry('india', this)">🇮🇳 India</button>
+            <button class="c-btn full" onclick="setCountry('china', this)">🇨🇳 China</button>
+            <button class="c-btn" onclick="setCountry('pak', this)">🇵🇰 Pak</button>
+            <button class="c-btn" onclick="setCountry('bang', this)">🇧🇩 Bang</button>
+            <button class="c-btn full" onclick="setCountry('srilanka', this)">🇱🇰 Sri Lanka</button>
+            <button class="c-btn full" onclick="setCountry('nepal', this)">🇳🇵 Nepal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BUSINESS NEWS AND MARKET (LIGHT PEACH) -->
+    <section class="sec sec-peach" id="sec-mkt">
+      <div class="sec-head">📈 Business News and Market</div>
+
+      <div class="mkt-strip" onclick="flipMarket()">
+        <div class="mkt-top">
+          <span id="mktTitle">Live Market Tracker (Equities)</span>
+          <span style="color:#1D4ED8;">5s Flip ↻</span>
+        </div>
+        <div class="mkt-line" id="mktLine">
+          NIFTY 50 <span class="dn">25,391 (-0.3%)</span> • SENSEX <span class="dn">82,831 (-0.5%)</span>
+        </div>
+      </div>
+
+      <div class="mkt-strip" style="padding:5px 9px; font-size:11px;">
+        <strong>Business Flash:</strong> <span id="bizFlash">Power Grid clears ₹18k Cr capex • MCX volume hits record high</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="bold-title">My Personal Log (Admin)</div>
+          <div class="red-pill">NOT SEBI Regd • Personal Bought/Sold Only • DYOR at Own Risk</div>
+          <table class="log-tbl">
+            <thead>
+              <tr>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>CMP</th>
+                <th>Profit%</th>
+                <th>PE</th>
+              </tr>
+            </thead>
+            <tbody id="logBody">
+              <tr>
+                <td>BEL<span class="log-date">10 Aug</span></td>
+                <td class="st-bought">Bought</td>
+                <td>₹2,450</td>
+                <td class="up">+16.5%</td>
+                <td>26.6</td>
+              </tr>
+              <tr>
+                <td>NTPC<span class="log-date">02 Sep</span></td>
+                <td class="st-sold">Sold</td>
+                <td>₹670</td>
+                <td>--</td>
+                <td>51.8</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="disc-note">
+            Admin's personal past transactions only — NOT a stock tip or SEBI investment advice. Do your own research at your own risk.
+          </div>
+        </div>
+
+        <div class="right-box right-box-green">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#065F46;">💬 Start SIP as small as ₹500/month</div>
+            <div class="small-muted" id="sipAmfiText" style="margin-top:4px; color:#047857; font-weight:600;">
+              AMFI-Regd Mutual Fund Distributor<br />
+              ARN: Loading...
+            </div>
+          </div>
+          <button class="btn-primary btn-green" onclick="openModal('sipModal')">Inquire SIP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: COMPETITIVE EXAMS (LIGHT YELLOW) -->
+    <section class="sec sec-ye
