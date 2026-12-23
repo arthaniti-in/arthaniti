@@ -1,0 +1,37 @@
+{
+  "whatsappNumber": "919937573555",
+  "amfiName": "MADHABANANDA ROUT",
+  "amfiArn": "ARN-259060",
+  "upiId": "9937573555@upi",
+  "examPwaUrl": "",
+  "storePwaUrl": "",
+  "breakingNews": "Cabinet clears infra corridor • India-Bangladesh talks • Defence UAV upgrade • 8th CPC update",
+  "pinnedOm": "OM No. 1/4/2026-E.II(B) — Revised DA/DR (63% DA)",
+  "doptBrief": "MACP upgradation & Promotion fixation (FR 22) quick guide.",
+  "businessFlash": "Power Grid clears ₹18k Cr capex • MCX volume hits record high",
+  "marketEquities": [
+    { "name": "NIFTY 50", "value": "25,391", "change": "-0.3%", "up": false },
+    { "name": "SENSEX", "value": "82,831", "change": "-0.5%", "up": false }
+  ],
+  "marketCommodities": [
+    { "name": "Crude", "value": "$90.7", "up": true },
+    { "name": "USD/INR", "value": "₹92.94", "up": true },
+    { "name": "Gold/Silver", "value": "+0.6%", "up": true }
+  ],
+  "personalLog": [
+    { "stock": "BEL", "status": "Bought", "date": "10 Aug", "cmp": "₹2,450", "profit": "+16.5%", "pe": "26.6" },
+    { "stock": "NTPC", "status": "Sold", "date": "02 Sep", "cmp": "₹670", "profit": "--", "pe": "51.8" }
+  ],
+  "exams": [
+    { "name": "SSC CGL", "status": "Apply Open" },
+    { "name": "IBPS PO", "status": "Mains Out" },
+    { "name": "OSSC", "status": "Calendar" }
+  ],
+  "examTricks": "Ratio & Proportion shortcuts • G20 GK Capsule • Important DoPT rules.",
+  "deals": [
+    { "icon": "💡", "name": "Smart LED Desk Lamp", "price": "₹499", "mrp": "₹999" },
+    { "icon": "🎒", "name": "Office Laptop Backpack", "price": "₹799", "mrp": "₹1,599" },
+    { "icon": "📓", "name": "Exam Prep Notes Pack", "price": "₹249", "mrp": "₹499" }
+  ]
+}
+
