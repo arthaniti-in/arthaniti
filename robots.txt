@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arthaniti-in.github.io/arthaniti/sitemap.xml
