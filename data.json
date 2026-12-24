@@ -9,6 +9,11 @@
   "pinnedOm": "OM No. 1/4/2026-E.II(B) — Revised DA/DR (63% DA)",
   "doptBrief": "MACP upgradation & Promotion fixation (FR 22) quick guide.",
   "businessFlash": "Power Grid clears ₹18k Cr capex • MCX volume hits record high",
+    "daRate": "63%",
+  "daNote": "w.e.f. 01 Jul 2026",
+  "rmaRate": "₹157.01/day",
+  "rmaNote": "w.e.f. 18 Nov 2025",
+  
   "marketEquities": [
     {
       "name": "NIFTY 50",
