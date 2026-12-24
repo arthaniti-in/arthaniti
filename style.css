@@ -218,4 +218,7 @@ table.log-tbl td { padding: 4px 2px; border-bottom: 1px solid #F1F5F9; font-weig
   border: none; border-radius: 6px; padding: 5px 12px; font-size: 11px; font-weight: 800; cursor: pointer;
 }
 .hidden { display: none !important; }
+@media all and (display-mode: standalone) {
+  #installBtn { display: none !important; }
+}
 /* END OF STYLE.CSS */
