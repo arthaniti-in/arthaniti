@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ArthaNiti — 8th Pay Commission, DA Calculator, Markets &amp; Exam Prep</title>
+  <meta name="description" content="ArthaNiti: 6th, 7th &amp; 8th Pay Commission OM rulings, Smart DA, Pay Fixation &amp; Pension Calculators (Civilian &amp; Army), Geopolitics GK, Markets, and Competitive Exams." />
+  <meta name="theme-color" content="#162A45" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"ArthaNiti","applicationCategory":"FinanceApplication","operatingSystem":"All","description":"8th Pay Commission DA tables, Date-Wise Smart DA, Pay Fixation & Pension Calculators (Civilian & Army), Geopolitics GK, Market Tracker & Exam Prep."}
+  </script>
+  <style>
+    /* Pay Commission Right Block: Top DA/RMA Rate Strip + Row-Wise Animated Calculator Tabs */
+    .cpc-right-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      height: 100%;
+    }
+    .cpc-rate-box {
+      background: linear-gradient(135deg, #162A45 0%, #1E3A5F 100%);
+      color: #FFFFFF;
+      border: 1px solid #F59E0B;
+      border-radius: 8px;
+      padding: 6px 8px;
+      cursor: pointer;
+      user-select: none;
+      animation: cpcRateGlow 3.6s ease-in-out infinite;
+    }
+    .cpc-rate-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #FCD34D;
+      text-transform: uppercase;
+    }
+    .cpc-rate-slide {
+      display: none;
+      text-align: center;
+      padding: 2px 0 1px;
+    }
+    .cpc-rate-slide.active {
+      display: block;
+    }
+    .cpc-rate-lbl {
+      font-size: 9px;
+      color: #CBD5E1;
+      font-weight: 700;
+      display: block;
+      line-height: 1.15;
+    }
+    .cpc-rate-val {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .cpc-rate-sub {
+      font-size: 8.5px;
+      color: #FDE68A;
+      font-weight: 600;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cpc-rate-dots {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .cpc-rate-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.35);
+      display: inline-block;
+    }
+    .cpc-rate-dots span.active {
+      background: #FBBF24;
+    }
+    .cpc-calc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .cpc-calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 7px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 800;
+      line-height: 1.15;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 2px 5px rgba(15, 30, 51, 0.14);
+      animation: cpcDimPulse 3s ease-in-out infinite;
+      transition: transform 0.12s ease;
+    }
+    .cpc-calc-row:active {
+      transform: scale(0.97);
+    }
+    .cpc-calc-row span.lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cpc-calc-row span.arr {
+      font-size: 12px;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+    .cpc-c1 { background: linear-gradient(90deg, #162A45, #23416B); animation-delay: 0s; }
+    .cpc-c2 { background: linear-gradient(90deg, #1D4ED8, #2563EB); animation-delay: 0.45s; }
+    .cpc-c3 { background: linear-gradient(90deg, #0F766E, #0D9488); animation-delay: 0.9s; }
+    .cpc-c4 { background: linear-gradient(90deg, #6D28D9, #7C3AED); animation-delay: 1.35s; }
+    .cpc-c5 { background: linear-gradient(90deg, #B45309, #D97706); animation-delay: 1.8s; }
+
+    @keyframes cpcDimPulse {
+      0%, 100% {
+        opacity: 1;
+        filter: brightness(1.06);
+        box-shadow: 0 0 8px rgba(251, 191, 36, 0.42), 0 2px 5px rgba(15, 30, 51, 0.16);
+      }
+      50% {
+        opacity: 0.72;
+        filter: brightness(0.86);
+        box-shadow: 0 1px 2px rgba(15, 30, 51, 0.08);
+      }
+    }
+    @keyframes cpcRateGlow {
+      0%, 100% {
+        border-color: #FBBF24;
+        box-shadow: 0 0 8px rgba(251, 191, 36, 0.45);
+      }
+      50% {
+        border-color: rgba(245, 158, 11, 0.45);
+        box-shadow: 0 0 2px rgba(251, 191, 36, 0.12);
+      }
+    }
+    @media (min-width: 600px) {
+      .cpc-rate-slides {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .cpc-rate-slide {
+        display: block !important;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 5px;
+        padding: 3px 4px;
+      }
+      .cpc-rate-dots, .cpc-rate-flip-hint {
+        display: none;
+      }
+      .cpc-calc-row {
+        font-size: 12px;
+        padding: 8px 11px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cpc-calc-row, .cpc-rate-box { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.png" alt="ArthaNiti Logo" />
+        <div>
+          <h1>ArthaNiti</h1>
+          <p>Policy • 8th CPC • Markets • Exams</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-install" id="installBtn">📲 Install App</button>
+        <button class="btn-feedback" onclick="openModal('thanksModal')">💡 Feedback / Thanks</button>
+      </div>
+    </header>
+
+    <div class="ticker-bar">
+      <div class="ticker-track" id="tickerTrack">
+        🔴 LAST 3 HRS: Cabinet clears infra corridor • India-Bangladesh talks • Defence UAV upgrade • 8th CPC update &nbsp;&nbsp;|&nbsp;&nbsp;
+        🔴 LAST 3 HRS: Cabinet clears infra corridor • India-Bangladesh talks • Defence UAV upgrade • 8th CPC update &nbsp;&nbsp;|&nbsp;&nbsp;
+      </div>
+    </div>
+
+    <nav class="quick-bar" id="quickBar">
+      <button class="pill active" onclick="filterSec('all', this)">All</button>
+      <button class="pill" onclick="filterSec('sec-cpc', this)">Pay &amp; DA</button>
+      <button class="pill" onclick="filterSec('sec-geo', this)">Geopolitics</button>
+      <button class="pill" onclick="filterSec('sec-mkt', this)">Markets</button>
+      <button class="pill" onclick="filterSec('sec-exam', this)">Exams &amp; GK</button>
+      <button class="pill" onclick="filterSec('sec-store', this)">Deals</button>
+    </nav>
+
+    <section class="sec sec-peach" id="sec-cpc">
+      <div class="sec-head">🏛️ 6th, 7th &amp; 8th Pay Commission</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="bold-title">Highlights: 8th CPC Latest Progression</div>
+          <input class="search-inp" id="omSearch" type="text" placeholder="🔍 Search OM No., DA, LTC, MACP..." oninput="filterOM()" />
+          <div id="omList">
+            <div class="pinned-om" data-key="da dr 63 8th cpc om">
+              <strong>📌 Pinned Ruling:</strong><br />
+              <span id="omPinnedText">OM No. 1/2(i)/2026-E.II(B) — Revised DA/DR (63% DA w.e.f. 01 Jul 2026)</span>
+            </div>
+            <div class="pinned-om" style="margin-top:6px; border-left-color:#162A45;" data-key="macp promotion ltc dopt fixation option">
+              <strong>DoPT Rule Brief:</strong> <span id="omBriefText">MACP upgradation &amp; Promotion fixation (FR 22) quick guide.</span>
+            </div>
+          </div>
+          <a href="./calculators.html#matrix" style="display:block; margin-top:8px; padding:6px 8px; background:#EFF6FF; border:1px solid #BFDBFE; border-radius:7px; color:#1D4ED8; font-size:11px; font-weight:800; text-decoration:none; text-align:center;">📊 7th CPC Pay Matrix &amp; Fixation Policy (Civil &amp; Army) →</a>
+        </div>
+        <div class="right-box cpc-right-stack">
+          <div class="cpc-rate-box" id="cpcRateBox" onclick="flipCpcRate()" title="Tap to switch between DA and RMA Rate">
+            <div class="cpc-rate-top">
+              <span>Live Rates</span>
+              <span class="cpc-rate-flip-hint">4s Flip ↻</span>
+            </div>
+            <div class="cpc-rate-slides">
+              <div class="cpc-rate-slide active" id="rateSlide0">
+                <span class="cpc-rate-lbl">Present DA Rate</span>
+                <span class="cpc-rate-val" id="liveDaVal">63%</span>
+                <span class="cpc-rate-sub" id="liveDaSub">w.e.f. 01 Jul 2026</span>
+              </div>
+              <div class="cpc-rate-slide" id="rateSlide1">
+                <span class="cpc-rate-lbl">Present RMA Rate</span>
+                <span class="cpc-rate-val" id="liveRmaVal">Update RMA</span>
+                <span class="cpc-rate-sub" id="liveRmaSub">Set rmaRate in data.json</span>
+              </div>
+            </div>
+            <div class="cpc-rate-dots">
+              <span class="active" id="rdot0"></span>
+              <span id="rdot1"></span>
+            </div>
+          </div>
+
+          <div class="cpc-calc-list">
+            <a class="cpc-calc-row cpc-c1" href="./calculators.html#da">
+              <span class="lbl">🧮 DA Calc</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c2" href="./calculators.html#fixation">
+              <span class="lbl">📈 Pay Fixation</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c3" href="./calculators.html#pension">
+              <span class="lbl">🎖️ Pension Calc</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c4" href="./calculators.html#suffix">
+              <span class="lbl">🔤 No. Suffix</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c5" href="./calculators.html#datable">
+              <span class="lbl">📅 DA Table</span><span class="arr">›</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-yellow" id="sec-geo">
+      <div class="sec-head">🌐 Geopolitics &amp; Hot News</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="small-muted" style="font-weight:700; color:#B91C1C;">📌 Pinned Trending Story</div>
+          <div class="bold-title" id="geoHeadline" style="margin:3px 0;">[Defence] DAC clears indigenous radar &amp; UAV upgrade for border surveillance</div>
+          <div style="font-size:11px; color:#1E40AF; font-weight:700; margin-bottom:4px;" id="geoGK">📘 GK: Chaired by Union Defence Minister</div>
+          <p class="small-muted" id="geoSummary">Indigenous border surveillance radar and tactical UAV upgrades approved for rapid deployment along sensitive sectors.</p>
+        </div>
+        <div class="right-box">
+          <div class="country-grid">
+            <button class="c-btn full active" onclick="setCountry('india', this)">🇮🇳 India</button>
+            <button class="c-btn full" onclick="setCountry('china', this)">🇨🇳 China</button>
+            <button class="c-btn" onclick="setCountry('pak', this)">🇵🇰 Pak</button>
+            <button class="c-btn" onclick="setCountry('bang', this)">🇧🇩 Bang</button>
+            <button class="c-btn full" onclick="setCountry('srilanka', this)">🇱🇰 Sri Lanka</button>
+            <button class="c-btn full" onclick="setCountry('nepal', this)">🇳🇵 Nepal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-peach" id="sec-mkt">
+      <div class="sec-head">📈 Business News and Market</div>
+      <div class="mkt-strip" onclick="flipMarket()">
+        <div class="mkt-top"><span id="mktTitle">Live Market Tracker (Equities)</span><span style="color:#1D4ED8;">5s Flip ↻</span></div>
+        <div class="mkt-line" id="mktLine">NIFTY 50 <span class="dn">25,391 (-0.3%)</span> • SENSEX <span class="dn">82,831 (-0.5%)</span></div>
+      </div>
+      <div class="mkt-strip" style="padding:5px 9px; font-size:11px;">
+        <strong>Business Flash:</strong> <span id="bizFlash">Power Grid clears ₹18k Cr capex • MCX volume hits record high</span>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="bold-title">My Personal Log (Admin)</div>
+          <div class="red-pill">Not a SEBI Registered Analyst • Personal Bought &amp; Sold Only • Not a Buying/Selling Tip</div>
+          <div class="scroll-hint">↔ Swipe table left/right for full details <span id="logUpdated" style="color:#64748B; font-weight:500;"></span></div>
+          <div class="log-scroll">
+            <table class="log-tbl">
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Bought</th>
+                  <th>Sold</th>
+                  <th>CMP</th>
+                  <th>Profit%</th>
+                  <th>PE</th>
+                  <th>ROCE</th>
+                  <th>Qly Result</th>
+                </tr>
+              </thead>
+              <tbody id="logBody">
+                <tr><td colspan="9" class="small-muted">Loading personal log...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="disc-note"><strong>Disclaimer:</strong> I am not a SEBI Registered Research Analyst or Investment Adviser. These entries show only my personal bought and sold transactions. This is not a recommendation or a buying/selling tip. Please do your own research and invest strictly at your own risk.</div>
+        </div>
+        <div class="right-box right-box-green">
+          <div>
+            <div style="font-size:13px; font-weight:800; color:#065F46;">💬 Start SIP as small as ₹500/month</div>
+            <div class="small-muted" id="sipAmfiText" style="margin-top:4px; color:#047857; font-weight:600;">AMFI-Registered Mutual Fund Distributor<br />ARN: Loading...</div>
+          </div>
+          <button class="btn-primary btn-green" onclick="openModal('sipModal')">Inquire SIP</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-yellow" id="sec-exam">
+      <div class="sec-head">🎓 Competitive Exams &amp; Prep</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="exam-cards" id="examCardsBox">
+            <div class="ex-mini"><strong>SSC CGL</strong><br /><span class="small-muted">Apply Open</span></div>
+            <div class="ex-mini"><strong>IBPS PO</strong><br /><span class="small-muted">Mains Out</span></div>
+            <div class="ex-mini"><strong>OSSC</strong><br /><span class="small-muted">Calendar</span></div>
+          </div>
+          <div class="trick-box"><strong>💡 1-Liner Exam Tricks:</strong> <span id="examTricksBox">Ratio &amp; Proportion shortcuts • G20 GK Capsule • Important DoPT rules.</span></div>
+        </div>
+        <div class="right-box">
+          <div class="slot-box"><strong style="color:var(--navy);">📝 Free Mock Test</strong><br /><span id="examSlotSub">Reserved Slot — Exam Portal Link to be connected</span></div>
+          <button class="btn-primary" onclick="openLinkedPwa('exam')">Take 25-Q Test →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-peach" id="sec-store">
+      <div class="sec-head">🛒 Budget Phygital Store &amp; e-Store</div>
+      <div class="grid-2">
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+          <div class="slot-box">
+            <div style="font-size:20px; letter-spacing:4px; margin-bottom:4px;">🎒 📓 🧥 📱</div>
+            <strong style="color:var(--navy);">Partner Phygital Store Slot</strong><br />
+            <span id="storeSlotSub">Reserved space to link your e-Store</span>
+          </div>
+          <button class="btn-primary btn-amber" onclick="openLinkedPwa('store')">Explore Partner Store →</button>
+        </div>
+        <div class="right-box" style="cursor:pointer;" onclick="flipDeal()">
+          <div class="flip-badge" style="color:var(--navy);"><span>New Items</span><span>Flip ↻</span></div>
+          <div class="deal-img" id="dealIcon">💡</div>
+          <div class="bold-title" id="dealName" style="font-size:11.5px;">Smart LED Desk Lamp</div>
+          <div><span class="price-now" id="dealPrice">₹499</span><span class="price-mrp" id="dealMrp">₹999</span></div>
+          <div class="dots" id="dealDots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>ArthaNiti</strong> • Policy, 8th CPC, Markets &amp; Exams<br />
+      Educational &amp; Utility Portal • Not a SEBI Registered Research Analyst
+    </footer>
+  </div>
+
+  <div class="modal-bg" id="thanksModal">
+    <div class="modal-box">
+      <div class="modal-head"><span>💛 Feedback &amp; Say Thanks</span><button class="modal-close" onclick="closeModal('thanksModal')">&times;</button></div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;">Found our free <strong>Pay, DA &amp; Pension Calculators</strong> helpful? Share feedback or send a quick Thanks!</p>
+        <a class="btn-primary btn-green" id="thanksWaBtn" style="margin-bottom:10px;" href="#" target="_blank" rel="noopener">💬 Send Thanks on WhatsApp</a>
+        <div class="slot-box" style="text-align:left; background:#FFFBEB; border-color:#F59E0B;">
+          <strong style="color:var(--navy);">Optional ₹1 Appreciation Token (UPI):</strong><br />
+          <span class="small-muted">UPI ID: <strong id="upiText">Loading...</strong></span>
+          <button class="btn-primary btn-amber" style="margin-top:7px;" onclick="copyUpi()">📋 Copy UPI ID (₹1 Token)</button>
+          <p style="font-size:10px; color:#64748B; margin-top:6px;">Voluntary token of appreciation for free utility content only — NOT a fee for any stock, mutual fund, or financial advice.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="sipModal">
+    <div class="modal-box">
+      <div class="modal-head"><span>💬 Start SIP Inquiry</span><button class="modal-close" onclick="closeModal('sipModal')">&times;</button></div>
+      <div class="modal-body">
+        <p style="margin-bottom:10px;">Mutual Fund investments are subject to market risks. Read all scheme-related documents carefully.</p>
+        <p class="small-muted" id="sipModalAmfi" style="margin-bottom:10px;"><strong>AMFI-Registered Mutual Fund Distributor</strong><br />Loading details...</p>
+        <a class="btn-primary btn-green" id="sipWaBtn" href="#" target="_blank" rel="noopener">Chat on WhatsApp for SIP Details</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
+<!-- END OF INDEX.HTML -->
