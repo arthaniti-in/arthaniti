@@ -239,5 +239,9 @@ table.log-tbl td { padding: 4px 2px; border-bottom: 1px solid #F1F5F9; font-weig
 }
 .log-sub { display: block; font-size: 9px; color: #64748B; font-weight: 500; line-height: 1.2; }
 .st-holding { color: #059669; font-weight: 800; }
+@media (min-width: 600px) {
+  .app-shell { max-width: 960px; }
+  .grid-2 { grid-template-columns: 2.2fr 1fr; }
+}
 
 /* END OF STYLE.CSS */
