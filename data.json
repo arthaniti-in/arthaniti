@@ -49,9 +49,9 @@
       "boughtDate": "24 Dec 26",
       "soldPrice": "--",
       "soldDate": "",
-      "cmp": "₹34.39",
-      "profit": "-0.6%",
-      "pe": "14.3",
+      "cmp": "₹34.61",
+      "profit": "+0.0%",
+      "pe": "14.4",
       "roce": "14.5%",
       "qlyResult": "PAT +87.9%"
     },
@@ -63,9 +63,9 @@
       "boughtDate": "24 Dec 26",
       "soldPrice": "--",
       "soldDate": "",
-      "cmp": "₹95.31",
-      "profit": "-0.7%",
-      "pe": "6.8",
+      "cmp": "₹95.13",
+      "profit": "-0.9%",
+      "pe": "6.7",
       "roce": "10.0%",
       "qlyResult": "PAT -2.4%"
     },
@@ -77,9 +77,9 @@
       "boughtDate": "28 Nov 25",
       "soldPrice": "₹1,773.4",
       "soldDate": "27 Nov 26",
-      "cmp": "₹1,903.8",
+      "cmp": "₹1,895.8",
       "profit": "+26.1%",
-      "pe": "81.4",
+      "pe": "81.0",
       "roce": "15.4%",
       "qlyResult": "PAT +50.7%"
     }
@@ -119,5 +119,5 @@
       "mrp": "₹499"
     }
   ],
-  "personalLogUpdated": "24 Dec 2026, 03:03 PM IST"
+  "personalLogUpdated": "24 Dec 2026, 04:58 PM IST"
 }
