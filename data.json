@@ -10,28 +10,114 @@
   "doptBrief": "MACP upgradation & Promotion fixation (FR 22) quick guide.",
   "businessFlash": "Power Grid clears ₹18k Cr capex • MCX volume hits record high",
   "marketEquities": [
-    { "name": "NIFTY 50", "value": "25,391", "change": "-0.3%", "up": false },
-    { "name": "SENSEX", "value": "82,831", "change": "-0.5%", "up": false }
+    {
+      "name": "NIFTY 50",
+      "value": "25,391",
+      "change": "-0.3%",
+      "up": false
+    },
+    {
+      "name": "SENSEX",
+      "value": "82,831",
+      "change": "-0.5%",
+      "up": false
+    }
   ],
   "marketCommodities": [
-    { "name": "Crude", "value": "$90.7", "up": true },
-    { "name": "USD/INR", "value": "₹92.94", "up": true },
-    { "name": "Gold/Silver", "value": "+0.6%", "up": true }
+    {
+      "name": "Crude",
+      "value": "$90.7",
+      "up": true
+    },
+    {
+      "name": "USD/INR",
+      "value": "₹92.94",
+      "up": true
+    },
+    {
+      "name": "Gold/Silver",
+      "value": "+0.6%",
+      "up": true
+    }
   ],
   "personalLog": [
-    { "stock": "BEL", "status": "Bought", "date": "10 Aug", "cmp": "₹2,450", "profit": "+16.5%", "pe": "26.6" },
-    { "stock": "NTPC", "status": "Sold", "date": "02 Sep", "cmp": "₹670", "profit": "--", "pe": "51.8" }
+    {
+      "stock": "GOKUL",
+      "sector": "Consumer Defensive",
+      "status": "Holding",
+      "boughtPrice": "₹34.6",
+      "boughtDate": "24 Dec 26",
+      "soldPrice": "--",
+      "soldDate": "",
+      "cmp": "₹34.39",
+      "profit": "-0.6%",
+      "pe": "14.3",
+      "roce": "14.5%",
+      "qlyResult": "PAT +87.9%"
+    },
+    {
+      "stock": "KNRCON",
+      "sector": "Industrials",
+      "status": "Holding",
+      "boughtPrice": "₹96",
+      "boughtDate": "24 Dec 26",
+      "soldPrice": "--",
+      "soldDate": "",
+      "cmp": "₹95.31",
+      "profit": "-0.7%",
+      "pe": "6.8",
+      "roce": "10.0%",
+      "qlyResult": "PAT -2.4%"
+    },
+    {
+      "stock": "ZENTEC",
+      "sector": "Industrials",
+      "status": "Sold",
+      "boughtPrice": "₹1,406.2",
+      "boughtDate": "28 Nov 25",
+      "soldPrice": "₹1,773.4",
+      "soldDate": "27 Nov 26",
+      "cmp": "₹1,903.8",
+      "profit": "+26.1%",
+      "pe": "81.4",
+      "roce": "15.4%",
+      "qlyResult": "PAT +50.7%"
+    }
   ],
   "exams": [
-    { "name": "SSC CGL", "status": "Apply Open" },
-    { "name": "IBPS PO", "status": "Mains Out" },
-    { "name": "OSSC", "status": "Calendar" }
+    {
+      "name": "SSC CGL",
+      "status": "Apply Open"
+    },
+    {
+      "name": "IBPS PO",
+      "status": "Mains Out"
+    },
+    {
+      "name": "OSSC",
+      "status": "Calendar"
+    }
   ],
   "examTricks": "Ratio & Proportion shortcuts • G20 GK Capsule • Important DoPT rules.",
   "deals": [
-    { "icon": "💡", "name": "Smart LED Desk Lamp", "price": "₹499", "mrp": "₹999" },
-    { "icon": "🎒", "name": "Office Laptop Backpack", "price": "₹799", "mrp": "₹1,599" },
-    { "icon": "📓", "name": "Exam Prep Notes Pack", "price": "₹249", "mrp": "₹499" }
-  ]
+    {
+      "icon": "💡",
+      "name": "Smart LED Desk Lamp",
+      "price": "₹499",
+      "mrp": "₹999"
+    },
+    {
+      "icon": "🎒",
+      "name": "Office Laptop Backpack",
+      "price": "₹799",
+      "mrp": "₹1,599"
+    },
+    {
+      "icon": "📓",
+      "name": "Exam Prep Notes Pack",
+      "price": "₹249",
+      "mrp": "₹499"
+    }
+  ],
+  "personalLogUpdated": "24 Dec 2026, 03:03 PM IST"
 }
-
