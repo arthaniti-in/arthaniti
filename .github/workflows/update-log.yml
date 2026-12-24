@@ -1,0 +1,43 @@
+name: Update Personal Log from Excel
+
+on:
+  push:
+    paths:
+      - 'personal_log.xlsx'
+      - 'update_log.py'
+  schedule:
+    - cron: '45 10 * * 1-5' # 4:15 PM IST (Mon-Fri) after NSE close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Install required packages
+        run: pip install --no-cache-dir openpyxl yfinance
+
+      - name: Run Personal Log updater
+        run: python update_log.py
+
+      - name: Commit updated data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data.json; then
+            git add data.json
+            git commit -m "Auto-update personalLog from personal_log.xlsx"
+            git push
+          else
+            echo "No changes in data.json"
+          fi
