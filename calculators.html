@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ArthaNiti — DA, Pay Fixation, Pension &amp; Suffix Calculators</title>
+  <meta name="description" content="ArthaNiti 7th &amp; 8th CPC Calculators: Smart Date-Wise DA, Promotion Pay Fixation (OPTFIX), Pension &amp; Commutation, 7th CPC Civil &amp; Defence Pay Matrix, and Personnel Number Suffix Calculator." />
+  <meta name="theme-color" content="#162A45" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .hub-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1; }
+    .hub-tab { flex: 0 0 auto; border: 1px solid #CBD5E1; background: #FFFFFF; color: #162A45; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .hub-tab.active { background: #162A45; color: #FFFFFF; border-color: #162A45; }
+    .hub-pane { display: none; padding: 10px; }
+    .hub-pane.active { display: block; }
+    .calc-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; box-shadow: 0 2px 6px rgba(15,30,51,0.05); }
+    .calc-head { font-size: 14px; font-weight: 800; color: #162A45; margin-bottom: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .date-row { display: flex; gap: 6px; align-items: center; }
+    .btn-today { background: #162A45; color: #FFFFFF; border: none; border-radius: 7px; padding: 8px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .check-row { display: flex; align-items: center; gap: 8px; background: #F8FAFC; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 7px; margin-bottom: 10px; }
+    .check-row input { width: auto; margin: 0; }
+    .check-row label { margin: 0; font-size: 11.5px; font-weight: 600; color: #162A45; cursor: pointer; }
+    .btn-back { background: #F59E0B; color: #0F1E33; text-decoration: none; padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 800; }
+    .warn-strip { font-size: 10.5px; color: #B45309; background: #FEF3C7; border: 1px solid #FDE68A; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .da-tbl-wrap { max-height: 62vh; overflow-y: auto; border: 1px solid #E2E8F0; border-radius: 7px; }
+    .da-tbl-wrap th { position: sticky; top: 0; background: #F8FAFC; z-index: 2; padding: 6px; }
+    .da-tbl-wrap td { padding: 6px; }
+    .use-btn { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 5px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .mode-switch { display: flex; gap: 6px; margin-bottom: 8px; }
+    .mode-btn { flex: 1; padding: 7px 8px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #162A45; border-radius: 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .mode-btn.active { background: #162A45; color: #FFFFFF; border-color: #162A45; }
+    .policy-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3px solid #1D4ED8; border-radius: 7px; padding: 8px 10px; font-size: 11px; color: #334155; margin-top: 10px; line-height: 1.45; }
+    @media (min-width: 720px) {
+      .da-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.png" alt="ArthaNiti Logo" />
+        <div>
+          <h1>ArthaNiti Calculators</h1>
+          <p>Civilian &amp; Defence • 7th / 8th CPC</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a class="btn-back" href="./index.html">← Home</a>
+      </div>
+    </header>
+
+    <nav class="hub-bar" id="hubTabs">
+      <button class="hub-tab active" data-tab="da" onclick="switchTab('da')">🧮 DA Calc</button>
+      <button class="hub-tab" data-tab="datable" onclick="switchTab('datable')">📅 DA Table</button>
+      <button class="hub-tab" data-tab="fixation" onclick="switchTab('fixation')">📈 Pay Fixation</button>
+      <button class="hub-tab" data-tab="pension" onclick="switchTab('pension')">🎖️ Pension</button>
+      <button class="hub-tab" data-tab="matrix" onclick="switchTab('matrix')">📊 Pay Matrix</button>
+      <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')">🔤 No. Suffix</button>
+    </nav>
+
+    <!-- TAB 1: SMART DATE-WISE DA CALCULATOR -->
+    <main class="hub-pane active" id="pane-da">
+      <div class="calc-card">
+        <div class="calc-head">🧮 Smart Date-Wise DA Calculator (Civil &amp; Army)</div>
+        <p class="small-muted" style="margin-bottom:10px;">7th CPC Rule: DA applies on <strong>Basic Pay + MSP</strong> (eligible Defence ranks) + <strong>NPA</strong> (if applicable), plus separately on <strong>TPTA (TPAL)</strong> based on Pay Level &amp; City class.</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="dDate">Calculation Date (Default: Today • Pick Any Back Date)</label>
+              <div class="date-row">
+                <input type="date" id="dDate" min="2006-01-01" oninput="onDaDateChange()" onchange="onDaDateChange()" style="flex:1;" />
+                <button type="button" class="btn-today" onclick="resetDaDate()">Today</button>
+              </div>
+              <div id="dDateHint" style="font-size:10.5px; margin-top:4px; color:#047857; font-weight:700;"></div>
+            </div>
+
+            <div class="field">
+              <label for="dCat">Service &amp; Rank (Auto-sets MSP)</label>
+              <select id="dCat" onchange="onDaCatChange()">
+                <option value="civ">Civilian — Central Govt (No MSP)</option>
+                <option value="army_off">Army / Defence — Officer (Lt to Brig / Eq. • MSP ₹15,500)</option>
+                <option value="army_mns">Army / Defence — MNS Officer (MSP ₹10,800)</option>
+                <option value="army_jco">Army / Defence — JCO / OR / Jawan (MSP ₹5,200)</option>
+                <option value="army_majgen">Army / Defence — Maj Gen &amp; Above (Level 14+ • No MSP)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dLevel">Pay Matrix Level (Auto-sets TPTA Slab)</label>
+              <select id="dLevel" onchange="calcDA()">
+                <option value="14_car">Level 14–18 (Army: Maj Gen to COAS) — ₹15,750 in lieu of Staff Car</option>
+                <option value="14_norm">Level 14–18 (Army: Maj Gen to COAS) — Normal TPTA Rate</option>
+                <option value="9_13a" selected>Level 9–13A (Army: Lt, Capt 10B, Maj, Lt Col 12A, Col, Brig 13A)</option>
+                <option value="3_8">Level 3–8 (Army: Sep, Nk, Hav, Nb Sub, Sub, Sub Maj)</option>
+                <option value="1_2">Level 1 &amp; 2 (Civilian — Auto-checks ₹24,200 Basic rule)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dBasic">Basic Pay (₹)</label>
+              <input type="number" id="dBasic" value="56100" min="0" oninput="calcDA()" />
+            </div>
+
+            <div class="field">
+              <label for="dCity">City Class for TPTA / TPAL</label>
+              <select id="dCity" onchange="calcDA()">
+                <option value="tpta">Higher TPTA City (All X-Class + 11 Listed Y-Class)</option>
+                <option value="other">Other Y-Class / Z-Class City (All Other Places)</option>
+                <option value="none">Not Applicable (Official Car / Field / Full-Month Leave)</option>
+              </select>
+              <details style="margin-top:5px; font-size:10.5px; color:#475569;">
+                <summary style="cursor:pointer; font-weight:700; color:#1D4ED8;">View 19 Higher-Rate TPTA Cities (X + 11 Listed Y)</summary>
+                <p style="margin-top:4px; line-height:1.4;"><strong>X-Class (8):</strong> Ahmedabad, Bengaluru, Chennai, Delhi, Greater Mumbai, Hyderabad, Kolkata, Pune.<br /><strong>Listed Y-Class (11):</strong> Coimbatore, Ghaziabad, Indore, Jaipur, Kanpur, Kochi, Kozhikode, Lucknow, Nagpur, Patna, Surat.<br /><em>All other Y-class (e.g., Bhubaneswar, Bhopal) &amp; Z-class cities use the "Other Places" rate.</em></p>
+              </details>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="dDis" onchange="calcDA()" />
+              <label for="dDis">Qualifying Disability / Divyang (Double TPTA, min ₹2,250 + DA)</label>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="dRate">DA Rate (%) — Auto from Date</label>
+                <input type="number" id="dRate" value="63" min="0" step="1" oninput="onDaRateManual()" />
+              </div>
+              <div class="field">
+                <label for="dNpa">NPA (Optional ₹)</label>
+                <input type="number" id="dNpa" value="0" min="0" placeholder="Medical Officers" oninput="calcDA()" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn-primary" onclick="calcDA()" style="margin-bottom:8px;">Calculate DA &amp; TPTA Breakdown</button>
+            <div class="result-box" id="daRes"></div>
+            <div class="calc-thanks" style="margin-top:10px;">
+              Found this free calculator helpful?<br />
+              <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+                <a class="btn-primary btn-green" id="calcWaBtn" href="#" target="_blank" rel="noopener" style="width:auto; padding:6px 10px; font-size:11px;">💬 Say Thanks on WhatsApp</a>
+                <button type="button" onclick="copyCalcUpi()" style="margin-top:0;">💛 Copy ₹1 UPI Token</button>
+              </div>
+              <div class="small-muted" style="margin-top:5px;">UPI ID: <strong id="calcUpiText">Loading...</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: FULL 7TH CPC DA RATE TABLE -->
+    <section class="hub-pane" id="pane-datable">
+      <div class="calc-card">
+        <div class="calc-head">📅 7th CPC DA / DR Rate History (2016–2026)</div>
+        <p class="small-muted" style="margin-bottom:8px;">Tap <strong>Use</strong> on any slab to open the DA Calculator pre-filled for that effective date.</p>
+        <div class="da-tbl-wrap">
+          <table class="log-tbl" style="font-size:12px;">
+            <thead>
+              <tr><th>Effective From</th><th>DA / DR</th><th>Change / Note</th><th>Action</th></tr>
+            </thead>
+            <tbody id="daTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAY FIXATION & BENEFICIAL OPTION (OPTFIX) -->
+    <section class="hub-pane" id="pane-fixation">
+      <div class="calc-card">
+        <div class="calc-head">📈 Promotion / MACP Pay Fixation &amp; Beneficial Option (OPTFIX)</div>
+        <p class="small-muted" style="margin-bottom:10px;">Compares <strong>Option 1 (Date of Promotion)</strong> vs. <strong>Option 2 (OPTFIX from DNI: 1 Jan / 1 Jul)</strong> using the official 7th CPC Pay Matrix and highlights the more beneficial option.</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="fMode">Pay Matrix Applicable</label>
+              <select id="fMode" onchange="onFixModeChange()">
+                <option value="defence" selected>Defence / Army Pay Matrix (Amended 2017 — Incl. 5A, 10B, 12A, 13A)</option>
+                <option value="civil">Civilian Central Govt Pay Matrix (CCS RP Rules)</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fFromLevel">Current (Feeder) Level</label>
+                <select id="fFromLevel" onchange="onFixFromLevelChange()"></select>
+              </div>
+              <div class="field">
+                <label for="fToLevel">Promoted / MACP Level</label>
+                <select id="fToLevel" onchange="calcFixation()"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fCell">Current Basic Pay (Feeder Level Cell)</label>
+              <select id="fCell" onchange="calcFixation()"></select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fPromDate">Date of Promotion / MACP</label>
+                <input type="date" id="fPromDate" oninput="calcFixation()" onchange="calcFixation()" />
+              </div>
+              <div class="field">
+                <label for="fDni">Existing Annual DNI</label>
+                <select id="fDni" onchange="calcFixation()">
+                  <option value="7" selected>01 July</option>
+                  <option value="1">01 January</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fDa">DA Rate (%) for Comparison</label>
+                <input type="number" id="fDa" value="63" min="0" oninput="calcFixation()" />
+              </div>
+              <div class="field">
+                <label for="fMonths">Comparison Window</label>
+                <select id="fMonths" onchange="calcFixation()">
+                  <option value="24" selected>24 Months (2 Years)</option>
+                  <option value="36">36 Months (3 Years)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcFixation()">Compare Options &amp; Find Best Choice</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="fixRes"></div>
+            <div class="policy-box">
+              <strong>📌 OPTFIX Policy Brief (FR 22 / Army Pay Rules):</strong><br />
+              • <strong>Option 1 (Date of Promotion):</strong> 1 notional increment in lower level → equal/next higher cell in promoted level. Next increment after completing 6 months (on 1 Jan or 1 Jul).<br />
+              • <strong>Option 2 (OPTFIX from DNI):</strong> Direct placement in promoted level on promotion date; on DNI, receive 2 increments (1 annual + 1 promotional) in feeder level → re-fixed in promoted level; subsequent increment after 6 months on alternate 1 Jan / 1 Jul.<br />
+              • <a href="#matrix" onclick="switchTab('matrix'); return false;" style="color:#1D4ED8; font-weight:800;">Open Full 7th CPC Pay Matrix →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENSION, COMMUTATION & GRATUITY CALCULATOR -->
+    <section class="hub-pane" id="pane-pension">
+      <div class="calc-card">
+        <div class="calc-head">🎖️ Pension, Commutation, Gratuity &amp; Leave Encashment</div>
+        <p class="small-muted" style="margin-bottom:10px;">Linked Factor Table: <strong id="penFactorVer">Loading...</strong> (editable via standalone <code>commutation-factors.js</code>).</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="penCat">Service &amp; Rank (Auto-sets MSP &amp; Max Commutation %)</label>
+              <select id="penCat" onchange="onPenServiceChange()">
+                <option value="army_jco">Army / Defence — JCO / OR (MSP ₹5,200 • Max 50% Commute)</option>
+                <option value="army_off">Army / Defence — Officer Lt–Brig (MSP ₹15,500 • Max 50%)</option>
+                <option value="army_mns">Army / Defence — MNS Officer (MSP ₹10,800 • Max 50%)</option>
+                <option value="army_majgen">Army / Defence — Maj Gen &amp; Above (No MSP • Max 50%)</option>
+                <option value="civ">Civilian — Central Govt OPS (No MSP • Max 40% Commute)</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penBasic">Last Drawn Basic Pay (₹)</label>
+                <input type="number" id="penBasic" value="49000" min="0" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penExtra">NPA / Group X Pay (Optional ₹)</label>
+                <input type="number" id="penExtra" value="0" min="0" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penDob">Date of Birth (Optional Auto-Age)</label>
+                <input type="date" id="penDob" onchange="syncAgeFromDates()" />
+              </div>
+              <div class="field">
+                <label for="penDor">Date of Retirement (Optional)</label>
+                <input type="date" id="penDor" onchange="syncAgeFromDates()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penAgeNext">Age on Next Birthday (Auto-Factor)</label>
+                <select id="penAgeNext" onchange="calcPension()"></select>
+              </div>
+              <div class="field">
+                <label for="penCommPct">Commutation % (<span id="penCommMaxHint">Max 50%</span>)</label>
+                <input type="number" id="penCommPct" value="50" min="0" max="50" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penYears">Qualifying Service (Years)</label>
+                <input type="number" id="penYears" value="28" min="0" max="45" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penMonths">Extra Months (0–11)</label>
+                <input type="number" id="penMonths" value="0" min="0" max="11" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penDa">DA / DR Rate (%)</label>
+                <input type="number" id="penDa" value="63" min="0" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penLeave">Accumulated Leave (Days, Max 300)</label>
+                <input type="number" id="penLeave" value="300" min="0" max="300" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcPension()">Calculate Pension &amp; Retirement Benefits</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="penRes"></div>
+            <div class="policy-box">
+              <strong>📌 Key Pension Rules:</strong><br />
+              • <strong>Commutation:</strong> Up to <strong>50%</strong> for Armed Forces &amp; <strong>40%</strong> for Civilian OPS; restored after <strong>15 years</strong>. DR continues on <strong>full</strong> basic pension.<br />
+              • <strong>Gratuity Cap:</strong> ₹25 Lakh when DA ≥ 50% (w.e.f. 01 Jan 2024), max 66 six-monthly periods (33 yrs).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 7TH CPC PAY MATRIX & POLICY -->
+    <section class="hub-pane" id="pane-matrix">
+      <div class="calc-card">
+        <div class="calc-head">📊 7th CPC Pay Matrix (Civilian &amp; Defence / Army Ranks)</div>
+        <p class="small-muted" style="margin-bottom:8px;">Switch between the amended <strong>Defence (Army Pay Rules 2017)</strong> and <strong>Civilian (CCS RP)</strong> Pay Matrices. Swipe horizontally to browse all levels.</p>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="mxBtnDef" onclick="setMatrixMode('defence')">🎖️ Defence / Army Matrix</button>
+          <button type="button" class="mode-btn" id="mxBtnCiv" onclick="setMatrixMode('civil')">🏛️ Civilian Central Govt Matrix</button>
+        </div>
+        <div class="scroll-hint">↔ Swipe table left/right • Cell column stays frozen on the left</div>
+        <div class="log-scroll" id="matrixTableWrap" style="max-height:58vh; overflow:auto;"></div>
+        <div class="policy-box">
+          <strong>📘 Fixation Policy Quick Link:</strong> Levels <strong>10B (Capt)</strong>, <strong>12A (Lt Col)</strong>, <strong>13 (Col)</strong> &amp; <strong>13A (Brig)</strong> reflect the amended Army Pay Rules 2017 ranges. Use the <a href="#fixation" onclick="switchTab('fixation'); return false;" style="color:#1D4ED8; font-weight:800;">Pay Fixation Calculator</a> to automatically compare Option 1 (Date of Promotion) vs. Option 2 (OPTFIX from DNI).
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PERSONNEL NUMBER CHECK SUFFIX ALPHABET -->
+    <section class="hub-pane" id="pane-suffix">
+      <div class="calc-card">
+        <div class="calc-head">🔤 Personnel / Army Number Suffix Alphabet Finder</div>
+        <p class="small-muted" style="margin-bottom:10px;">Computes or verifies the official check alphabet for any up to 8-digit Personnel Number using weighted sum (<code>9,8,7,6,5,4,3,2</code>) &amp; <code>MOD 11</code> (from your standalone <code>calc-suffix.js</code> module).</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="sfxInput">Enter Personnel Number (Digits only, or with Suffix to Verify)</label>
+              <input type="text" id="sfxInput" value="06383030" maxlength="16" placeholder="e.g. 6383030 or 06383030X" oninput="calcSuffixLetter()" />
+              <div class="small-muted" style="margin-top:4px;">Numbers shorter than 8 digits are automatically padded with leading <code>0</code>s. Optional prefixes (like IC-/JC-) are ignored.</div>
+            </div>
+            <button class="btn-primary" onclick="calcSuffixLetter()">Find / Verify Suffix Alphabet</button>
+          </div>
+          <div>
+            <div class="result-box" id="sfxRes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>ArthaNiti</strong> • Policy, 8th CPC, Markets &amp; Exams<br />
+      Educational &amp; Utility Calculators • Verify final claims against official DoE / PCDA orders
+    </footer>
+  </div>
+
+  <!-- Modular Calculator Scripts (Each Independently Editable/Replaceable) -->
+  <script src="./commutation-factors.js"></script>
+  <script src="./pay-matrix.js"></script>
+  <script src="./calc-da.js"></script>
+  <script src="./calc-fixation.js"></script>
+  <script src="./calc-pension.js"></script>
+  <script src="./calc-suffix.js"></script>
+</body>
+</html>
+<!-- END OF CALCULATORS.HTML -->
