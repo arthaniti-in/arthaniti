@@ -27,25 +27,25 @@
     },
     {
       "name": "SENSEX",
-      "value": "82,141",
-      "change": "-1.0%",
+      "value": "82,179",
+      "change": "-0.9%",
       "up": false
     }
   ],
   "marketCommodities": [
     {
       "name": "Crude",
-      "value": "$80.92",
+      "value": "$80.93",
       "up": false
     },
     {
       "name": "USD/INR",
-      "value": "₹92.83",
+      "value": "₹92.93",
       "up": true
     },
     {
       "name": "Gold",
-      "value": "$3,646",
+      "value": "$3,647",
       "up": true
     }
   ],
@@ -128,7 +128,7 @@
       "mrp": "₹499"
     }
   ],
-  "personalLogUpdated": "24 Dec 2026, 10:24 PM IST",
+  "personalLogUpdated": "25 Dec 2026, 04:53 PM IST",
   "nifty50Ticker": [
     {
       "sym": "RELIANCE",
