@@ -1,0 +1,83 @@
+{
+  "updated": "25 Dec 2026",
+  "note": "Add Departmental Policy Letters, Advisories & Forms below. For Free Read-Only items, paste the Google Drive share link in viewUrl (with Download/Print/Copy disabled in Drive). Leave viewUrl blank for ₹1 / ₹5 paid items so private Drive links stay protected.",
+  "items": [
+    {
+      "id": "OM-DA-63-2026",
+      "title": "OM 1/2(i)/2026-E.II(B) — Revised 63% DA/DR Order",
+      "category": "Policy Letter",
+      "cpc": "7th CPC",
+      "keywords": "da dr 63 om order dearness allowance relief 7th cpc july 2026 letter",
+      "readTier": "free",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Official DoE order enhancing DA/DR to 63% w.e.f. 01 Jul 2026."
+    },
+    {
+      "id": "COMP-LTC-2026",
+      "title": "CCS (LTC) Rules Compendium (Block 2026–2029) & Air Travel Advisory",
+      "category": "Advisory",
+      "cpc": "7th CPC",
+      "keywords": "ltc leave travel concession block 2026 2029 air ticket irctc balmer lawrie encashment advisory letter",
+      "readTier": "free",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Consolidated LTC rules, authorized booking agencies, NE/J&K air relaxation & 10-day EL encashment."
+    },
+    {
+      "id": "FORM-OPTFIX-FR22",
+      "title": "Promotion / MACP Pay Fixation Option Form (FR 22 / OPTFIX)",
+      "category": "Form",
+      "cpc": "7th CPC",
+      "keywords": "optfix fr 22 promotion macp option form fixation dni army civil format pdf",
+      "readTier": "paid1",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Ready-to-fill option form format for opting fixation from Date of Promotion vs DNI (1 Jan / 1 Jul)."
+    },
+    {
+      "id": "COMP-MACP-RULES",
+      "title": "MACP Scheme Consolidated Guidelines (Civilian & Defence PBOR)",
+      "category": "Policy Letter",
+      "cpc": "7th CPC",
+      "keywords": "macp modified assured career progression 10 20 30 8 16 24 army defence dopt letter",
+      "readTier": "paid1",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "DoPT & MoD consolidated instructions on MACP eligibility, benchmark & pay fixation."
+    },
+    {
+      "id": "FORM-CEA-HOSTEL",
+      "title": "Children Education Allowance (CEA) & Hostel Subsidy Claim Form",
+      "category": "Form",
+      "cpc": "7th CPC",
+      "keywords": "cea children education allowance hostel subsidy claim form format 2812 8437",
+      "readTier": "free",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Standard self-declaration & bonafide school certificate format for ₹2,812.50/mo CEA claim."
+    },
+    {
+      "id": "FORM-COMMUTE-PEN",
+      "title": "Pension & Commutation Application Checklist + Ready Forms",
+      "category": "Form",
+      "cpc": "7th CPC",
+      "keywords": "pension commutation gratuity retirement form checklist army civil ops 25 lakh",
+      "readTier": "paid1",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Step-by-step pre-retirement checklist, commutation form & gratuity claim guide."
+    },
+    {
+      "id": "ADV-LEAVE-CCL-EL",
+      "title": "CCS (Leave) Advisory — EL Encashment, HPL & 730-Day CCL Rules",
+      "category": "Advisory",
+      "cpc": "7th CPC",
+      "keywords": "leave el hpl ccl child care leave 300 730 encashment advisory dopt",
+      "readTier": "free",
+      "viewUrl": "",
+      "hasDownload5": true,
+      "summary": "Quick departmental advisory covering Earned Leave, Half Pay Leave & Child Care Leave limits."
+    }
+  ]
+}
