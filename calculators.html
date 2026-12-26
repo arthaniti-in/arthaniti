@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ArthaNiti — DA, Pay Fixation, Pension &amp; Suffix Calculators</title>
+  <meta name="description" content="ArthaNiti Pay Commission &amp; Policy Calculators (7th CPC): Smart Date-Wise DA, Promotion Pay Fixation (OPTFIX), Pension &amp; Commutation, 7th CPC Civil &amp; Defence Pay Matrix, and Personnel Number Suffix Calculator." />
+  <meta name="theme-color" content="#162A45" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    .hub-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1; }
+    .hub-tab { flex: 0 0 auto; border: 1px solid #CBD5E1; background: #FFFFFF; color: #162A45; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .hub-tab.active { background: #162A45; color: #FFFFFF; border-color: #162A45; }
+    .hub-pane { display: none; padding: 10px; }
+    .hub-pane.active { display: block; }
+    .calc-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 10px; padding: 12px; box-shadow: 0 2px 6px rgba(15,30,51,0.05); }
+    .calc-head { font-size: 14px; font-weight: 800; color: #162A45; margin-bottom: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .date-row { display: flex; gap: 6px; align-items: center; }
+    .btn-today { background: #162A45; color: #FFFFFF; border: none; border-radius: 7px; padding: 8px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .check-row { display: flex; align-items: center; gap: 8px; background: #F8FAFC; padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 7px; margin-bottom: 10px; }
+    .check-row input { width: auto; margin: 0; }
+    .check-row label { margin: 0; font-size: 11.5px; font-weight: 600; color: #162A45; cursor: pointer; }
+    .btn-back { background: #F59E0B; color: #0F1E33; text-decoration: none; padding: 6px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 800; }
+    .warn-strip { font-size: 10.5px; color: #B45309; background: #FEF3C7; border: 1px solid #FDE68A; padding: 6px 8px; border-radius: 6px; margin-bottom: 8px; }
+    .da-tbl-wrap { max-height: 62vh; overflow-y: auto; border: 1px solid #E2E8F0; border-radius: 7px; }
+    .da-tbl-wrap th { position: sticky; top: 0; background: #F8FAFC; z-index: 2; padding: 6px; }
+    .da-tbl-wrap td { padding: 6px; }
+    .use-btn { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 5px; padding: 3px 8px; font-size: 10.5px; font-weight: 700; cursor: pointer; }
+    .mode-switch { display: flex; gap: 6px; margin-bottom: 8px; }
+    .mode-btn { flex: 1; padding: 7px 8px; border: 1px solid #CBD5E1; background: #F8FAFC; color: #162A45; border-radius: 7px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .mode-btn.active { background: #162A45; color: #FFFFFF; border-color: #162A45; }
+    .policy-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3px solid #1D4ED8; border-radius: 7px; padding: 8px 10px; font-size: 11px; color: #334155; margin-top: 10px; line-height: 1.45; }
+    @media (min-width: 720px) {
+      .da-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; align-items: start; }
+    }
+
+    /* Highlighted Previous-Rank Basic Pay / Slab Selector Box */
+    .feeder-slab-box {
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #3B82F6;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .feeder-slab-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #1E3A8A;
+      margin-bottom: 2px;
+    }
+    .feeder-slab-sub {
+      font-size: 10px;
+      color: #475569;
+      margin-bottom: 7px;
+      line-height: 1.32;
+    }
+    .feeder-slab-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-top: 6px;
+      padding: 5px 7px;
+      border-radius: 6px;
+      line-height: 1.32;
+    }
+    .feeder-slab-status.crossed {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .feeder-slab-status.below {
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    /* Excel-Style Freeze Panes for Pay Matrix Table (Top Header + Left Cell Column Frozen) */
+    #matrixTableWrap {
+      max-height: 70vh !important;
+      overflow: auto !important;
+      position: relative;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+      -webkit-overflow-scrolling: touch;
+    }
+    #matrixTableWrap table {
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      width: max-content;
+      min-width: 100%;
+    }
+    #matrixTableWrap thead th {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 4 !important;
+      background: #162A45 !important;
+      color: #FFFFFF !important;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 8px 10px !important;
+      border-bottom: 2px solid #0F1E33;
+      border-right: 1px solid #29466E;
+      box-shadow: 0 2px 4px rgba(15, 30, 51, 0.22);
+    }
+    #matrixTableWrap thead th:first-child {
+      position: sticky !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 6 !important;
+      background: #0F1E33 !important;
+      color: #FCD34D !important;
+      min-width: 54px;
+      text-align: center;
+      border-right: 2px solid #F59E0B;
+    }
+    #matrixTableWrap tbody td {
+      white-space: nowrap;
+      padding: 6px 10px !important;
+      border-bottom: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    #matrixTableWrap tbody tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    #matrixTableWrap tbody td:first-child {
+      position: sticky !important;
+      left: 0 !important;
+      z-index: 3 !important;
+      background: #EEF2F7 !important;
+      color: #162A45;
+      font-weight: 800;
+      min-width: 54px;
+      text-align: center;
+      border-right: 2px solid #CBD5E1;
+    }
+
+    /* Freeze Top Header on DA History Table too */
+    .da-tbl-wrap table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+    }
+    .da-tbl-wrap thead th {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 4 !important;
+      background: #162A45 !important;
+      color: #FFFFFF !important;
+      border-bottom: 2px solid #0F1E33;
+    }
+
+    /* Full-Screen Desktop Expansion (Mobile Layout Unchanged) */
+    @media (min-width: 900px) {
+      body { background: #F1F5F9; }
+      .app-shell {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        min-height: 100vh;
+      }
+      .topbar { padding: 10px 22px; }
+      .hub-bar { padding: 9px 22px; gap: 8px; }
+      .hub-pane { padding: 14px 22px; }
+      .calc-card { padding: 16px 18px; }
+      .da-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+        align-items: start;
+      }
+      #matrixTableWrap { max-height: 72vh !important; }
+      .da-tbl-wrap { max-height: 70vh; }
+    }
+
+    /* Modular Offline Language Switcher (EN | हिन्दी | ଓଡ଼ିଆ) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2.5px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1.15;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #F59E0B;
+      color: #0F1E33;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icon.png" alt="ArthaNiti Logo" />
+        <div>
+          <h1 data-i18n="calc.title">ArthaNiti Calculators</h1>
+          <p data-i18n="calc.sub">Civilian &amp; Defence • Pay Commission &amp; Policy</p>
+        </div>
+      </div>
+      <div class="header-actions" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+        <div class="lang-switch" role="group" aria-label="Choose Language">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true" onclick="setArthaLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false" onclick="setArthaLang('hi')">हिन्दी</button>
+          <button type="button" class="lang-btn" data-lang="or" aria-pressed="false" onclick="setArthaLang('or')">ଓଡ଼ିଆ</button>
+        </div>
+        <a class="btn-back" href="./index.html" data-i18n="calc.back">← Home</a>
+      </div>
+    </header>
+
+    <nav class="hub-bar" id="hubTabs">
+      <button class="hub-tab active" data-tab="da" onclick="switchTab('da')" data-i18n="calc.tabDa">🧮 DA Calc</button>
+      <button class="hub-tab" data-tab="datable" onclick="switchTab('datable')" data-i18n="calc.tabTbl">📅 DA Table</button>
+      <button class="hub-tab" data-tab="fixation" onclick="switchTab('fixation')" data-i18n="calc.tabFix">📈 Pay Fixation</button>
+      <button class="hub-tab" data-tab="pension" onclick="switchTab('pension')" data-i18n="calc.tabPen">🎖️ Pension</button>
+      <button class="hub-tab" data-tab="matrix" onclick="switchTab('matrix')" data-i18n="calc.tabMx">📊 Pay Matrix</button>
+      <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')" data-i18n="calc.tabSfx">🔤 No. Suffix</button>
+    </nav>
+
+    <!-- TAB 1: SMART DATE-WISE DA CALCULATOR -->
+    <main class="hub-pane active" id="pane-da">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="da.head">🧮 Smart Date-Wise DA Calculator (Civil &amp; Army)</div>
+        <p class="small-muted" style="margin-bottom:10px;" data-i18n-html="da.introHtml">7th CPC Rule: DA applies on <strong>Basic Pay + MSP</strong> (eligible Defence ranks) + <strong>NPA</strong> (if applicable), plus separately on <strong>TPTA (TPAL)</strong> based on Pay Level &amp; City class.</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="dDate" data-i18n="da.lblDate">Calculation Date (Default: Today • Pick Any Back Date)</label>
+              <div class="date-row">
+                <input type="date" id="dDate" min="2006-01-01" oninput="onDaDateChange()" onchange="onDaDateChange()" style="flex:1;" />
+                <button type="button" class="btn-today" onclick="resetDaDate()" data-i18n="da.btnToday">Today</button>
+              </div>
+              <div id="dDateHint" style="font-size:10.5px; margin-top:4px; color:#047857; font-weight:700;"></div>
+            </div>
+
+            <div class="field">
+              <label for="dCat" data-i18n="da.lblCat">Service &amp; Rank (Auto-sets MSP)</label>
+              <select id="dCat" onchange="onDaCatChange()">
+                <option value="civ">Civilian — Central Govt (No MSP)</option>
+                <option value="army_off">Army / Defence — Officer (Lt to Brig / Eq. • MSP ₹15,500)</option>
+                <option value="army_mns">Army / Defence — MNS Officer (MSP ₹10,800)</option>
+                <option value="army_jco">Army / Defence — JCO / OR / Jawan (MSP ₹5,200)</option>
+                <option value="army_majgen">Army / Defence — Maj Gen &amp; Above (Level 14+ • No MSP)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dLevel" data-i18n="da.lblLevel">Pay Matrix Level (Auto-sets TPTA Slab)</label>
+              <select id="dLevel" onchange="calcDA()">
+                <option value="14_car">Level 14–18 (Army: Maj Gen to COAS) — ₹15,750 in lieu of Staff Car</option>
+                <option value="14_norm">Level 14–18 (Army: Maj Gen to COAS) — Normal TPTA Rate</option>
+                <option value="9_13a" selected>Level 9–13A (Army: Lt, Capt 10B, Maj, Lt Col 12A, Col, Brig 13A)</option>
+                <option value="3_8">Level 3–8 (Army: Sep, Nk, Hav, Nb Sub, Sub, Sub Maj)</option>
+                <option value="1_2">Level 1 &amp; 2 (Civilian — Auto-checks ₹24,200 Basic rule)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="dBasic" data-i18n="da.lblBasic">Basic Pay (₹)</label>
+              <input type="number" id="dBasic" value="56100" min="0" oninput="calcDA()" />
+            </div>
+
+            <div class="field">
+              <label for="dCity" data-i18n="da.lblCity">City Class for TPTA / TPAL</label>
+              <select id="dCity" onchange="calcDA()">
+                <option value="tpta">Higher TPTA City (All X-Class + 11 Listed Y-Class)</option>
+                <option value="other">Other Y-Class / Z-Class City (All Other Places)</option>
+                <option value="none">Not Applicable (Official Car / Field / Full-Month Leave)</option>
+              </select>
+              <details style="margin-top:5px; font-size:10.5px; color:#475569;">
+                <summary style="cursor:pointer; font-weight:700; color:#1D4ED8;" data-i18n="da.tptaSummary">View 19 Higher-Rate TPTA Cities (X + 11 Listed Y)</summary>
+                <p style="margin-top:4px; line-height:1.4;"><strong>X-Class (8):</strong> Ahmedabad, Bengaluru, Chennai, Delhi, Greater Mumbai, Hyderabad, Kolkata, Pune.<br /><strong>Listed Y-Class (11):</strong> Coimbatore, Ghaziabad, Indore, Jaipur, Kanpur, Kochi, Kozhikode, Lucknow, Nagpur, Patna, Surat.<br /><em>All other Y-class (e.g., Bhubaneswar, Bhopal) &amp; Z-class cities use the "Other Places" rate.</em></p>
+              </details>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="dDis" onchange="calcDA()" />
+              <label for="dDis" data-i18n="da.lblDis">Qualifying Disability / Divyang (Double TPTA, min ₹2,250 + DA)</label>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="dRate" data-i18n="da.lblRate">DA Rate (%) — Auto from Date</label>
+                <input type="number" id="dRate" value="63" min="0" step="1" oninput="onDaRateManual()" />
+              </div>
+              <div class="field">
+                <label for="dNpa" data-i18n="da.lblNpa">NPA (Optional ₹)</label>
+                <input type="number" id="dNpa" value="0" min="0" placeholder="Medical Officers" oninput="calcDA()" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button class="btn-primary" onclick="calcDA()" style="margin-bottom:8px;" data-i18n="da.btnCalc">Calculate DA &amp; TPTA Breakdown</button>
+            <div class="result-box" id="daRes"></div>
+            <div class="calc-thanks" style="margin-top:10px;">
+              <span data-i18n="da.thanksQ">Found this free calculator helpful?</span><br />
+              <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-top:6px;">
+                <a class="btn-primary btn-green" id="calcWaBtn" href="#" target="_blank" rel="noopener" style="width:auto; padding:6px 10px; font-size:11px;" data-i18n="da.thanksWa">💬 Say Thanks on WhatsApp</a>
+                <button type="button" onclick="copyCalcUpi()" style="margin-top:0;" data-i18n="da.thanksUpi">💛 Copy ₹1 UPI Token</button>
+              </div>
+              <div class="small-muted" style="margin-top:5px;">UPI ID: <strong id="calcUpiText">Loading...</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: FULL 6TH & 7TH CPC DA RATE TABLE (2006-2026) -->
+    <section class="hub-pane" id="pane-datable">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="dat.head">📅 6th &amp; 7th CPC DA / DR Rate History (2006–2026)</div>
+        <p class="small-muted" style="margin-bottom:8px;" data-i18n-html="dat.introHtml">Covers <strong>7th CPC (2016–2026)</strong> and <strong>6th CPC (01 Jan 2006 – 01 Jul 2015, informative reference)</strong>. Tap <strong>Use</strong> on any row to load that date in the DA Calculator.</p>
+        <div class="da-tbl-wrap">
+          <table class="log-tbl" style="font-size:11.5px;">
+            <thead>
+              <tr><th data-i18n="dat.colFrom">Effective From</th><th data-i18n="dat.colCpc">CPC</th><th data-i18n="dat.colDa">DA / DR</th><th data-i18n="dat.colNote">Change / Note</th><th data-i18n="dat.colAct">Action</th></tr>
+            </thead>
+            <tbody id="daTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PAY FIXATION & BENEFICIAL OPTION (OPTFIX) -->
+    <section class="hub-pane" id="pane-fixation">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="fix.head">📈 Promotion / MACP Pay Fixation &amp; Beneficial Option (OPTFIX)</div>
+        <p class="small-muted" style="margin-bottom:10px;" data-i18n-html="fix.introHtml">Compares <strong>Option 1 (Date of Promotion)</strong> vs. <strong>Option 2 (OPTFIX from DNI: 1 Jan / 1 Jul)</strong> using the official 7th CPC Pay Matrix and highlights the more beneficial option.</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="fMode" data-i18n="fix.lblMode">Pay Matrix Applicable</label>
+              <select id="fMode" onchange="onFixModeChange()">
+                <option value="defence" selected>Defence / Army Pay Matrix (Amended 2017 — Incl. 5A, 10B, 12A, 13A)</option>
+                <option value="civil">Civilian Central Govt Pay Matrix (CCS RP Rules)</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fFromLevel" data-i18n="fix.lblFrom">Current (Feeder) Level</label>
+                <select id="fFromLevel" onchange="onFixFromLevelChange()"></select>
+              </div>
+              <div class="field">
+                <label for="fToLevel" data-i18n="fix.lblTo">Promoted / MACP Level</label>
+                <select id="fToLevel" onchange="calcFixation()"></select>
+              </div>
+            </div>
+
+            <div class="feeder-slab-box">
+              <div class="feeder-slab-title" data-i18n="fix.slabTitle">💰 Your Current Basic Pay / Pay Slab (Previous Rank)</div>
+              <div class="feeder-slab-sub" data-i18n-html="fix.slabSubHtml">Promoted after 7–8+ years? Type your actual <strong>Current Basic Pay</strong> OR pick your <strong>Pay Slab (Cell)</strong> below — even if you already crossed the next rank's initial pay.</div>
+              <div class="two-col">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="fBasicInput" data-i18n="fix.lblBasicInp">Type Current Basic Pay (₹)</label>
+                  <input type="number" id="fBasicInput" min="18000" step="100" placeholder="e.g. 46200" oninput="onDirectBasicInput()" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="fCell" data-i18n="fix.lblCellSel">Or Pick Pay Slab / Cell</label>
+                  <select id="fCell" onchange="onCellSelectChange()"></select>
+                </div>
+              </div>
+              <div id="fSlabStatus" class="feeder-slab-status below">Select your current slab or type your Basic Pay above.</div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fPromDate" data-i18n="fix.lblPromDate">Date of Promotion / MACP</label>
+                <input type="date" id="fPromDate" oninput="calcFixation()" onchange="calcFixation()" />
+              </div>
+              <div class="field">
+                <label for="fDni" data-i18n="fix.lblDni">Existing Annual DNI</label>
+                <select id="fDni" onchange="calcFixation()">
+                  <option value="7" selected>01 July</option>
+                  <option value="1">01 January</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="fDa" data-i18n="fix.lblDa">DA Rate (%) for Comparison</label>
+                <input type="number" id="fDa" value="63" min="0" oninput="calcFixation()" />
+              </div>
+              <div class="field">
+                <label for="fMonths" data-i18n="fix.lblMonths">Comparison Window</label>
+                <select id="fMonths" onchange="calcFixation()">
+                  <option value="24" selected>24 Months (2 Years)</option>
+                  <option value="36">36 Months (3 Years)</option>
+                </select>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcFixation()" data-i18n="fix.btnCalc">Compare Options &amp; Find Best Choice</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="fixRes"></div>
+            <div class="policy-box">
+              <strong>📌 OPTFIX Policy Brief (FR 22 / Army Pay Rules):</strong><br />
+              • <strong>Option 1 (Date of Promotion):</strong> 1 notional increment in lower level → equal/next higher cell in promoted level. Next increment after completing 6 months (on 1 Jan or 1 Jul).<br />
+              • <strong>Option 2 (OPTFIX from DNI):</strong> Direct placement in promoted level on promotion date; on DNI, receive 2 increments (1 annual + 1 promotional) in feeder level → re-fixed in promoted level; subsequent increment after 6 months on alternate 1 Jan / 1 Jul.<br />
+              • <a href="#matrix" onclick="switchTab('matrix'); return false;" style="color:#1D4ED8; font-weight:800;">Open Full 7th CPC Pay Matrix →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PENSION, COMMUTATION & GRATUITY CALCULATOR -->
+    <section class="hub-pane" id="pane-pension">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="pen.head">🎖️ Pension, Commutation, Gratuity &amp; Leave Encashment</div>
+        <p class="small-muted" style="margin-bottom:10px;">Linked Factor Table: <strong id="penFactorVer">Loading...</strong> (editable via standalone <code>commutation-factors.js</code>).</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="penCat" data-i18n="pen.lblCat">Service &amp; Rank (Auto-sets MSP &amp; Max Commutation %)</label>
+              <select id="penCat" onchange="onPenServiceChange()">
+                <option value="army_jco">Army / Defence — JCO / OR (MSP ₹5,200 • Max 50% Commute)</option>
+                <option value="army_off">Army / Defence — Officer Lt–Brig (MSP ₹15,500 • Max 50%)</option>
+                <option value="army_mns">Army / Defence — MNS Officer (MSP ₹10,800 • Max 50%)</option>
+                <option value="army_majgen">Army / Defence — Maj Gen &amp; Above (No MSP • Max 50%)</option>
+                <option value="civ">Civilian — Central Govt OPS (No MSP • Max 40% Commute)</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penBasic" data-i18n="pen.lblBasic">Last Drawn Basic Pay (₹)</label>
+                <input type="number" id="penBasic" value="49000" min="0" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penExtra" data-i18n="pen.lblExtra">NPA / Group X Pay (Optional ₹)</label>
+                <input type="number" id="penExtra" value="0" min="0" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penDob" data-i18n="pen.lblDob">Date of Birth (Optional Auto-Age)</label>
+                <input type="date" id="penDob" onchange="syncAgeFromDates()" />
+              </div>
+              <div class="field">
+                <label for="penDor" data-i18n="pen.lblDor">Date of Retirement (Optional)</label>
+                <input type="date" id="penDor" onchange="syncAgeFromDates()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penAgeNext" data-i18n="pen.lblAge">Age on Next Birthday (Auto-Factor)</label>
+                <select id="penAgeNext" onchange="calcPension()"></select>
+              </div>
+              <div class="field">
+                <label for="penCommPct">Commutation % (<span id="penCommMaxHint">Max 50%</span>)</label>
+                <input type="number" id="penCommPct" value="50" min="0" max="50" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penYears" data-i18n="pen.lblYears">Qualifying Service (Years)</label>
+                <input type="number" id="penYears" value="28" min="0" max="45" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penMonths" data-i18n="pen.lblMonths">Extra Months (0–11)</label>
+                <input type="number" id="penMonths" value="0" min="0" max="11" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="penDa" data-i18n="pen.lblDa">DA / DR Rate (%)</label>
+                <input type="number" id="penDa" value="63" min="0" oninput="calcPension()" />
+              </div>
+              <div class="field">
+                <label for="penLeave" data-i18n="pen.lblLeave">Accumulated Leave (Days, Max 300)</label>
+                <input type="number" id="penLeave" value="300" min="0" max="300" oninput="calcPension()" />
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcPension()" data-i18n="pen.btnCalc">Calculate Pension &amp; Retirement Benefits</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="penRes"></div>
+            <div class="policy-box">
+              <strong>📌 Key Pension Rules:</strong><br />
+              • <strong>Commutation:</strong> Up to <strong>50%</strong> for Armed Forces &amp; <strong>40%</strong> for Civilian OPS; restored after <strong>15 years</strong>. DR continues on <strong>full</strong> basic pension.<br />
+              • <strong>Gratuity Cap:</strong> ₹25 Lakh when DA ≥ 50% (w.e.f. 01 Jan 2024), max 66 six-monthly periods (33 yrs).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 7TH CPC PAY MATRIX & POLICY -->
+    <section class="hub-pane" id="pane-matrix">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="mx.head">📊 7th CPC Pay Matrix (Civilian &amp; Defence / Army Ranks)</div>
+        <p class="small-muted" style="margin-bottom:8px;" data-i18n-html="mx.introHtml">Switch between the amended <strong>Defence (Army Pay Rules 2017)</strong> and <strong>Civilian (CCS RP)</strong> Pay Matrices. Swipe horizontally to browse all levels.</p>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="mxBtnDef" onclick="setMatrixMode('defence')" data-i18n="mx.btnDef">🎖️ Defence / Army Matrix</button>
+          <button type="button" class="mode-btn" id="mxBtnCiv" onclick="setMatrixMode('civil')" data-i18n="mx.btnCiv">🏛️ Civilian Central Govt Matrix</button>
+        </div>
+        <div class="scroll-hint" data-i18n="mx.hint">↕↔ Scroll up/down &amp; left/right • Top Level headings &amp; left Cell column stay frozen</div>
+        <div class="log-scroll" id="matrixTableWrap"></div>
+        <div class="policy-box">
+          <strong>📘 Fixation Policy Quick Link:</strong> Levels <strong>10B (Capt)</strong>, <strong>12A (Lt Col)</strong>, <strong>13 (Col)</strong> &amp; <strong>13A (Brig)</strong> reflect the amended Army Pay Rules 2017 ranges. Use the <a href="#fixation" onclick="switchTab('fixation'); return false;" style="color:#1D4ED8; font-weight:800;">Pay Fixation Calculator</a> to automatically compare Option 1 (Date of Promotion) vs. Option 2 (OPTFIX from DNI).
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PERSONNEL NUMBER CHECK SUFFIX ALPHABET -->
+    <section class="hub-pane" id="pane-suffix">
+      <div class="calc-card">
+        <div class="calc-head" data-i18n="sfx.head">🔤 Personnel / Army Number Suffix Alphabet Finder</div>
+        <p class="small-muted" style="margin-bottom:10px;">Computes or verifies the official check alphabet for any up to 8-digit Personnel Number using weighted sum (<code>9,8,7,6,5,4,3,2</code>) &amp; <code>MOD 11</code> (from your standalone <code>calc-suffix.js</code> module).</p>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="sfxInput" data-i18n="sfx.lblInp">Enter Personnel Number (Digits only, or with Suffix to Verify)</label>
+              <input type="text" id="sfxInput" value="06383030" maxlength="16" placeholder="e.g. 6383030 or 06383030X" oninput="calcSuffixLetter()" />
+              <div class="small-muted" style="margin-top:4px;">Numbers shorter than 8 digits are automatically padded with leading <code>0</code>s. Optional prefixes (like IC-/JC-) are ignored.</div>
+            </div>
+            <button class="btn-primary" onclick="calcSuffixLetter()" data-i18n="sfx.btnCalc">Find / Verify Suffix Alphabet</button>
+          </div>
+          <div>
+            <div class="result-box" id="sfxRes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" data-i18n-html="ftr.calcHtml">
+      <strong>ArthaNiti</strong> • Pay Commission, Policy, Markets &amp; Exams<br />
+      Educational &amp; Utility Calculators • Verify final claims against official DoE / PCDA orders
+    </footer>
+  </div>
+
+  <!-- Modular Calculator Scripts (Each Independently Editable/Replaceable) -->
+  <script src="./commutation-factors.js"></script>
+  <script src="./pay-matrix.js"></script>
+  <script src="./calc-da.js"></script>
+  <script src="./calc-fixation.js"></script>
+  <script>
+    // Sync Direct Basic Pay Input <-> Feeder Level Slab Dropdown (#fCell)
+    (function () {
+      function parseRupeeFromText(txt) {
+        const s = String(txt || '');
+        const mRupee = s.match(/₹\s*([\d,]+)/);
+        if (mRupee) return Number(mRupee[1].replace(/,/g, '')) || 0;
+        const nums = s.match(/\d[\d,]*/g) || [];
+        let best = 0;
+        nums.forEach(n => {
+          const v = Number(n.replace(/,/g, ''));
+          if (v >= 10000 && v > best) best = v;
+        });
+        return best;
+      }
+
+      function getCellPays() {
+        const sel = document.getElementById('fCell');
+        if (!sel) return [];
+        return Array.from(sel.options).map((opt, idx) => ({
+          idx,
+          text: opt.text || '',
+          pay: parseRupeeFromText(opt.text) || parseRupeeFromText(opt.value)
+        }));
+      }
+
+      function getPromotedMinPay() {
+        const toSel = document.getElementById('fToLevel');
+        if (!toSel || toSel.selectedIndex < 0) return 0;
+        return parseRupeeFromText(toSel.options[toSel.selectedIndex].text);
+      }
+
+      function updateSlabBadge(customNote) {
+        const statusEl = document.getElementById('fSlabStatus');
+        const sel = document.getElementById('fCell');
+        if (!statusEl || !sel || sel.selectedIndex < 0) return;
+
+        const cells = getCellPays();
+        const cur = cells[sel.selectedIndex];
+        if (!cur) return;
+
+        const promoMin = getPromotedMinPay();
+        const prefix = customNote ? (customNote + ' • ') : '';
+        if (promoMin > 0 && cur.pay >= promoMin) {
+          statusEl.className = 'feeder-slab-status crossed';
+          statusEl.innerHTML = `${prefix}✅ <strong>${cur.text}</strong> has already reached/crossed the promoted level's initial pay (₹${promoMin.toLocaleString('en-IN')}) — your pay is fixed in a <strong>higher slab</strong> of the promoted rank.`;
+        } else if (promoMin > 0) {
+          statusEl.className = 'feeder-slab-status below';
+          statusEl.innerHTML = `${prefix}📌 Selected <strong>${cur.text}</strong> (below promoted level initial ₹${promoMin.toLocaleString('en-IN')}). Promoted after 7–8+ yrs? Pick a higher Cell or type your actual Basic Pay above.`;
+        } else {
+          statusEl.className = 'feeder-slab-status below';
+          statusEl.innerHTML = `${prefix}📌 Selected <strong>${cur.text}</strong>.`;
+        }
+      }
+
+      window.syncBasicFromCell = function () {
+        const sel = document.getElementById('fCell');
+        const inp = document.getElementById('fBasicInput');
+        if (!sel || !inp || sel.selectedIndex < 0) return;
+        const cells = getCellPays();
+        const cur = cells[sel.selectedIndex];
+        if (cur && cur.pay > 0) inp.value = cur.pay;
+        updateSlabBadge('');
+      };
+
+      window.onCellSelectChange = function () {
+        if (typeof window.calcFixation === 'function') window.calcFixation();
+        window.syncBasicFromCell();
+      };
+
+      window.onDirectBasicInput = function () {
+        const inp = document.getElementById('fBasicInput');
+        const sel = document.getElementById('fCell');
+        if (!inp || !sel) return;
+        const typed = Number(inp.value) || 0;
+        if (typed < 10000) return;
+
+        const cells = getCellPays();
+        if (!cells.length) return;
+
+        let match = cells.find(c => c.pay === typed);
+        let note = '';
+        if (!match) {
+          match = cells.find(c => c.pay >= typed) || cells[cells.length - 1];
+          note = `Snapped ₹${typed.toLocaleString('en-IN')} → nearest slab`;
+        }
+        if (match) {
+          sel.selectedIndex = match.idx;
+          if (typeof window.calcFixation === 'function') window.calcFixation();
+          updateSlabBadge(note);
+        }
+      };
+
+      // Keep direct input & crossing hint synced whenever Matrix Mode / Levels change
+      ['fMode', 'fFromLevel', 'fToLevel'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', () => setTimeout(window.syncBasicFromCell, 0));
+      });
+
+      // Initial sync after calc-fixation.js finishes populating dropdowns
+      setTimeout(window.syncBasicFromCell, 0);
+    })();
+  </script>
+  <script src="./calc-pension.js"></script>
+  <script src="./calc-suffix.js"></script>
+  <script src="./lang.js"></script>
+</body>
+</html>
+<!-- END OF CALCULATORS.HTML (FULL VERSION) -->
