@@ -422,42 +422,56 @@
       flex-wrap: wrap;
     }
 
-    /* Coded Animated SVG Logo in Top Bar (Live Compass Needle + Rising Green Arrow) */
+    /* Coded Animated SVG Logo in Top Bar (Subtle Needle Dwindle + Arrow Pulse + Running Border Light) */
     .brand-logo-svg {
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      border: none;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34), 0 0 8px rgba(251, 191, 36, 0.22);
       flex-shrink: 0;
       display: block;
+      overflow: hidden;
+    }
+    .brand-logo-svg .an-border-glow,
+    .brand-logo-svg .an-border-light {
+      animation: anBorderRun 2.6s linear infinite;
+      will-change: stroke-dashoffset;
     }
     .brand-logo-svg .an-needle {
       transform-box: view-box;
       transform-origin: 50px 50px;
-      animation: anCompassLive 5.2s ease-in-out infinite;
+      animation: anNeedleDwindle 4.4s ease-in-out infinite;
       will-change: transform;
     }
     .brand-logo-svg .an-arrow {
-      animation: anArrowGlide 2.8s ease-in-out infinite;
+      transform-box: view-box;
+      transform-origin: 50px 72px;
+      animation: anArrowPulse 2.6s ease-in-out infinite;
       will-change: transform;
     }
-    @keyframes anCompassLive {
-      0%, 100% { transform: rotate(0deg); }
-      18% { transform: rotate(22deg); }
-      34% { transform: rotate(-16deg); }
-      52% { transform: rotate(10deg); }
-      68% { transform: rotate(-6deg); }
-      84% { transform: rotate(4deg); }
+    @keyframes anBorderRun {
+      0% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -349.1; }
     }
-    @keyframes anArrowGlide {
-      0%, 100% { transform: translateY(0px); filter: brightness(1); }
-      50% { transform: translateY(-2.4px); filter: brightness(1.16); }
+    @keyframes anNeedleDwindle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(7deg); }
+      40% { transform: rotate(-5.5deg); }
+      60% { transform: rotate(3.5deg); }
+      78% { transform: rotate(-2deg); }
+      90% { transform: rotate(1deg); }
+    }
+    @keyframes anArrowPulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.075); filter: brightness(1.16); }
     }
     @media (min-width: 900px) {
       .brand-logo-svg { width: 46px; height: 46px; }
     }
     @media (prefers-reduced-motion: reduce) {
+      .brand-logo-svg .an-border-glow,
+      .brand-logo-svg .an-border-light,
       .brand-logo-svg .an-needle,
       .brand-logo-svg .an-arrow { animation: none; }
     }
@@ -473,7 +487,20 @@
     <header class="topbar">
       <div class="brand">
         <svg class="brand-logo-svg" viewBox="0 0 100 100" role="img" aria-label="ArthaNiti Animated Logo" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="anBorderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047" />
+              <stop offset="28%" stop-color="#FFFFFF" />
+              <stop offset="55%" stop-color="#F59E0B" />
+              <stop offset="80%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#FFFFFF" />
+            </linearGradient>
+          </defs>
           <rect width="100" height="100" rx="20" fill="#152A44" />
+          <!-- Base Square Border + Moving Illuminating Light -->
+          <rect x="2.5" y="2.5" width="95" height="95" rx="18" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" />
+          <rect class="an-border-glow" x="2.5" y="2.5" width="95" height="95" rx="18" fill="none" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" stroke-dasharray="84 265.1" opacity="0.45" />
+          <rect class="an-border-light" x="2.5" y="2.5" width="95" height="95" rx="18" fill="none" stroke="url(#anBorderGrad)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="84 265.1" />
           <!-- Outer Gold Shield -->
           <path d="M43 17.5 C34 21.5 24 23.5 16.5 24.5 L16.5 47 C16.5 68 31 82.5 50 90 C69 82.5 83.5 68 83.5 47 L83.5 24.5 C76 23.5 66 21.5 57 17.5 L57 22.5 C64 25.5 72.5 27.2 78.5 28 L78.5 47 C78.5 64.8 66.2 77.6 50 84.5 C33.8 77.6 21.5 64.8 21.5 47 L21.5 28 C27.5 27.2 36 25.5 43 22.5 Z" fill="#F59E0B" />
           <!-- Inner White Shield Band -->
@@ -489,12 +516,12 @@
             <polygon points="32.5,32.5 39.2,37 37,39.2" />
             <polygon points="67.5,67.5 60.8,63 63,60.8" />
           </g>
-          <!-- Animated Green Upward Growth Arrow -->
+          <!-- Animated Green Upward Growth Arrow (Subtle Enlarge & Back) -->
           <g class="an-arrow">
             <rect x="47.2" y="25.5" width="5.6" height="58.5" rx="1.2" fill="#05B378" />
             <polygon points="50,10.5 41.2,26.5 50,23.2 58.8,26.5" fill="#05B378" />
           </g>
-          <!-- Animated Live Compass Needle -->
+          <!-- Animated Live Compass Needle (Subtle Micro-Dwindle) -->
           <g class="an-needle">
             <!-- Dark Navy Backing for Crisp Contrast Over Arrow Shaft -->
             <polygon points="65.8,34.2 53.5,53.5 34.2,65.8 46.5,46.5" fill="#152A44" stroke="#152A44" stroke-width="2.2" stroke-linejoin="round" />
