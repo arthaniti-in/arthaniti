@@ -199,7 +199,16 @@
     "support.copied": "✅ UPI ID Copied!",
     "comp.toffeeRo": "🍬 Offer a Toffee (Read-Only)",
     "comp.teaDl": "☕ Offer a Cup of Tea (Download)",
-    "docv.upgradeTea": "☕ Offer a Cup of Tea (Download)"
+    "docv.upgradeTea": "☕ Offer a Cup of Tea (Download)",
+    "pmp.btnPick": "📊 Matrix",
+    "pmp.title": "📊 Pay Matrix — Tap Slab to Fill Basic Pay",
+    "pmp.defBtn": "🎖️ Defence (L3–18)",
+    "pmp.civBtn": "🏛️ Civilian (L1–18)",
+    "pmp.allLvl": "All Levels",
+    "pmp.overrideHint": "Tap any cell to fill exact slab, or type directly to override (L1, L2 or custom pay).",
+    "pmp.targetDa": "DA Basic Pay",
+    "pmp.targetFix": "Fixation Basic Pay",
+    "pmp.targetPen": "Pension Basic Pay"
   },
   "hi": {
     "hdr.sub": "वेतन आयोग • नीति • परीक्षाएं • बाज़ार",
@@ -394,7 +403,16 @@
     "support.copied": "✅ UPI ID कॉपी हो गई!",
     "comp.toffeeRo": "🍬 Offer a Toffee (रीड-ओनली)",
     "comp.teaDl": "☕ Offer a Cup of Tea (डाउनलोड)",
-    "docv.upgradeTea": "☕ Offer a Cup of Tea (डाउनलोड)"
+    "docv.upgradeTea": "☕ Offer a Cup of Tea (डाउनलोड)",
+    "pmp.btnPick": "📊 मैट्रिक्स",
+    "pmp.title": "📊 पे मैट्रिक्स — बेसिक पे भरने हेतु स्लैब चुनें",
+    "pmp.defBtn": "🎖️ रक्षा (L3–18)",
+    "pmp.civBtn": "🏛️ सिविलियन (L1–18)",
+    "pmp.allLvl": "सभी लेवल",
+    "pmp.overrideHint": "सटीक स्लैब भरने के लिए किसी भी सेल पर टैप करें, या सीधे टाइप कर ओवरराइड करें (L1, L2 या अन्य)।",
+    "pmp.targetDa": "DA बेसिक पे",
+    "pmp.targetFix": "वेतन निर्धारण बेसिक पे",
+    "pmp.targetPen": "पेंशन बेसिक पे"
   },
   "or": {
     "hdr.sub": "ବେତନ କମିଶନ • ନୀତି • ପରୀକ୍ଷା • ବଜାର",
@@ -589,7 +607,16 @@
     "support.copied": "✅ UPI ID କପି ହେଲା!",
     "comp.toffeeRo": "🍬 Offer a Toffee (ରିଡ୍-ଓନଲି)",
     "comp.teaDl": "☕ Offer a Cup of Tea (ଡାଉନଲୋଡ୍)",
-    "docv.upgradeTea": "☕ Offer a Cup of Tea (ଡାଉନଲୋଡ୍)"
+    "docv.upgradeTea": "☕ Offer a Cup of Tea (ଡାଉନଲୋଡ୍)",
+    "pmp.btnPick": "📊 ମ୍ୟାଟ୍ରିକ୍ସ",
+    "pmp.title": "📊 ପେ ମ୍ୟାଟ୍ରିକ୍ସ — ବେସିକ୍ ପେ ପାଇଁ ସ୍ଲାବ୍ ବାଛନ୍ତୁ",
+    "pmp.defBtn": "🎖️ ପ୍ରତିରକ୍ଷା (L3–18)",
+    "pmp.civBtn": "🏛️ ସିଭିଲିଆନ୍ (L1–18)",
+    "pmp.allLvl": "ସବୁ ଲେଭଲ୍",
+    "pmp.overrideHint": "ସଠିକ୍ ସ୍ଲାବ୍ ଭରିବାକୁ ଯେକୌଣସି ସେଲ୍ ଟ୍ୟାପ୍ କରନ୍ତୁ, କିମ୍ବା ସିଧାସଳଖ ଟାଇପ୍ କରି ଓଭରରାଇଡ୍ କରନ୍ତୁ (L1, L2 ବା ଅନ୍ୟ)।",
+    "pmp.targetDa": "DA ବେସିକ୍ ପେ",
+    "pmp.targetFix": "ବେତନ ନିର୍ଦ୍ଧାରଣ ବେସିକ୍ ପେ",
+    "pmp.targetPen": "ପେନସନ୍ ବେସିକ୍ ପେ"
   }
 };
 

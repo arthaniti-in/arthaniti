@@ -475,6 +475,320 @@
       .brand-logo-svg .an-needle,
       .brand-logo-svg .an-arrow { animation: none; }
     }
+
+    /* Alongside Clickable Pay Matrix Picker (DA, Pay Fixation & Pension + Manual Override) */
+    .basic-pick-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+    .basic-pick-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-pick-matrix {
+      flex-shrink: 0;
+      border: 1.5px solid #1D4ED8;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      border-radius: 7px;
+      padding: 0 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+    .btn-pick-matrix:active { transform: scale(0.97); }
+    .btn-pick-matrix.active {
+      background: #162A45;
+      color: #FCD34D;
+      border-color: #F59E0B;
+    }
+    .basic-picker-anchor {
+      margin-top: 8px;
+    }
+    .basic-picker-anchor:empty {
+      display: none;
+      margin-top: 0;
+    }
+    .pmp-picked-flash {
+      animation: pmpFlash 0.65s ease;
+    }
+    @keyframes pmpFlash {
+      0% { background-color: #FEF3C7; border-color: #F59E0B; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35); }
+      100% { background-color: #FFFFFF; }
+    }
+
+    /* Desktop Side-by-Side Workspace Layout */
+    .calc-workspace {
+      display: block;
+    }
+    .calc-panes-col {
+      min-width: 0;
+    }
+    .side-matrix-desktop-slot {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .calc-workspace.matrix-open {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.88fr);
+        gap: 14px;
+        align-items: start;
+        padding-right: 18px;
+      }
+      .calc-workspace.matrix-open .hub-pane {
+        padding-right: 0;
+      }
+      .calc-workspace.matrix-open .side-matrix-desktop-slot {
+        display: block;
+        position: sticky;
+        top: 52px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+        min-width: 0;
+      }
+      html.embed-mode .calc-workspace.matrix-open .side-matrix-desktop-slot {
+        top: 46px;
+      }
+    }
+    @media (min-width: 900px) and (max-width: 1239px) {
+      .calc-workspace.matrix-open .da-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Side Matrix Picker Card */
+    .side-matrix-dock {
+      display: none;
+      background: #FFFFFF;
+      border: 1.5px solid #162A45;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(15, 30, 51, 0.14);
+      overflow: hidden;
+    }
+    .side-matrix-dock.open {
+      display: block;
+    }
+    .pmp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #162A45;
+      color: #FFFFFF;
+      padding: 7px 10px;
+      border-bottom: 2px solid #F59E0B;
+    }
+    .pmp-title-wrap {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pmp-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .pmp-target-pill {
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      border: 1px solid rgba(252, 211, 77, 0.55);
+      border-radius: 999px;
+      padding: 1.5px 7px;
+      font-size: 9.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pmp-close {
+      background: #F59E0B;
+      color: #0F1E33;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .pmp-controls {
+      padding: 7px 8px 6px;
+      background: #F8FAFC;
+      border-bottom: 1px solid #CBD5E1;
+    }
+    .pmp-mode-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .pmp-mode-btn {
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #162A45;
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pmp-mode-btn.active {
+      background: #162A45;
+      color: #FFFFFF;
+      border-color: #162A45;
+    }
+    .pmp-lvl-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+    .pmp-lvl-chip {
+      flex: 0 0 auto;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #1E3A8A;
+      border-radius: 999px;
+      padding: 2.5px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pmp-lvl-chip.active {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+    }
+    .pmp-status {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 8px;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      border-bottom: 1px solid #DBEAFE;
+      line-height: 1.3;
+    }
+    .pmp-status.matched {
+      background: #ECFDF5;
+      color: #065F46;
+      border-bottom-color: #A7F3D0;
+    }
+    .pmp-status.override {
+      background: #FFFBEB;
+      color: #92400E;
+      border-bottom-color: #FDE68A;
+    }
+    .pmp-tbl-wrap {
+      max-height: 270px;
+      overflow: auto;
+      position: relative;
+      background: #FFFFFF;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 900px) {
+      .pmp-tbl-wrap {
+        max-height: calc(100vh - 235px);
+        min-height: 320px;
+      }
+      html.embed-mode .pmp-tbl-wrap {
+        max-height: calc(100vh - 210px);
+        min-height: 280px;
+      }
+    }
+    .pmp-tbl {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: max-content;
+      min-width: 100%;
+      font-size: 11px;
+    }
+    .pmp-tbl thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: #162A45;
+      color: #FFFFFF;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 6px 8px;
+      border-bottom: 2px solid #0F1E33;
+      border-right: 1px solid #29466E;
+      text-align: center;
+      font-size: 10.5px;
+    }
+    .pmp-tbl thead th:first-child {
+      position: sticky;
+      left: 0;
+      top: 0;
+      z-index: 6;
+      background: #0F1E33;
+      color: #FCD34D;
+      min-width: 44px;
+      border-right: 2px solid #F59E0B;
+    }
+    .pmp-tbl thead th.pmp-col-focus {
+      background: #1D4ED8;
+      color: #FDE047;
+    }
+    .pmp-tbl tbody td {
+      white-space: nowrap;
+      padding: 5px 8px;
+      border-bottom: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pmp-tbl tbody tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .pmp-tbl tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      background: #EEF2F7;
+      color: #162A45;
+      font-weight: 800;
+      text-align: center;
+      min-width: 44px;
+      border-right: 2px solid #CBD5E1;
+    }
+    .pmp-tbl tbody td.pmp-pay-cell {
+      cursor: pointer;
+      color: #0F1E33;
+      font-weight: 700;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .pmp-tbl tbody td.pmp-pay-cell:hover {
+      background: #DBEAFE !important;
+      color: #1E3A8A;
+    }
+    .pmp-tbl tbody td.pmp-col-focus {
+      background: #EFF6FF;
+    }
+    .pmp-tbl tbody td.pmp-pay-cell.pmp-selected {
+      background: #F59E0B !important;
+      color: #0F1E33 !important;
+      font-weight: 900;
+      box-shadow: inset 0 0 0 2px #162A45;
+    }
+    .pmp-tbl tbody td.pmp-empty-cell {
+      color: #CBD5E1;
+      text-align: center;
+    }
+    .pmp-foot {
+      font-size: 9.5px;
+      color: #475569;
+      background: #F8FAFC;
+      padding: 5px 8px;
+      border-top: 1px solid #E2E8F0;
+      line-height: 1.3;
+    }
   </style>
 </head>
 <body>
@@ -558,6 +872,8 @@
       <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')" data-i18n="calc.tabSfx">🔤 No. Suffix</button>
     </nav>
 
+    <div class="calc-workspace" id="calcWorkspace">
+      <div class="calc-panes-col">
     <!-- TAB 1: SMART DATE-WISE DA CALCULATOR -->
     <main class="hub-pane active" id="pane-da">
       <div class="calc-card">
@@ -599,7 +915,11 @@
 
             <div class="field">
               <label for="dBasic" data-i18n="da.lblBasic">Basic Pay (₹)</label>
-              <input type="number" id="dBasic" value="56100" min="0" oninput="calcDA()" />
+              <div class="basic-pick-row">
+                <input type="number" id="dBasic" value="56100" min="0" oninput="calcDA()" />
+                <button type="button" class="btn-pick-matrix" data-target="dBasic" onclick="toggleSideMatrix('dBasic')" data-i18n="pmp.btnPick">📊 Matrix</button>
+              </div>
+              <div class="basic-picker-anchor" id="anchor-dBasic"></div>
             </div>
 
             <div class="field">
@@ -690,13 +1010,17 @@
               <div class="two-col">
                 <div class="field" style="margin-bottom:0;">
                   <label for="fBasicInput" data-i18n="fix.lblBasicInp">Type Current Basic Pay (₹)</label>
-                  <input type="number" id="fBasicInput" min="18000" step="100" placeholder="e.g. 46200" oninput="onDirectBasicInput()" />
+                  <div class="basic-pick-row">
+                    <input type="number" id="fBasicInput" min="0" step="1" placeholder="e.g. 46200" oninput="onDirectBasicInput()" />
+                    <button type="button" class="btn-pick-matrix" data-target="fBasicInput" onclick="toggleSideMatrix('fBasicInput')" data-i18n="pmp.btnPick">📊 Matrix</button>
+                  </div>
                 </div>
                 <div class="field" style="margin-bottom:0;">
                   <label for="fCell" data-i18n="fix.lblCellSel">Or Pick Pay Slab / Cell</label>
                   <select id="fCell" onchange="onCellSelectChange()"></select>
                 </div>
               </div>
+              <div class="basic-picker-anchor" id="anchor-fBasicInput"></div>
               <div id="fSlabStatus" class="feeder-slab-status below">Select your current slab or type your Basic Pay above.</div>
             </div>
 
@@ -766,13 +1090,17 @@
             <div class="two-col">
               <div class="field">
                 <label for="penBasic" data-i18n="pen.lblBasic">Last Drawn Basic Pay (₹)</label>
-                <input type="number" id="penBasic" value="49000" min="0" oninput="calcPension()" />
+                <div class="basic-pick-row">
+                  <input type="number" id="penBasic" value="49000" min="0" oninput="calcPension()" />
+                  <button type="button" class="btn-pick-matrix" data-target="penBasic" onclick="toggleSideMatrix('penBasic')" data-i18n="pmp.btnPick">📊 Matrix</button>
+                </div>
               </div>
               <div class="field">
                 <label for="penExtra" data-i18n="pen.lblExtra">NPA / Group X Pay (Optional ₹)</label>
                 <input type="number" id="penExtra" value="0" min="0" oninput="calcPension()" />
               </div>
             </div>
+            <div class="basic-picker-anchor" id="anchor-penBasic"></div>
 
             <div class="two-col">
               <div class="field">
@@ -876,6 +1204,31 @@
         </div>
       </div>
     </section>
+
+      </div>
+      <aside class="side-matrix-desktop-slot" id="sideMatrixDesktopSlot"></aside>
+    </div>
+
+    <!-- REUSABLE ALONGSIDE PAY MATRIX PICKER (DOCKS SIDE-BY-SIDE ON DESKTOP, INLINE BELOW BASIC PAY ON MOBILE) -->
+    <div class="side-matrix-dock" id="sideMatrixDock" role="region" aria-label="Interactive Pay Matrix Picker">
+      <div class="pmp-head">
+        <div class="pmp-title-wrap">
+          <span class="pmp-title" data-i18n="pmp.title">📊 Pay Matrix — Tap Slab to Fill Basic Pay</span>
+          <span class="pmp-target-pill" id="pmpTargetBadge">DA Basic Pay</span>
+        </div>
+        <button type="button" class="pmp-close" onclick="closeSideMatrix(true)" aria-label="Close Pay Matrix">✕</button>
+      </div>
+      <div class="pmp-controls">
+        <div class="pmp-mode-row">
+          <button type="button" class="pmp-mode-btn active" id="pmpBtnDef" onclick="setSideMatrixMode('defence')" data-i18n="pmp.defBtn">🎖️ Defence (L3–18)</button>
+          <button type="button" class="pmp-mode-btn" id="pmpBtnCiv" onclick="setSideMatrixMode('civil')" data-i18n="pmp.civBtn">🏛️ Civilian (L1–18)</button>
+        </div>
+        <div class="pmp-lvl-bar" id="pmpLvlBar"></div>
+      </div>
+      <div class="pmp-status" id="pmpStatus">Tap any slab cell below to fill Basic Pay, or type manually to override.</div>
+      <div class="pmp-tbl-wrap" id="pmpTableWrap"></div>
+      <div class="pmp-foot" data-i18n="pmp.overrideHint">Tap any cell to fill exact slab, or type directly to override (L1, L2 or custom pay).</div>
+    </div>
 
     <!-- COMMON APPRECIATION & SUPPORT BOX (VISIBLE ON ALL 6 CALCULATOR TABS) -->
     <div class="support-wrap" id="calcSupportWrap">
@@ -1213,6 +1566,518 @@
       if (upiEl && typeof MutationObserver !== 'undefined') {
         new MutationObserver(refreshCalcOfferUi).observe(upiEl, { childList: true, characterData: true, subtree: true });
       }
+    })();
+  </script>
+
+  <script>
+    // Interactive Alongside Pay Matrix Picker (DA, Pay Fixation & Pension + Full Manual Override)
+    (function () {
+      const TARGET_META = {
+        dBasic: { tab: 'da', i18n: 'pmp.targetDa', fallback: 'DA Basic Pay' },
+        fBasicInput: { tab: 'fixation', i18n: 'pmp.targetFix', fallback: 'Fixation Basic Pay' },
+        penBasic: { tab: 'pension', i18n: 'pmp.targetPen', fallback: 'Pension Basic Pay' }
+      };
+      const TAB_DEFAULT_TARGET = {
+        da: 'dBasic',
+        fixation: 'fBasicInput',
+        pension: 'penBasic'
+      };
+
+      const matrixCache = { defence: null, civil: null };
+      let activeTarget = null;
+      let activeMode = 'defence';
+      let focusColIdx = -1;
+      let isOpen = false;
+      const dismissedByTarget = {};
+
+      function getText(key, fb) {
+        return typeof window.getArthaText === 'function' ? window.getArthaText(key, fb) : fb;
+      }
+
+      function normalizeLvlCode(raw) {
+        const s = String(raw || '').trim();
+        const m = s.match(/(?:Level|Lvl|L)\s*[-]?\s*(\d+[A-Z]?)/i);
+        if (m) return 'L' + m[1].toUpperCase();
+        const m2 = s.match(/^(\d+[A-Z]?)\b/i);
+        if (m2) return 'L' + m2[1].toUpperCase();
+        return s.split(/\s+/)[0] || s;
+      }
+
+      function parseTableFromWrap(wrap) {
+        if (!wrap) return null;
+        const tbl = wrap.querySelector('table');
+        if (!tbl) return null;
+
+        let ths = Array.from(tbl.querySelectorAll('thead th'));
+        let bodyRows = Array.from(tbl.querySelectorAll('tbody tr'));
+        if (!ths.length) {
+          const allTrs = Array.from(tbl.querySelectorAll('tr'));
+          if (!allTrs.length) return null;
+          ths = Array.from(allTrs[0].children);
+          bodyRows = allTrs.slice(1);
+        }
+        if (ths.length < 2 || !bodyRows.length) return null;
+
+        const headers = ths.map((th, idx) => {
+          const full = (th.textContent || '').replace(/\s+/g, ' ').trim();
+          return {
+            idx,
+            full,
+            code: idx === 0 ? (full || 'Cell') : normalizeLvlCode(full)
+          };
+        });
+
+        const rows = [];
+        bodyRows.forEach(tr => {
+          const tds = Array.from(tr.children);
+          if (tds.length < 2) return;
+          const cellLbl = (tds[0].textContent || '').trim();
+          const vals = [];
+          for (let c = 1; c < headers.length; c++) {
+            const raw = tds[c] ? (tds[c].textContent || '').trim() : '';
+            const num = Number(raw.replace(/[^\d]/g, '')) || 0;
+            vals.push(num >= 1000 ? num : 0);
+          }
+          rows.push({ cell: cellLbl, vals });
+        });
+
+        return rows.length ? { headers, rows } : null;
+      }
+
+      function ensureMatrixCache() {
+        if (matrixCache.defence && matrixCache.civil) return true;
+        const wrap = document.getElementById('matrixTableWrap');
+        if (!wrap) return false;
+
+        if (typeof window.setMatrixMode === 'function') {
+          const btnCiv = document.getElementById('mxBtnCiv');
+          const origMode = (btnCiv && btnCiv.classList.contains('active')) ? 'civil' : 'defence';
+          try {
+            if (!matrixCache.defence) {
+              window.setMatrixMode('defence');
+              matrixCache.defence = parseTableFromWrap(wrap);
+            }
+            if (!matrixCache.civil) {
+              window.setMatrixMode('civil');
+              matrixCache.civil = parseTableFromWrap(wrap);
+            }
+          } catch (e) {}
+          try { window.setMatrixMode(origMode); } catch (e) {}
+        } else if (!matrixCache.defence) {
+          matrixCache.defence = parseTableFromWrap(wrap);
+        }
+        return !!(matrixCache.defence || matrixCache.civil);
+      }
+
+      function inferModeForTarget(targetId) {
+        if (targetId === 'dBasic') {
+          const cat = document.getElementById('dCat');
+          return (cat && cat.value === 'civ') ? 'civil' : 'defence';
+        }
+        if (targetId === 'fBasicInput') {
+          const fm = document.getElementById('fMode');
+          return (fm && fm.value === 'civil') ? 'civil' : 'defence';
+        }
+        if (targetId === 'penBasic') {
+          const pc = document.getElementById('penCat');
+          return (pc && pc.value === 'civ') ? 'civil' : 'defence';
+        }
+        return 'defence';
+      }
+
+      function findMatchInData(data, payVal) {
+        if (!data || !payVal || payVal < 1000) return null;
+        if (focusColIdx >= 1 && focusColIdx < data.headers.length) {
+          for (let r = 0; r < data.rows.length; r++) {
+            if (data.rows[r].vals[focusColIdx - 1] === payVal) {
+              return { row: r, col: focusColIdx, cell: data.rows[r].cell, lvl: data.headers[focusColIdx] };
+            }
+          }
+        }
+        for (let c = 1; c < data.headers.length; c++) {
+          for (let r = 0; r < data.rows.length; r++) {
+            if (data.rows[r].vals[c - 1] === payVal) {
+              return { row: r, col: c, cell: data.rows[r].cell, lvl: data.headers[c] };
+            }
+          }
+        }
+        return null;
+      }
+
+      function updateTargetBadge() {
+        const badge = document.getElementById('pmpTargetBadge');
+        if (!badge || !activeTarget) return;
+        const meta = TARGET_META[activeTarget];
+        if (meta) badge.textContent = getText(meta.i18n, meta.fallback);
+      }
+
+      function syncPickButtonStates() {
+        document.querySelectorAll('.btn-pick-matrix[data-target]').forEach(btn => {
+          const on = isOpen && btn.getAttribute('data-target') === activeTarget;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        });
+      }
+
+      function mountDockForViewport() {
+        const dock = document.getElementById('sideMatrixDock');
+        const ws = document.getElementById('calcWorkspace');
+        const desktopSlot = document.getElementById('sideMatrixDesktopSlot');
+        if (!dock || !ws || !desktopSlot) return;
+
+        if (!isOpen || !activeTarget) {
+          dock.classList.remove('open');
+          ws.classList.remove('matrix-open');
+          return;
+        }
+
+        const isDesktop = window.innerWidth >= 900;
+        if (isDesktop) {
+          if (dock.parentElement !== desktopSlot) desktopSlot.appendChild(dock);
+          ws.classList.add('matrix-open');
+        } else {
+          ws.classList.remove('matrix-open');
+          const anchor = document.getElementById('anchor-' + activeTarget);
+          if (anchor && dock.parentElement !== anchor) anchor.appendChild(dock);
+        }
+        dock.classList.add('open');
+      }
+
+      function updateStatusAndHighlight(scrollToMatch) {
+        const statusEl = document.getElementById('pmpStatus');
+        const wrap = document.getElementById('pmpTableWrap');
+        const inp = activeTarget ? document.getElementById(activeTarget) : null;
+        if (!statusEl || !wrap || !inp) return;
+
+        const val = Number(inp.value) || 0;
+        const data = matrixCache[activeMode];
+
+        wrap.querySelectorAll('td.pmp-selected').forEach(td => td.classList.remove('pmp-selected'));
+
+        if (!val) {
+          statusEl.className = 'pmp-status';
+          statusEl.textContent = getText('pmp.overrideHint', 'Tap any cell to fill exact slab, or type directly to override (L1, L2 or custom pay).');
+          return;
+        }
+
+        const match = findMatchInData(data, val);
+        if (match) {
+          statusEl.className = 'pmp-status matched';
+          statusEl.textContent = `✅ ${match.lvl.code} • Cell ${match.cell} → ₹${val.toLocaleString('en-IN')} (Exact Matrix Slab)`;
+          const cellTd = wrap.querySelector(`td[data-r="${match.row}"][data-c="${match.col}"]`);
+          if (cellTd) {
+            cellTd.classList.add('pmp-selected');
+            if (scrollToMatch) {
+              try {
+                cellTd.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+              } catch (e) {}
+            }
+          }
+          return;
+        }
+
+        const altMode = activeMode === 'defence' ? 'civil' : 'defence';
+        const altMatch = findMatchInData(matrixCache[altMode], val);
+        statusEl.className = 'pmp-status override';
+        if (altMatch) {
+          const altLbl = altMode === 'civil' ? 'Civilian' : 'Defence';
+          statusEl.textContent = `✏️ Manual Override: ₹${val.toLocaleString('en-IN')} (Found in ${altLbl} ${altMatch.lvl.code} • Cell ${altMatch.cell} — kept as entered)`;
+        } else {
+          statusEl.textContent = `✏️ Manual Override: ₹${val.toLocaleString('en-IN')} (Custom / L1–L2 / Intermediary Basic Pay — kept as entered)`;
+        }
+      }
+
+      function renderLevelChips(data) {
+        const bar = document.getElementById('pmpLvlBar');
+        if (!bar || !data) return;
+
+        let html = `<button type="button" class="pmp-lvl-chip ${focusColIdx === -1 ? 'active' : ''}" data-col="-1">${getText('pmp.allLvl', 'All Levels')}</button>`;
+        for (let c = 1; c < data.headers.length; c++) {
+          const h = data.headers[c];
+          html += `<button type="button" class="pmp-lvl-chip ${focusColIdx === c ? 'active' : ''}" data-col="${c}">${h.code}</button>`;
+        }
+        bar.innerHTML = html;
+
+        bar.querySelectorAll('.pmp-lvl-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const col = Number(btn.getAttribute('data-col'));
+            focusColIdx = Number.isNaN(col) ? -1 : col;
+            renderSideMatrixTable(true);
+          });
+        });
+      }
+
+      function renderSideMatrixTable(scrollToCol) {
+        const wrap = document.getElementById('pmpTableWrap');
+        const btnDef = document.getElementById('pmpBtnDef');
+        const btnCiv = document.getElementById('pmpBtnCiv');
+        if (!wrap) return;
+
+        if (btnDef) btnDef.classList.toggle('active', activeMode === 'defence');
+        if (btnCiv) btnCiv.classList.toggle('active', activeMode === 'civil');
+
+        const data = matrixCache[activeMode] || matrixCache.defence || matrixCache.civil;
+        if (!data) {
+          wrap.innerHTML = '<div style="padding:12px; font-size:11px; color:#64748B;">Pay Matrix loading...</div>';
+          return;
+        }
+
+        renderLevelChips(data);
+
+        const parts = ['<table class="pmp-tbl"><thead><tr>'];
+        data.headers.forEach((h, c) => {
+          const cls = (c > 0 && c === focusColIdx) ? ' class="pmp-col-focus"' : '';
+          parts.push(`<th data-col="${c}"${cls} title="${h.full.replace(/"/g, '&quot;')}">${h.full}</th>`);
+        });
+        parts.push('</tr></thead><tbody>');
+
+        data.rows.forEach((row, rIdx) => {
+          parts.push(`<tr><td>${row.cell}</td>`);
+          for (let c = 1; c < data.headers.length; c++) {
+            const pay = row.vals[c - 1];
+            const colFocus = (c === focusColIdx) ? ' pmp-col-focus' : '';
+            if (pay > 0) {
+              parts.push(`<td class="pmp-pay-cell${colFocus}" data-r="${rIdx}" data-c="${c}" data-pay="${pay}" data-lvl="${data.headers[c].code}" data-cell="${row.cell}">${pay.toLocaleString('en-IN')}</td>`);
+            } else {
+              parts.push(`<td class="pmp-empty-cell${colFocus}">—</td>`);
+            }
+          }
+          parts.push('</tr>');
+        });
+        parts.push('</tbody></table>');
+        wrap.innerHTML = parts.join('');
+
+        if (scrollToCol && focusColIdx >= 1) {
+          const targetTh = wrap.querySelector(`thead th[data-col="${focusColIdx}"]`);
+          if (targetTh) {
+            const leftPos = Math.max(0, targetTh.offsetLeft - 52);
+            wrap.scrollTo({ left: leftPos, behavior: 'smooth' });
+          }
+        }
+
+        updateStatusAndHighlight(!scrollToCol);
+      }
+
+      function syncDaLevelFromCode(lvlCode) {
+        const dLvl = document.getElementById('dLevel');
+        if (!dLvl || !lvlCode) return;
+        const m = String(lvlCode).match(/(\d+)/);
+        if (!m) return;
+        const n = Number(m[1]);
+        if (n <= 2) {
+          dLvl.value = '1_2';
+        } else if (n <= 8) {
+          dLvl.value = '3_8';
+        } else if (n <= 13) {
+          dLvl.value = '9_13a';
+        } else {
+          if (dLvl.value !== '14_car') dLvl.value = '14_norm';
+        }
+      }
+
+      function selectFixationLevelAndCell(lvlCode, payVal) {
+        const modeSel = document.getElementById('fMode');
+        const fromSel = document.getElementById('fFromLevel');
+        if (!fromSel) return false;
+
+        function findLevelOptionIdx(sel, code) {
+          const target = String(code || '').toUpperCase();
+          const numPart = target.replace(/^L/, '');
+          const exactRe = new RegExp('(?:Level|Lvl|L)\\s*[-]?\\s*' + numPart + '(?![A-Z0-9])', 'i');
+          for (let i = 0; i < sel.options.length; i++) {
+            const val = String(sel.options[i].value || '').trim().toUpperCase();
+            const txt = String(sel.options[i].text || '').trim();
+            if (val === numPart || val === target || exactRe.test(txt)) return i;
+          }
+          return -1;
+        }
+
+        let lvlIdx = findLevelOptionIdx(fromSel, lvlCode);
+        if (lvlIdx < 0 && modeSel && modeSel.value !== activeMode) {
+          modeSel.value = activeMode;
+          if (typeof window.onFixModeChange === 'function') window.onFixModeChange();
+          lvlIdx = findLevelOptionIdx(fromSel, lvlCode);
+        }
+
+        if (lvlIdx >= 0 && fromSel.selectedIndex !== lvlIdx) {
+          fromSel.selectedIndex = lvlIdx;
+          if (typeof window.onFixFromLevelChange === 'function') window.onFixFromLevelChange();
+        }
+
+        const cellSel = document.getElementById('fCell');
+        const inp = document.getElementById('fBasicInput');
+        if (inp) inp.value = payVal;
+        if (cellSel) {
+          for (let i = 0; i < cellSel.options.length; i++) {
+            const txt = cellSel.options[i].text || '';
+            const mRupee = txt.match(/₹\s*([\d,]+)/);
+            const p = mRupee ? Number(mRupee[1].replace(/,/g, '')) : Number(txt.replace(/[^\d]/g, ''));
+            if (p === payVal) {
+              cellSel.selectedIndex = i;
+              if (typeof window.onCellSelectChange === 'function') window.onCellSelectChange();
+              return true;
+            }
+          }
+        }
+        if (typeof window.onDirectBasicInput === 'function') window.onDirectBasicInput();
+        return true;
+      }
+
+      function applyPickedSlab(payVal, lvlCode, cellLbl, colIdx) {
+        if (!activeTarget || !payVal) return;
+        const inp = document.getElementById(activeTarget);
+        if (!inp) return;
+
+        focusColIdx = colIdx;
+
+        if (activeTarget === 'dBasic') {
+          inp.value = payVal;
+          syncDaLevelFromCode(lvlCode);
+          if (typeof window.calcDA === 'function') window.calcDA();
+        } else if (activeTarget === 'fBasicInput') {
+          selectFixationLevelAndCell(lvlCode, payVal);
+        } else if (activeTarget === 'penBasic') {
+          inp.value = payVal;
+          if (typeof window.calcPension === 'function') window.calcPension();
+        }
+
+        inp.classList.remove('pmp-picked-flash');
+        void inp.offsetWidth;
+        inp.classList.add('pmp-picked-flash');
+
+        renderSideMatrixTable(false);
+        const statusEl = document.getElementById('pmpStatus');
+        if (statusEl) {
+          statusEl.className = 'pmp-status matched';
+          statusEl.textContent = `✅ Applied ${lvlCode} • Cell ${cellLbl} → ₹${payVal.toLocaleString('en-IN')}`;
+        }
+      }
+
+      window.openSideMatrix = function (targetId, opts) {
+        if (!TARGET_META[targetId]) return;
+        ensureMatrixCache();
+
+        const targetChanged = activeTarget !== targetId;
+        activeTarget = targetId;
+        dismissedByTarget[targetId] = false;
+        isOpen = true;
+
+        if (!opts || !opts.keepMode) {
+          activeMode = inferModeForTarget(targetId);
+        }
+
+        if (targetId === 'fBasicInput') {
+          const fromSel = document.getElementById('fFromLevel');
+          const data = matrixCache[activeMode];
+          if (fromSel && fromSel.selectedIndex >= 0 && data) {
+            const curCode = normalizeLvlCode(fromSel.options[fromSel.selectedIndex].text);
+            const foundIdx = data.headers.findIndex((h, i) => i > 0 && h.code === curCode);
+            focusColIdx = foundIdx > 0 ? foundIdx : -1;
+          } else {
+            focusColIdx = -1;
+          }
+        } else if (targetChanged) {
+          focusColIdx = -1;
+        }
+
+        mountDockForViewport();
+        updateTargetBadge();
+        syncPickButtonStates();
+        renderSideMatrixTable(focusColIdx > 0);
+      };
+
+      window.closeSideMatrix = function (markDismissed) {
+        if (markDismissed && activeTarget) dismissedByTarget[activeTarget] = true;
+        isOpen = false;
+        mountDockForViewport();
+        syncPickButtonStates();
+      };
+
+      window.toggleSideMatrix = function (targetId) {
+        if (isOpen && activeTarget === targetId) {
+          window.closeSideMatrix(true);
+        } else {
+          window.openSideMatrix(targetId);
+        }
+      };
+
+      window.setSideMatrixMode = function (mode) {
+        ensureMatrixCache();
+        activeMode = (mode === 'civil') ? 'civil' : 'defence';
+        focusColIdx = -1;
+        renderSideMatrixTable(false);
+      };
+
+      const pmpWrap = document.getElementById('pmpTableWrap');
+      if (pmpWrap) {
+        pmpWrap.addEventListener('click', function (e) {
+          const td = e.target.closest('td.pmp-pay-cell');
+          if (!td) return;
+          const payVal = Number(td.getAttribute('data-pay')) || 0;
+          const lvlCode = td.getAttribute('data-lvl') || '';
+          const cellLbl = td.getAttribute('data-cell') || '';
+          const colIdx = Number(td.getAttribute('data-c')) || -1;
+          if (payVal > 0) applyPickedSlab(payVal, lvlCode, cellLbl, colIdx);
+        });
+      }
+
+      Object.keys(TARGET_META).forEach(id => {
+        const inp = document.getElementById(id);
+        if (!inp) return;
+        inp.addEventListener('focus', () => {
+          if (!dismissedByTarget[id]) {
+            if (!isOpen || activeTarget !== id) {
+              window.openSideMatrix(id);
+            }
+          }
+        });
+        inp.addEventListener('input', () => {
+          if (isOpen && activeTarget === id) {
+            updateStatusAndHighlight(false);
+          }
+        });
+      });
+
+      [
+        { elId: 'dCat', target: 'dBasic' },
+        { elId: 'fMode', target: 'fBasicInput' },
+        { elId: 'fFromLevel', target: 'fBasicInput' },
+        { elId: 'penCat', target: 'penBasic' }
+      ].forEach(item => {
+        const el = document.getElementById(item.elId);
+        if (el) {
+          el.addEventListener('change', () => {
+            if (isOpen && activeTarget === item.target) {
+              setTimeout(() => window.openSideMatrix(item.target), 0);
+            }
+          });
+        }
+      });
+
+      if (typeof window.switchTab === 'function') {
+        const origSwitchTab = window.switchTab;
+        window.switchTab = function (tabName) {
+          const out = origSwitchTab.apply(this, arguments);
+          const nextTarget = TAB_DEFAULT_TARGET[tabName];
+          if (!nextTarget) {
+            window.closeSideMatrix(false);
+          } else if (isOpen) {
+            window.openSideMatrix(nextTarget);
+          }
+          return out;
+        };
+      }
+
+      window.addEventListener('resize', () => {
+        if (isOpen) mountDockForViewport();
+      });
+
+      window.addEventListener('arthaniti:langchange', () => {
+        updateTargetBadge();
+        if (isOpen) renderSideMatrixTable(false);
+      });
+
+      setTimeout(ensureMatrixCache, 80);
     })();
   </script>
 </body>
