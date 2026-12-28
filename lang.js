@@ -186,7 +186,7 @@
     "sfx.showFormula": "ℹ️ Formula ▾",
     "sfx.hideFormula": "🙈 Hide Formula ▴",
     "sfx.descHtml": "Computes or verifies the official check alphabet for any up to 8-digit Personnel Number using weighted sum (<code>9,8,7,6,5,4,3,2</code>) &amp; <code>MOD 11</code>.",
-    "thx.drvSubHtml": "<strong>Step 1:</strong> Tap <strong>Offer a Toffee</strong> or <strong>Offer a Cup of Tea</strong> below to view UPI details.<br /><strong>Step 2:</strong> Submit Name, Gmail &amp; last 4 UTR digits to unlock Read-Only Drive notes &amp; CPC sheets.",
+    "thx.drvSubHtml": "<strong>Step 1:</strong> Tap <strong>Offer a Toffee</strong> or <strong>Offer a Cup of Tea</strong> below to open your UPI app directly.<br /><strong>Step 2:</strong> Submit Name, Gmail &amp; last 4 UTR digits to unlock Read-Only Drive notes &amp; CPC sheets.",
     "support.msg": "Found this Content / Developer's Efforts Useful ? <span class=\"sup-turn\">Your Turn !!!</span>",
     "support.wa": "💬 Say Thanks on WhatsApp",
     "support.toffee": "🍬 Offer a Toffee",
@@ -295,7 +295,16 @@
     "pen.od.h.kit_eqpt": "Kit / Clothing / Equipment Loss",
     "pen.od.h.mess_regt": "Mess / Regimental / Club Dues",
     "pen.od.h.unit_adv": "Unit Imprest / Dept. Dues",
-    "pen.od.h.misc_other": "Other Custom Recovery (See Remark)"
+    "pen.od.h.misc_other": "Other Custom Recovery (See Remark)",
+    "thx.ytBadge": "1-Tap Prompt",
+    "support.upiFallback": "App didn't open / On desktop?",
+    "support.upiOpening": "📲 Opening your UPI app…",
+    "support.upiWait": "UPI details still loading — tap again or use the fallback link below.",
+    "wap.head": "💛 Glad ArthaNiti Helped!",
+    "wap.ytSub": "Enjoying these free calculators & updates? Consider a voluntary subscribe on YouTube for future updates:",
+    "wap.ytNote": "Opens YouTube's confirmation — never forced or auto-subscribed.",
+    "wap.waBtn": "💬 Continue to Say Thanks on WhatsApp →",
+    "wap.skipNote": "Completely voluntary — works even if you skip YouTube."
   },
   "hi": {
     "hdr.sub": "वेतन आयोग • नीति • परीक्षाएं • बाज़ार",
@@ -477,7 +486,7 @@
     "sfx.showFormula": "ℹ️ सूत्र देखें ▾",
     "sfx.hideFormula": "🙈 सूत्र छुपाएं ▴",
     "sfx.descHtml": "भारित योग (<code>9,8,7,6,5,4,3,2</code>) एवं <code>MOD 11</code> के आधार पर अधिकतम 8 अंकों के पर्सनेल नंबर का आधिकारिक सफ़िक्स अक्षर निकालता या सत्यापित करता है।",
-    "thx.drvSubHtml": "<strong>चरण 1:</strong> UPI विवरण देखने के लिए नीचे <strong>Offer a Toffee</strong> या <strong>Offer a Cup of Tea</strong> पर क्लिक करें।<br /><strong>चरण 2:</strong> रीड-ओनली ड्राइव नोट्स व CPC शीट खोलने हेतु नाम, Gmail व अंतिम 4 UTR अंक सबमिट करें।",
+    "thx.drvSubHtml": "<strong>चरण 1:</strong> अपना UPI ऐप सीधे खोलने के लिए नीचे <strong>Offer a Toffee</strong> या <strong>Offer a Cup of Tea</strong> पर टैप करें।<br /><strong>चरण 2:</strong> रीड-ओनली ड्राइव नोट्स व CPC शीट खोलने हेतु नाम, Gmail व अंतिम 4 UTR अंक सबमिट करें।",
     "support.msg": "सामग्री / डेवलपर का प्रयास उपयोगी लगा ? <span class=\"sup-turn\">अब आपकी बारी !!!</span>",
     "support.wa": "💬 WhatsApp पर धन्यवाद कहें",
     "support.toffee": "🍬 Offer a Toffee",
@@ -586,7 +595,16 @@
     "pen.od.h.kit_eqpt": "किट / वस्त्र / उपकरण हानि",
     "pen.od.h.mess_regt": "मेस / रेजिमेंटल / क्लब बकाया",
     "pen.od.h.unit_adv": "यूनिट इम्प्रेस्ट / विभागीय बकाया",
-    "pen.od.h.misc_other": "अन्य कस्टम कटौती (टिप्पणी देखें)"
+    "pen.od.h.misc_other": "अन्य कस्टम कटौती (टिप्पणी देखें)",
+    "thx.ytBadge": "1-टैप प्रॉम्प्ट",
+    "support.upiFallback": "ऐप नहीं खुला / डेस्कटॉप पर हैं?",
+    "support.upiOpening": "📲 आपका UPI ऐप खुल रहा है…",
+    "support.upiWait": "UPI विवरण लोड हो रहे हैं — फिर से टैप करें या नीचे विकल्प देखें।",
+    "wap.head": "💛 खुशी है कि ArthaNiti उपयोगी लगा!",
+    "wap.ytSub": "ये निःशुल्क कैलकुलेटर व अपडेट पसंद आए? नए अपडेट हेतु YouTube पर स्वैच्छिक सब्सक्राइब करें:",
+    "wap.ytNote": "यह YouTube का पुष्टि बॉक्स खोलता है — कोई जबरन सब्सक्रिप्शन नहीं।",
+    "wap.waBtn": "💬 WhatsApp पर धन्यवाद भेजें →",
+    "wap.skipNote": "पूर्णतः स्वैच्छिक — YouTube स्किप करने पर भी WhatsApp खुलेगा।"
   },
   "or": {
     "hdr.sub": "ବେତନ କମିଶନ • ନୀତି • ପରୀକ୍ଷା • ବଜାର",
@@ -768,7 +786,7 @@
     "sfx.showFormula": "ℹ️ ସୂତ୍ର ଦେଖନ୍ତୁ ▾",
     "sfx.hideFormula": "🙈 ସୂତ୍ର ଲୁଚାନ୍ତୁ ▴",
     "sfx.descHtml": "ଓଜନଯୁକ୍ତ ଯୋଗଫଳ (<code>9,8,7,6,5,4,3,2</code>) ଓ <code>MOD 11</code> ବ୍ୟବହାର କରି ସର୍ବାଧିକ 8 ଅଙ୍କ ବିଶିଷ୍ଟ ପର୍ସନେଲ୍ ନମ୍ବରର ଅଫିସିଆଲ୍ ସଫିକ୍ସ ଅକ୍ଷର ନିର୍ଣ୍ଣୟ ବା ଯାଞ୍ଚ କରେ।",
-    "thx.drvSubHtml": "<strong>ପଦକ୍ଷେପ ୧:</strong> UPI ବିବରଣୀ ଦେଖିବାକୁ ତଳେ <strong>Offer a Toffee</strong> କିମ୍ବା <strong>Offer a Cup of Tea</strong> ରେ କ୍ଲିକ୍ କରନ୍ତୁ।<br /><strong>ପଦକ୍ଷେପ ୨:</strong> ରିଡ୍-ଓନଲି ଡ୍ରାଇଭ୍ ନୋଟ୍ସ ଓ CPC ସିଟ୍ ଖୋଲିବାକୁ ନାମ, Gmail ଓ ଶେଷ 4 UTR ଅଙ୍କ ଦିଅନ୍ତୁ।",
+    "thx.drvSubHtml": "<strong>ପଦକ୍ଷେପ ୧:</strong> ଆପଣଙ୍କ UPI ଆପ୍ ସିଧା ଖୋଲିବାକୁ ତଳେ <strong>Offer a Toffee</strong> କିମ୍ବା <strong>Offer a Cup of Tea</strong> ରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।<br /><strong>ପଦକ୍ଷେପ ୨:</strong> ରିଡ୍-ଓନଲି ଡ୍ରାଇଭ୍ ନୋଟ୍ସ ଓ CPC ସିଟ୍ ଖୋଲିବାକୁ ନାମ, Gmail ଓ ଶେଷ 4 UTR ଅଙ୍କ ଦିଅନ୍ତୁ।",
     "support.msg": "ବିଷୟବସ୍ତୁ / ଡେଭେଲପରଙ୍କ ପ୍ରୟାସ ଉପଯୋଗୀ ? <span class=\"sup-turn\">ଏବେ ଆପଣଙ୍କ ପାଳି !!!</span>",
     "support.wa": "💬 WhatsApp ରେ ଧନ୍ୟବାଦ ଜଣାନ୍ତୁ",
     "support.toffee": "🍬 Offer a Toffee",
@@ -877,7 +895,16 @@
     "pen.od.h.kit_eqpt": "କିଟ୍ / ପୋଷାକ / ଉପକରଣ କ୍ଷତି",
     "pen.od.h.mess_regt": "ମେସ୍ / ରେଜିମେଣ୍ଟାଲ୍ / କ୍ଲବ୍ ବକେୟା",
     "pen.od.h.unit_adv": "ୟୁନିଟ୍ ଇମ୍ପ୍ରେଷ୍ଟ / ବିଭାଗୀୟ ବକେୟା",
-    "pen.od.h.misc_other": "ଅନ୍ୟ କଷ୍ଟମ୍ ଆଦାୟ (ଟିପ୍ପଣୀ ଦେଖନ୍ତୁ)"
+    "pen.od.h.misc_other": "ଅନ୍ୟ କଷ୍ଟମ୍ ଆଦାୟ (ଟିପ୍ପଣୀ ଦେଖନ୍ତୁ)",
+    "thx.ytBadge": "୧-ଟ୍ୟାପ୍ ପ୍ରମ୍ପ୍ଟ",
+    "support.upiFallback": "ଆପ୍ ଖୋଲିଲାନି / ଡେସ୍କଟପ୍‌ରେ ଅଛନ୍ତି?",
+    "support.upiOpening": "📲 ଆପଣଙ୍କ UPI ଆପ୍ ଖୋଲୁଛି…",
+    "support.upiWait": "UPI ବିବରଣୀ ଲୋଡ୍ ହେଉଛି — ପୁଣି ଟ୍ୟାପ୍ କରନ୍ତୁ ବା ତଳ ବିକଳ୍ପ ଦେଖନ୍ତୁ।",
+    "wap.head": "💛 ArthaNiti ଉପଯୋଗୀ ଲାଗିଥିବାରୁ ଖୁସି!",
+    "wap.ytSub": "ଏହି ମାଗଣା କାଲକୁଲେଟର୍ ଓ ଅପଡେଟ୍ ଭଲ ଲାଗିଲା କି? ନୂଆ ଅପଡେଟ୍ ପାଇଁ YouTube ରେ ସ୍ୱେଚ୍ଛାକୃତ ସବସ୍କ୍ରାଇବ୍ କରନ୍ତୁ:",
+    "wap.ytNote": "ଏହା YouTube ର ପୁଷ୍ଟି ବକ୍ସ ଖୋଲେ — ବାଧ୍ୟତାମୂଳକ ନୁହେଁ।",
+    "wap.waBtn": "💬 WhatsApp ରେ ଧନ୍ୟବାଦ ଜଣାନ୍ତୁ →",
+    "wap.skipNote": "ସମ୍ପୂର୍ଣ୍ଣ ସ୍ୱେଚ୍ଛାକୃତ — YouTube ଛାଡ଼ିଦେଲେ ମଧ୍ୟ WhatsApp ଖୋଲିବ।"
   }
 };
 

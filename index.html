@@ -717,6 +717,78 @@
       .brand-logo-svg .an-needle,
       .brand-logo-svg .an-arrow { animation: none; }
     }
+
+    /* Direct UPI Fallback Link, 1-Tap YouTube Prompt Pill & Toast */
+    .upi-fallback-line {
+      margin-top: 6px;
+      text-align: center;
+    }
+    .upi-fallback-link {
+      background: none;
+      border: none;
+      color: #64748B;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .upi-fallback-link:hover {
+      color: #162A45;
+    }
+    .yt-prompt-pill {
+      display: inline-block;
+      background: #FEE2E2;
+      color: #DC2626;
+      border: 1px solid #FCA5A5;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 8.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    #waThanksPromptModal {
+      z-index: 1250 !important;
+    }
+    .wap-yt-note {
+      font-size: 9px;
+      color: #64748B;
+      margin: 4px 0 0;
+      line-height: 1.25;
+      text-align: center;
+    }
+    .wap-step-note {
+      font-size: 9.5px;
+      color: #475569;
+      margin: 5px 0 0;
+      text-align: center;
+      font-weight: 600;
+    }
+    .artha-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(10px);
+      background: #0F1E33;
+      color: #FFFFFF;
+      border: 1.5px solid #F59E0B;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 24px rgba(15, 30, 51, 0.36);
+      z-index: 1400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .artha-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -1174,6 +1246,9 @@
           <button type="button" class="sup-btn sup-tea" onclick="openHomeOffer('tea')" data-i18n="support.tea">☕ Offer a Cup of Tea</button>
           <button type="button" class="sup-btn sup-fb" onclick="openModal('thanksModal')" data-i18n="support.feedback">💡 Feedback</button>
         </div>
+        <div class="upi-fallback-line">
+          <button type="button" class="upi-fallback-link" onclick="toggleHomeUpiFallback()" data-i18n="support.upiFallback">App didn't open / On desktop?</button>
+        </div>
         <div class="upi-reveal-box" id="homeUpiReveal">
           <div class="upi-reveal-head">
             <span class="upi-reveal-tag" id="homeOfferTag">🍬 Offer a Toffee — ₹2</span>
@@ -1205,7 +1280,7 @@
         </div>
 
         <div class="thx-card thx-yt">
-          <div class="thx-card-title"><span data-i18n="thx.ytTitle">📺 Support ArthaNiti (Free)</span><span style="font-size:9px; color:#DC2626; font-weight:800;">Auto-Subscribe</span></div>
+          <div class="thx-card-title"><span data-i18n="thx.ytTitle">📺 Support ArthaNiti (Free)</span><span class="yt-prompt-pill" data-i18n="thx.ytBadge">1-Tap Prompt</span></div>
           <div class="thx-card-sub" data-i18n="thx.ytSub">Enjoying our free Pay Commission Calculators &amp; Exam updates? Subscribe on YouTube to support future updates!</div>
           <button type="button" class="btn-yt" onclick="openThanksLink('youtube')" data-i18n="thx.ytBtn">▶ Subscribe on YouTube</button>
         </div>
@@ -1216,12 +1291,15 @@
             <span class="thx-step-pill" data-i18n="thx.drvSteps">2 Quick Steps</span>
           </div>
           <div class="thx-card-sub" data-i18n-html="thx.drvSubHtml">
-            <strong>Step 1:</strong> Tap <strong>Offer a Toffee</strong> or <strong>Offer a Cup of Tea</strong> below to view UPI details.<br />
+            <strong>Step 1:</strong> Tap <strong>Offer a Toffee</strong> or <strong>Offer a Cup of Tea</strong> below to open your UPI app directly.<br />
             <strong>Step 2:</strong> Submit Name, Gmail &amp; last 4 UTR digits to unlock Read-Only Drive notes &amp; CPC sheets.
           </div>
           <div class="upi-row">
             <button type="button" class="btn-primary btn-amber" style="padding:7px 6px; font-size:11px;" onclick="selectThanksOffer('toffee')" data-i18n="support.toffee">🍬 Offer a Toffee</button>
             <button type="button" class="btn-primary" style="background:#1D4ED8; padding:7px 6px; font-size:11px;" onclick="selectThanksOffer('tea')" data-i18n="support.tea">☕ Offer a Cup of Tea</button>
+          </div>
+          <div class="upi-fallback-line">
+            <button type="button" class="upi-fallback-link" onclick="toggleThanksUpiFallback()" data-i18n="support.upiFallback">App didn't open / On desktop?</button>
           </div>
           <div class="upi-reveal-box" id="thanksUpiReveal">
             <div class="upi-reveal-head">
@@ -1338,9 +1416,12 @@
             <span class="thx-step-pill" id="docAccAmtPill">🍬 Toffee</span>
           </div>
           <div class="thx-card-sub">
-            <span id="docAccStepDesc">Tap the offer button below to view UPI details &amp; pay, then submit your Name, Gmail &amp; last 4 UTR digits to receive Drive access.</span>
+            <span id="docAccStepDesc">Tap the offer button below to open your UPI app directly, then submit your Name, Gmail &amp; last 4 UTR digits to receive Drive access.</span>
           </div>
           <button type="button" class="btn-primary btn-amber" id="docAccOfferTriggerBtn" style="padding:8px; font-size:11.5px;" onclick="revealDocAccOffer()">🍬 Offer a Toffee</button>
+          <div class="upi-fallback-line">
+            <button type="button" class="upi-fallback-link" onclick="toggleDocAccUpiFallback()" data-i18n="support.upiFallback">App didn't open / On desktop?</button>
+          </div>
           <div class="upi-reveal-box" id="docAccUpiReveal">
             <div class="upi-reveal-head">
               <span class="upi-reveal-tag" id="docAccOfferTag">🍬 Offer a Toffee — ₹2</span>
@@ -1359,6 +1440,26 @@
       </div>
     </div>
   </div>
+
+  <div class="modal-bg" id="waThanksPromptModal" onclick="if(event.target===this) closeWaThanksPrompt()">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head"><span data-i18n="wap.head">💛 Glad ArthaNiti Helped!</span><button type="button" class="modal-close" onclick="closeWaThanksPrompt()">&times;</button></div>
+      <div class="modal-body">
+        <div class="thx-card thx-yt" style="margin-bottom:10px;">
+          <div class="thx-card-title">
+            <span data-i18n="thx.ytTitle">📺 Support ArthaNiti (Free)</span>
+            <span class="yt-prompt-pill" data-i18n="thx.ytBadge">1-Tap Prompt</span>
+          </div>
+          <div class="thx-card-sub" data-i18n="wap.ytSub">Enjoying these free calculators &amp; updates? Consider a voluntary subscribe on YouTube for future updates:</div>
+          <button type="button" class="btn-yt" onclick="onWaPromptYoutube()" data-i18n="thx.ytBtn">▶ Subscribe on YouTube</button>
+          <p class="wap-yt-note" data-i18n="wap.ytNote">Opens YouTube's confirmation — never forced or auto-subscribed.</p>
+        </div>
+        <a class="btn-primary btn-green" id="waPromptContinueBtn" href="#" target="_blank" rel="noopener" style="display:block; text-align:center; text-decoration:none; background:#047857; padding:9px 10px;" onclick="closeWaThanksPrompt()" data-i18n="wap.waBtn">💬 Continue to Say Thanks on WhatsApp →</a>
+        <p class="wap-step-note" data-i18n="wap.skipNote">Completely voluntary — works even if you skip YouTube.</p>
+      </div>
+    </div>
+  </div>
+  <div class="artha-toast" id="arthaToast" role="status" aria-live="polite"></div>
 
   <div class="calc-popup-bg" id="calcPopupOverlay" onclick="if(event.target===this) closeCalcPopup()">
     <div class="calc-popup-box" role="dialog" aria-modal="true" aria-label="ArthaNiti Calculators">
@@ -1465,12 +1566,14 @@
   </script>
 
   <script>
-    // Global Offer & UPI Reveal Controller (Toffee = ₹2, Cup of Tea = ₹5, UPI Strictly Hidden Until Clicked)
+    // Global Direct-Launch UPI + Voluntary 1-Tap YouTube Prompt Controller (Zero Hardcoded UPI ID)
     (function () {
-      let activeHomeOffer = null;
-      let activeThanksOffer = null;
+      const UPI_PAYEE_LABEL = 'ArthaNiti (Facilitator - Madhabananda Rout)';
+      let activeHomeOffer = 'toffee';
+      let activeThanksOffer = 'toffee';
       let currentDocTier = 'toffee'; // 'toffee' (₹2) or 'tea' (₹5)
       let syncingDocModal = false;
+      let toastTimer = null;
 
       function getText(key, fb) {
         return typeof window.getArthaText === 'function' ? window.getArthaText(key, fb) : fb;
@@ -1484,11 +1587,56 @@
         return '';
       }
 
+      function offerMeta(kind) {
+        const isTea = kind === 'tea';
+        const amt = isTea ? 5 : 2;
+        const item = isTea ? 'a Cup of Tea' : 'a Toffee';
+        const note = 'Paying Rs ' + amt + ' to ' + UPI_PAYEE_LABEL + ' for ' + item;
+        return { isTea, amt, note };
+      }
+
       function buildUpiUrl(upi, amt, note) {
         if (!upi) return '#';
         return 'upi://pay?pa=' + encodeURIComponent(upi)
-          + '&pn=ArthaNiti&am=' + encodeURIComponent(String(amt))
+          + '&pn=' + encodeURIComponent(UPI_PAYEE_LABEL)
+          + '&am=' + encodeURIComponent(String(amt))
           + '&cu=INR&tn=' + encodeURIComponent(note);
+      }
+
+      function isSafeWaHref(href) {
+        if (!href) return false;
+        return /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href) || /^whatsapp:\/\//i.test(href);
+      }
+
+      function showArthaToast(msg) {
+        const el = document.getElementById('arthaToast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2600);
+      }
+
+      function launchUpiDirect(kind, fallbackBoxId) {
+        const m = offerMeta(kind);
+        const upi = getCleanUpi();
+        if (!upi) {
+          showArthaToast(getText('support.upiWait', 'UPI details still loading — tap again or use the fallback link below.'));
+          if (fallbackBoxId) {
+            const box = document.getElementById(fallbackBoxId);
+            if (box) box.classList.add('open');
+          }
+          return false;
+        }
+        const url = buildUpiUrl(upi, m.amt, m.note);
+        showArthaToast(getText('support.upiOpening', '📲 Opening your UPI app…'));
+        const a = document.createElement('a');
+        a.href = url;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+        return true;
       }
 
       function syncHomeSupportMirror() {
@@ -1506,54 +1654,59 @@
       }
 
       function refreshHomeOfferUi() {
-        if (!activeHomeOffer) return;
         const tag = document.getElementById('homeOfferTag');
         const payBtn = document.getElementById('homeUpiPayBtn');
         if (!tag || !payBtn) return;
-        const isTea = activeHomeOffer === 'tea';
-        const amt = isTea ? 5 : 2;
-        const note = isTea ? 'Offer a Cup of Tea' : 'Offer a Toffee';
-        tag.textContent = isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2');
-        payBtn.textContent = isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)');
-        payBtn.className = isTea ? 'sup-btn sup-tea' : 'sup-btn sup-toffee';
-        payBtn.href = buildUpiUrl(getCleanUpi(), amt, note);
+        const m = offerMeta(activeHomeOffer);
+        tag.textContent = m.isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2');
+        payBtn.textContent = m.isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)');
+        payBtn.className = m.isTea ? 'sup-btn sup-tea' : 'sup-btn sup-toffee';
+        payBtn.href = buildUpiUrl(getCleanUpi(), m.amt, m.note);
       }
 
       function refreshThanksOfferUi() {
-        if (!activeThanksOffer) return;
         const tag = document.getElementById('thanksOfferTag');
         const payBtn = document.getElementById('upiPayBtn');
         if (!tag || !payBtn) return;
-        const isTea = activeThanksOffer === 'tea';
-        const amt = isTea ? 5 : 2;
-        const note = isTea ? 'Offer a Cup of Tea' : 'Offer a Toffee';
-        tag.textContent = isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2');
-        payBtn.textContent = isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)');
-        payBtn.href = buildUpiUrl(getCleanUpi(), amt, note);
+        const m = offerMeta(activeThanksOffer);
+        tag.textContent = m.isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2');
+        payBtn.textContent = m.isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)');
+        payBtn.href = buildUpiUrl(getCleanUpi(), m.amt, m.note);
       }
 
+      // Direct-launch UPI handlers (no inline UPI ID revealed on normal click)
       window.openHomeOffer = function (kind) {
         activeHomeOffer = (kind === 'tea') ? 'tea' : 'toffee';
-        const box = document.getElementById('homeUpiReveal');
-        if (box) box.classList.add('open');
         syncHomeSupportMirror();
+        launchUpiDirect(activeHomeOffer, 'homeUpiReveal');
+      };
+
+      window.toggleHomeUpiFallback = function () {
+        const box = document.getElementById('homeUpiReveal');
+        if (!box) return;
+        syncHomeSupportMirror();
+        box.classList.toggle('open');
       };
 
       window.closeHomeOffer = function () {
-        activeHomeOffer = null;
         const box = document.getElementById('homeUpiReveal');
         if (box) box.classList.remove('open');
       };
 
       window.selectThanksOffer = function (kind) {
         activeThanksOffer = (kind === 'tea') ? 'tea' : 'toffee';
-        const box = document.getElementById('thanksUpiReveal');
-        if (box) box.classList.add('open');
         refreshThanksOfferUi();
+        launchUpiDirect(activeThanksOffer, 'thanksUpiReveal');
+      };
+
+      window.toggleThanksUpiFallback = function () {
+        const box = document.getElementById('thanksUpiReveal');
+        if (!box) return;
+        refreshThanksOfferUi();
+        box.classList.toggle('open');
       };
 
       window.hideThanksOffer = function () {
-        activeThanksOffer = null;
         const box = document.getElementById('thanksUpiReveal');
         if (box) box.classList.remove('open');
       };
@@ -1578,6 +1731,43 @@
           done();
         }
       };
+
+      // Voluntary 1-Tap YouTube + WhatsApp Prompt Controller
+      window.openWaThanksPrompt = function (waHref) {
+        const modal = document.getElementById('waThanksPromptModal');
+        const contBtn = document.getElementById('waPromptContinueBtn');
+        if (!modal || !contBtn) return;
+
+        let targetHref = isSafeWaHref(waHref) ? waHref : '';
+        if (!targetHref) {
+          const fallbackHref = document.getElementById('thanksWaBtn')?.getAttribute('href') || '';
+          if (isSafeWaHref(fallbackHref)) targetHref = fallbackHref;
+        }
+        contBtn.setAttribute('href', targetHref || '#');
+        modal.classList.add('open');
+      };
+
+      window.closeWaThanksPrompt = function () {
+        const modal = document.getElementById('waThanksPromptModal');
+        if (modal) modal.classList.remove('open');
+      };
+
+      window.onWaPromptYoutube = function () {
+        if (typeof window.openThanksLink === 'function') {
+          window.openThanksLink('youtube');
+        }
+      };
+
+      // Intercept ONLY the "Say Thanks on WhatsApp" buttons (leave SIP #sipWaBtn untouched!)
+      ['homeSupportWaBtn', 'thanksWaBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          window.openWaThanksPrompt(this.getAttribute('href') || '');
+        });
+      });
 
       let docAccObs = null;
       let omObs = null;
@@ -1617,26 +1807,24 @@
             currentDocTier = 'toffee';
           }
 
-          const isTea = currentDocTier === 'tea';
-          const amt = isTea ? 5 : 2;
-          const note = isTea ? 'Offer a Cup of Tea' : 'Offer a Toffee';
+          const m = offerMeta(currentDocTier);
 
-          setTextIfDiff(badge, isTea ? '☕ Offer a Cup of Tea — Download Unlock' : '🍬 Offer a Toffee — Read-Only Unlock');
-          setTextIfDiff(step1, isTea ? 'Step 1: Offer a Cup of Tea' : 'Step 1: Offer a Toffee');
-          setTextIfDiff(pill, isTea ? '☕ Cup of Tea' : '🍬 Toffee');
+          setTextIfDiff(badge, m.isTea ? '☕ Offer a Cup of Tea — Download Unlock' : '🍬 Offer a Toffee — Read-Only Unlock');
+          setTextIfDiff(step1, m.isTea ? 'Step 1: Offer a Cup of Tea' : 'Step 1: Offer a Toffee');
+          setTextIfDiff(pill, m.isTea ? '☕ Cup of Tea' : '🍬 Toffee');
           if (trigBtn) {
-            setTextIfDiff(trigBtn, isTea ? getText('support.tea', '☕ Offer a Cup of Tea') : getText('support.toffee', '🍬 Offer a Toffee'));
-            const nextBg = isTea ? '#1D4ED8' : '';
-            const nextClr = isTea ? '#FFFFFF' : '';
+            setTextIfDiff(trigBtn, m.isTea ? getText('support.tea', '☕ Offer a Cup of Tea') : getText('support.toffee', '🍬 Offer a Toffee'));
+            const nextBg = m.isTea ? '#1D4ED8' : '';
+            const nextClr = m.isTea ? '#FFFFFF' : '';
             if (trigBtn.style.background !== nextBg) trigBtn.style.background = nextBg;
             if (trigBtn.style.color !== nextClr) trigBtn.style.color = nextClr;
           }
-          setTextIfDiff(offerTag, isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2'));
+          setTextIfDiff(offerTag, m.isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2'));
           if (payBtn) {
-            setTextIfDiff(payBtn, isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)'));
+            setTextIfDiff(payBtn, m.isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)'));
             const upi = getCleanUpi();
             if (upi) {
-              setAttrIfDiff(payBtn, 'href', buildUpiUrl(upi, amt, note));
+              setAttrIfDiff(payBtn, 'href', buildUpiUrl(upi, m.amt, m.note));
             } else {
               const curHref = payBtn.getAttribute('href') || '';
               if (curHref.startsWith('upi://')) {
@@ -1664,8 +1852,13 @@
 
       window.revealDocAccOffer = function () {
         syncDocAccessOffer();
+        launchUpiDirect(currentDocTier, 'docAccUpiReveal');
+      };
+
+      window.toggleDocAccUpiFallback = function () {
+        syncDocAccessOffer();
         const box = document.getElementById('docAccUpiReveal');
-        if (box) box.classList.add('open');
+        if (box) box.classList.toggle('open');
       };
 
       window.hideDocAccOffer = function () {
@@ -1696,7 +1889,7 @@
         }
       }
 
-      // Wrap openModal so UPI IDs are ALWAYS hidden when any modal opens
+      // Wrap openModal so fallback UPI boxes stay collapsed whenever any modal opens
       if (typeof window.openModal === 'function') {
         const origOpenModal = window.openModal;
         window.openModal = function (id) {
@@ -1708,7 +1901,7 @@
         };
       }
 
-      // Observe dynamic DOM updates from app.js (safely disconnect/takeRecords inside handlers to prevent loops)
+      // Observe dynamic DOM updates from app.js safely
       if (typeof MutationObserver !== 'undefined') {
         const omList = document.getElementById('omList');
         if (omList) {
@@ -1729,13 +1922,20 @@
         if (waBtnEl) new MutationObserver(syncHomeSupportMirror).observe(waBtnEl, { attributes: true, attributeFilter: ['href'] });
       }
 
-      // Listen for Feedback requests from embedded calculators.html popup
+      // Listen for Feedback & Voluntary WA Prompt requests from embedded calculators.html popup
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data || e.data.type !== 'arthaniti-parent') return;
         if (e.data.action === 'openFeedback') {
           if (typeof window.closeCalcPopup === 'function') window.closeCalcPopup();
           if (typeof window.openModal === 'function') window.openModal('thanksModal');
+        } else if (e.data.action === 'openWaThanksPrompt') {
+          window.openWaThanksPrompt(e.data.waHref || '');
         }
+      });
+
+      // Escape key closes the voluntary prompt cleanly
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') window.closeWaThanksPrompt();
       });
 
       // Open Feedback modal automatically if navigated via ./index.html#feedback
