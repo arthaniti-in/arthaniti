@@ -1071,6 +1071,226 @@
       color: #92400E;
       border-color: #FDE68A;
     }
+
+    /* Pension Tab — ECHS / CGHS / Health Contribution Deduction Card */
+    .pen-health-card {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFFFFF 100%);
+      border: 1.5px solid #FB7185;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .pen-health-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pen-health-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #9F1239;
+    }
+    .pen-health-actions {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .pen-health-btn {
+      border: 1px solid #FB7185;
+      background: #FFFFFF;
+      color: #9F1239;
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pen-health-hint {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 6px;
+      margin-top: 6px;
+      line-height: 1.38;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .pen-health-hint.override {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+    .pen-health-hint.shortfall {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+    .pen-health-card:not(.show-slabs) .pen-health-slabs {
+      display: none !important;
+    }
+    .pen-health-slabs {
+      margin-top: 7px;
+      padding: 7px 8px;
+      background: #FFFFFF;
+      border: 1px solid #FECDD3;
+      border-radius: 7px;
+      font-size: 10px;
+      color: #334155;
+      line-height: 1.38;
+    }
+    .pen-grand-row.deduct strong {
+      color: #FCA5A5;
+    }
+    .pen-grand-substrip {
+      margin-top: 7px;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 10px;
+      line-height: 1.38;
+      color: #E2E8F0;
+    }
+
+    /* Pension Tab — Split / Custom Other Retirement Recoveries Card */
+    .pen-other-card {
+      background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #818CF8;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .pen-other-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pen-other-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #3730A3;
+    }
+    .pen-other-btn {
+      border: 1px solid #818CF8;
+      background: #FFFFFF;
+      color: #3730A3;
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pen-od-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .pen-od-row {
+      background: #FFFFFF;
+      border: 1px solid #C7D2FE;
+      border-radius: 7px;
+      padding: 6px 7px;
+    }
+    .pen-od-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(88px, 0.85fr) auto;
+      gap: 5px;
+      align-items: end;
+    }
+    .pen-od-top .field {
+      margin-bottom: 0;
+    }
+    .pen-od-top label {
+      font-size: 9.5px;
+      margin-bottom: 2px;
+      color: #334155;
+    }
+    .pen-od-top select,
+    .pen-od-top input {
+      font-size: 11px;
+      padding: 5.5px 6px;
+    }
+    .pen-od-del {
+      border: 1px solid #FECACA;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-radius: 6px;
+      height: 30px;
+      width: 28px;
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .pen-od-note {
+      margin-top: 5px;
+      font-size: 10.5px !important;
+      padding: 4.5px 7px !important;
+      background: #F8FAFC !important;
+    }
+    .pen-od-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pen-od-add-btn {
+      border: 1px dashed #4F46E5;
+      background: #FFFFFF;
+      color: #3730A3;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pen-od-add-btn:hover {
+      background: #E0E7FF;
+    }
+    .pen-od-hint {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 6px;
+      margin-top: 6px;
+      line-height: 1.38;
+      background: #F8FAFC;
+      color: #334155;
+      border: 1px solid #CBD5E1;
+    }
+    .pen-od-hint.active {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+    .pen-od-hint.muted {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+    @media (max-width: 400px) {
+      .pen-od-top {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .pen-od-top .pen-od-head-field {
+        grid-column: 1 / -1;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1472,6 +1692,120 @@
                 <a href="#agif" onclick="switchTab('agif'); return false;">🛡️ Edit AGIF / GIS Calculator →</a>
                 <a href="#pf" onclick="switchTab('pf'); return false;">🏦 Edit PF / DSOP / AFPP Calculator →</a>
               </div>
+            </div>
+
+            <div class="pen-health-card" id="penHealthCard">
+              <div class="pen-health-head">
+                <span class="pen-health-title" data-i18n="pen.h.title">🏥 ECHS / CGHS / Health Contribution Deduction</span>
+                <div class="pen-health-actions">
+                  <button type="button" class="pen-health-btn" id="penHealthSlabsBtn" onclick="togglePenHealthSlabs()" aria-expanded="false">
+                    <span id="penHealthSlabsLbl" data-i18n="pen.h.slabsShow">ℹ️ Slabs &amp; Rules ▾</span>
+                  </button>
+                  <button type="button" class="pen-health-btn" onclick="resetPenHealthToAuto()" data-i18n="pen.h.btnAuto">↻ Auto Slab</button>
+                </div>
+              </div>
+              <div class="check-row" style="margin-bottom:7px; padding:6px 8px; background:#FFFFFF;">
+                <input type="checkbox" id="penIncHealthDed" checked onchange="onPenHealthToggle()" />
+                <label for="penIncHealthDed" data-i18n="pen.h.chk">Deduct ECHS / CGHS / Similar Health Contribution</label>
+              </div>
+              <div id="penHealthFields">
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="penHealthScheme" data-i18n="pen.h.lblScheme">Scheme / Contribution Slab (Defence ECHS &amp; Civilian)</label>
+                  <select id="penHealthScheme" onchange="onPenHealthSchemeChange()">
+                    <optgroup label="Defence — ECHS (One-Time, Indicative 7th CPC)">
+                      <option value="echs_or">ECHS — Recruit / Sep / Nk / Hav &amp; Eq. (~₹30,000)</option>
+                      <option value="echs_jco" selected>ECHS — JCOs: Nb Sub / Sub / Sub Maj &amp; Eq. (~₹67,000)</option>
+                      <option value="echs_off">ECHS — Officers &amp; Eq. (~₹1,20,000)</option>
+                      <option value="echs_exempt">ECHS — Exempt Category (₹0)</option>
+                    </optgroup>
+                    <optgroup label="Civilian — CGHS (10-Yr / Lifetime, Indicative 7th CPC)">
+                      <option value="cghs_l1_5">CGHS — Pay Levels 1–5 (~₹250/mo × 120 = ₹30,000)</option>
+                      <option value="cghs_l6">CGHS — Pay Level 6 (~₹450/mo × 120 = ₹54,000)</option>
+                      <option value="cghs_l7_11">CGHS — Pay Levels 7–11 (~₹650/mo × 120 = ₹78,000)</option>
+                      <option value="cghs_l12_plus">CGHS — Pay Levels 12+ (~₹1,000/mo × 120 = ₹1,20,000)</option>
+                    </optgroup>
+                    <optgroup label="Other Civilian / Emolument-Based / Custom">
+                      <option value="relhs_1m">Railways / RELHS-Style (1× Last Basic Pay)</option>
+                      <option value="custom_pct">Custom % of Last Pensionary Emoluments</option>
+                      <option value="custom_fixed">Custom Fixed Amount (State / PSU / Manual ₹)</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="two-col">
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="penHealthAmt" data-i18n="pen.h.lblAmt">Contribution Amount (₹) — Editable</label>
+                    <input type="number" id="penHealthAmt" value="67000" min="0" step="100" oninput="onPenHealthAmtManual()" />
+                  </div>
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="penHealthLabel" data-i18n="pen.h.lblLabel">Custom Label / Remark (Optional)</label>
+                    <input type="text" id="penHealthLabel" value="ECHS Contribution (JCO)" maxlength="48" placeholder="e.g. ECHS / CGHS / State Health" oninput="onPenHealthLabelEdit()" />
+                  </div>
+                </div>
+                <div class="two-col">
+                  <div class="field" id="penHealthPctWrap" style="margin-bottom:6px; display:none; grid-column: 1 / -1;">
+                    <label for="penHealthPct" data-i18n="pen.h.lblPct">% of Last Emoluments</label>
+                    <input type="number" id="penHealthPct" value="100" min="0" max="500" step="1" oninput="onPenHealthPctChange()" />
+                  </div>
+                  <div class="field" style="margin-bottom:0; grid-column: 1 / -1;">
+                    <label for="penHealthMode" data-i18n="pen.h.lblMode">Deduction Basis (Recovery Mode)</label>
+                    <select id="penHealthMode" onchange="renderPenHealthSummary(); if(typeof window.renderPensionGrandTotal==='function') window.renderPensionGrandTotal();">
+                      <option value="lumpsum" selected>Deduct from Retirement Lump-Sum / Gratuity (Standard One-Time Recovery)</option>
+                      <option value="emoluments">Compare Against Last Pensionary Emoluments Only (Do Not Deduct from Lump-Sum)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="pen-health-hint" id="penHealthHint">Computing Last Pensionary Emoluments &amp; deduction...</div>
+              <div class="pen-health-slabs" id="penHealthSlabsBox">
+                <div style="font-weight:800; color:#9F1239; margin-bottom:4px;">Indicative 7th CPC Health Contribution Reference (Verify Latest Order)</div>
+                <div class="pf-sched-wrap" style="max-height:175px; margin-bottom:5px;">
+                  <table class="pf-sched-tbl" style="min-width:290px;">
+                    <thead>
+                      <tr><th>Category / Level</th><th>Scheme</th><th>Approx 1-Time ₹</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Recruit / Sep / Nk / Hav</td><td>ECHS</td><td>₹30,000</td></tr>
+                      <tr><td>Nb Sub / Sub / Sub Maj</td><td>ECHS</td><td>₹67,000</td></tr>
+                      <tr><td>Commissioned Officers</td><td>ECHS</td><td>₹1,20,000</td></tr>
+                      <tr><td>Levels 1–5 (~₹250/mo)</td><td>CGHS (10 yr)</td><td>₹30,000</td></tr>
+                      <tr><td>Level 6 (~₹450/mo)</td><td>CGHS (10 yr)</td><td>₹54,000</td></tr>
+                      <tr><td>Levels 7–11 (~₹650/mo)</td><td>CGHS (10 yr)</td><td>₹78,000</td></tr>
+                      <tr><td>Levels 12+ (~₹1,000/mo)</td><td>CGHS (10 yr)</td><td>₹1,20,000</td></tr>
+                      <tr><td>RELHS-style</td><td>Railways</td><td>~1× Last Basic</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="font-size:9.5px; color:#475569;">
+                  • <strong>Last Pensionary Emoluments</strong> = Last Drawn Basic Pay + MSP (eligible Defence ranks) + NPA / Group X Pay (excl. DA/DR).<br />
+                  • One-time ECHS/CGHS contributions are typically recovered from terminal Gratuity / Lump-Sum rather than reducing recurring monthly Basic Pension; certain categories (such as eligible war widows, battle casualties, or pre-cutoff retirees) may be exempt. Always confirm exact payable sum with your Record Office / PCDA / PAO.
+                </div>
+              </div>
+            </div>
+
+            <div class="pen-other-card" id="penOtherDedCard">
+              <div class="pen-other-head">
+                <span class="pen-other-title" data-i18n="pen.od.title">🧾 Other One-Time Retirement Recoveries (Optional)</span>
+                <button type="button" class="pen-other-btn" onclick="resetPenOtherDeds()" data-i18n="pen.od.btnReset">↻ Reset to ₹0</button>
+              </div>
+              <div class="check-row" style="margin-bottom:7px; padding:6px 8px; background:#FFFFFF;">
+                <input type="checkbox" id="penIncOtherDed" checked onchange="onPenOtherDedToggle()" />
+                <label for="penIncOtherDed" data-i18n="pen.od.chk">Include Other Recoveries (Licence Fee, IT/TDS, Excess Pay, Dues)</label>
+              </div>
+              <div id="penOtherDedFields">
+                <div class="pen-od-list" id="penOtherDedList"></div>
+                <div class="pen-od-actions">
+                  <button type="button" class="pen-od-add-btn" onclick="addPenOtherDedRow()" data-i18n="pen.od.btnAdd">+ Add Deduction Head</button>
+                  <span style="font-size:10px; font-weight:800; color:#3730A3;" id="penOtherDedTotalPill">Total: ₹0</span>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="penOtherDedMode" data-i18n="pen.od.lblMode">Recovery Basis</label>
+                  <select id="penOtherDedMode" onchange="onPenOtherDedModeChange()">
+                    <option value="lumpsum" selected data-i18n="pen.od.modeLump">Deduct from Retirement Lump-Sum / Gratuity</option>
+                    <option value="emoluments" data-i18n="pen.od.modeEmol">Compare Against Last Emoluments Only (No Lump-Sum Cut)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="pen-od-hint" id="penOtherDedHint">No other recoveries applied (₹0). Select a head above &amp; enter amount if applicable.</div>
             </div>
 
             <button class="btn-primary" onclick="calcPension()" data-i18n="pen.btnCalc">Calculate Pension &amp; Retirement Benefits</button>
@@ -2681,43 +3015,114 @@
         window.renderPensionGrandTotal();
       };
 
+      function escHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/\x22/g, '&quot;');
+      }
+
       window.renderPensionGrandTotal = function () {
         const box = document.getElementById('penGrandTotalBox');
         const incEl = document.getElementById('penIncCorpus');
         if (!box) return;
 
-        if (incEl && !incEl.checked) {
+        const incCorpus = !!(incEl && incEl.checked);
+        const hState = (typeof window.getPenHealthState === 'function')
+          ? window.getPenHealthState()
+          : { enabled: false, amount: 0, label: 'ECHS / CGHS', mode: 'lumpsum', lastEmol: 0, netEmol: 0 };
+        const odState = (typeof window.getPenOtherDedState === 'function')
+          ? window.getPenOtherDedState()
+          : { enabled: false, mode: 'lumpsum', rows: [], total: 0 };
+
+        const deductHealthFromLump = hState.enabled && hState.mode === 'lumpsum' && hState.amount > 0;
+        const deductOtherFromLump = odState.enabled && odState.mode === 'lumpsum' && odState.total > 0;
+        const hasAnyOther = odState.enabled && odState.total > 0;
+        const totalLumpDeduct = (deductHealthFromLump ? hState.amount : 0) + (deductOtherFromLump ? odState.total : 0);
+
+        if (!incCorpus && !hState.enabled && !hasAnyOther) {
           box.innerHTML = '';
           return;
         }
 
-        const agVal = Math.max(0, Number(document.getElementById('penAgifAmt')?.value) || 0);
-        const pfVal = Math.max(0, Number(document.getElementById('penPfAmt')?.value) || 0);
+        const agVal = incCorpus ? Math.max(0, Number(document.getElementById('penAgifAmt')?.value) || 0) : 0;
+        const pfVal = incCorpus ? Math.max(0, Number(document.getElementById('penPfAmt')?.value) || 0) : 0;
         const pen = extractPensionLumpSum();
-        const grandTotal = pen.totalBase + agVal + pfVal;
+        const grossTotal = pen.totalBase + agVal + pfVal;
+        const netTotal = grossTotal - totalLumpDeduct;
 
         const store = window.arthaCalcStore || {};
         const agLabel = (store.agif && store.agif.schemeName && !manualEdits.agif) ? store.agif.schemeName : 'AGIF / Group Insurance';
         const pfLabel = (store.pf && store.pf.fundName && !manualEdits.pf) ? store.pf.fundName : 'PF / DSOP / AFPP';
 
+        const corpusRows = incCorpus ? `
+          <div class="pen-grand-row">
+            <span>+ ${escHtml(agLabel)} Maturity</span>
+            <strong style="color:#93C5FD;">${fmtINR(agVal)}</strong>
+          </div>
+          <div class="pen-grand-row">
+            <span>+ ${escHtml(pfLabel)} Closing Balance</span>
+            <strong style="color:#6EE7B7;">${fmtINR(pfVal)}</strong>
+          </div>` : '';
+
+        const escHealthLbl = escHtml(hState.label || 'ECHS / CGHS');
+        const healthDedRow = deductHealthFromLump ? `
+          <div class="pen-grand-row deduct">
+            <span>− ${escHealthLbl} (1-Time Recovery)</span>
+            <strong>−${fmtINR(hState.amount)}</strong>
+          </div>` : '';
+
+        const otherDedRows = deductOtherFromLump ? odState.rows.map(r => {
+          const rLbl = escHtml(r.headLabel) + (r.note ? ` <span style="color:#CBD5E1;">(${escHtml(r.note)})</span>` : '');
+          return `
+          <div class="pen-grand-row deduct">
+            <span>− ${rLbl}</span>
+            <strong>−${fmtINR(r.amount)}</strong>
+          </div>`;
+        }).join('') : '';
+
+        const emolDedTotal = (hState.enabled ? hState.amount : 0) + (odState.enabled ? odState.total : 0);
+        const combinedNetEmol = hState.lastEmol - emolDedTotal;
+        const emolSign = combinedNetEmol < 0 ? '−' : '';
+        const emolAbs = fmtINR(Math.abs(combinedNetEmol));
+        const showEmolStrip = hState.enabled || hasAnyOther;
+        const dedParts = [];
+        if (hState.enabled) dedParts.push(`${fmtINR(hState.amount)} (${escHealthLbl})`);
+        if (hasAnyOther) dedParts.push(`${fmtINR(odState.total)} (Other)`);
+
+        const compareNotes = [];
+        if (hState.enabled && hState.mode === 'emoluments') compareNotes.push('Health compare-only');
+        if (hasAnyOther && odState.mode === 'emoluments') compareNotes.push('Other recoveries compare-only');
+
+        const emolStrip = showEmolStrip ? `
+          <div class="pen-grand-substrip">
+            <strong style="color:#FDE68A;">Last Pensionary Emoluments Check:</strong>
+            ${fmtINR(hState.lastEmol)} − ${dedParts.join(' − ')} =
+            <strong style="color:${combinedNetEmol < 0 ? '#FCA5A5' : '#6EE7B7'};">${emolSign}${emolAbs}</strong>
+            ${combinedNetEmol < 0 ? '<br /><span style="color:#CBD5E1;">Exceeds 1 month\'s emoluments — usually adjusted from Gratuity / Lump-Sum above.</span>' : ''}
+            ${compareNotes.length ? `<br /><span style="color:#FCD34D;">${escHtml(compareNotes.join(' • '))} (not deducted from Grand Total Lump-Sum above).</span>` : ''}
+          </div>` : '';
+
+        const headTxt = incCorpus
+          ? (totalLumpDeduct > 0 ? '💰 Total Retirement Corpus (Net After Deductions)' : '💰 Total Retirement Corpus (Including AGIF / GIS &amp; PF)')
+          : '🧾 Net Pension Lump-Sum (After One-Time Recoveries)';
+        const totalTxt = totalLumpDeduct > 0 ? 'Net Grand Total In-Hand' : 'Grand Total Lump-Sum';
+
         box.innerHTML = `
-          <div style="font-size:11.5px; font-weight:900; color:#FCD34D; letter-spacing:0.2px; margin-bottom:6px;">💰 Total Retirement Corpus (Including AGIF / GIS &amp; PF)</div>
+          <div style="font-size:11.5px; font-weight:900; color:#FCD34D; letter-spacing:0.2px; margin-bottom:6px;">${headTxt}</div>
           <div class="pen-grand-row">
             <span>Pension Lump-Sum (Commutation + Gratuity + Leave)</span>
             <strong>${fmtINR(pen.totalBase)}</strong>
           </div>
-          <div class="pen-grand-row">
-            <span>+ ${agLabel} Maturity</span>
-            <strong style="color:#93C5FD;">${fmtINR(agVal)}</strong>
-          </div>
-          <div class="pen-grand-row">
-            <span>+ ${pfLabel} Closing Balance</span>
-            <strong style="color:#6EE7B7;">${fmtINR(pfVal)}</strong>
-          </div>
+          ${corpusRows}
+          ${healthDedRow}
+          ${otherDedRows}
           <div class="pen-grand-total">
-            <span>Grand Total Lump-Sum</span>
-            <span>${fmtINR(grandTotal)}</span>
+            <span>${totalTxt}</span>
+            <span>${netTotal < 0 ? '−' : ''}${fmtINR(Math.abs(netTotal))}</span>
           </div>
+          ${emolStrip}
         `;
       };
 
@@ -3060,6 +3465,515 @@
       // Initialize rank dropdown cleanly on load
       populateRankDropdown();
       setTimeout(() => window.applyRetirementPolicy(false), 120);
+    })();
+  </script>
+
+  <script>
+    // ECHS / CGHS / Civilian Health Scheme Contribution Deduction (Open-Editable + Emoluments View)
+    (function () {
+      const MSP_BY_CAT = {
+        army_jco: 5200,
+        army_off: 15500,
+        army_mns: 10800,
+        army_majgen: 0,
+        civ: 0
+      };
+
+      const SCHEME_META = {
+        echs_or: { amt: 30000, label: 'ECHS Contribution (OR)', kind: 'fixed' },
+        echs_jco: { amt: 67000, label: 'ECHS Contribution (JCO)', kind: 'fixed' },
+        echs_off: { amt: 120000, label: 'ECHS Contribution (Offr)', kind: 'fixed' },
+        echs_exempt: { amt: 0, label: 'ECHS Exempt', kind: 'fixed' },
+        cghs_l1_5: { amt: 30000, label: 'CGHS Lifetime (L1–5)', kind: 'fixed' },
+        cghs_l6: { amt: 54000, label: 'CGHS Lifetime (L6)', kind: 'fixed' },
+        cghs_l7_11: { amt: 78000, label: 'CGHS Lifetime (L7–11)', kind: 'fixed' },
+        cghs_l12_plus: { amt: 120000, label: 'CGHS Lifetime (L12+)', kind: 'fixed' },
+        relhs_1m: { amt: 0, label: 'RELHS / 1-Mo Basic', kind: 'basic1m' },
+        custom_pct: { amt: 0, label: 'Custom Health %', kind: 'pct' },
+        custom_fixed: { amt: 0, label: 'Health Contribution', kind: 'manual' }
+      };
+
+      let manualAmtOverride = false;
+      let manualLabelOverride = false;
+      let manualSchemeOverride = false;
+
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function getEmolumentsParts() {
+        const cat = document.getElementById('penCat')?.value || 'army_jco';
+        const basic = Math.max(0, Number(document.getElementById('penBasic')?.value) || 0);
+        const msp = MSP_BY_CAT[cat] || 0;
+        const extra = Math.max(0, Number(document.getElementById('penExtra')?.value) || 0);
+        return { cat, basic, msp, extra, total: basic + msp + extra };
+      }
+
+      function suggestDefaultScheme() {
+        const cat = document.getElementById('penCat')?.value || 'army_jco';
+        const rankId = document.getElementById('penRankPolicy')?.value || '';
+        const basic = Math.max(0, Number(document.getElementById('penBasic')?.value) || 0);
+
+        if (cat === 'army_jco') {
+          if (['sep_x', 'sep_y', 'nk', 'hav'].includes(rankId)) return 'echs_or';
+          return 'echs_jco';
+        }
+        if (cat === 'army_off' || cat === 'army_mns' || cat === 'army_majgen') {
+          return 'echs_off';
+        }
+        // Civilian CGHS rough auto-suggestion based on entry pay (overlaps exist — user can edit freely)
+        if (basic >= 78800) return 'cghs_l12_plus';
+        if (basic >= 44900) return 'cghs_l7_11';
+        if (basic >= 35400) return 'cghs_l6';
+        return 'cghs_l1_5';
+      }
+
+      function computeSchemeAmount(schemeKey, parts) {
+        const meta = SCHEME_META[schemeKey] || SCHEME_META.echs_jco;
+        if (meta.kind === 'fixed') return meta.amt;
+        if (meta.kind === 'basic1m') return Math.round(parts.basic);
+        if (meta.kind === 'pct') {
+          const pct = Math.max(0, Number(document.getElementById('penHealthPct')?.value) || 0);
+          return Math.round(parts.total * (pct / 100));
+        }
+        return Math.max(0, Number(document.getElementById('penHealthAmt')?.value) || 0);
+      }
+
+      function updatePctVisibility() {
+        const schemeKey = document.getElementById('penHealthScheme')?.value || 'echs_jco';
+        const pctWrap = document.getElementById('penHealthPctWrap');
+        if (pctWrap) pctWrap.style.display = (schemeKey === 'custom_pct') ? 'block' : 'none';
+      }
+
+      function applyHealthDefaults(respectManual) {
+        const schEl = document.getElementById('penHealthScheme');
+        const amtEl = document.getElementById('penHealthAmt');
+        const lblEl = document.getElementById('penHealthLabel');
+        if (!schEl || !amtEl) return;
+
+        if (!respectManual || !manualSchemeOverride) {
+          schEl.value = suggestDefaultScheme();
+        }
+        updatePctVisibility();
+
+        const meta = SCHEME_META[schEl.value] || SCHEME_META.echs_jco;
+        const parts = getEmolumentsParts();
+
+        if (!respectManual || (!manualAmtOverride && meta.kind !== 'manual')) {
+          amtEl.value = computeSchemeAmount(schEl.value, parts);
+        }
+        if (lblEl && (!respectManual || !manualLabelOverride)) {
+          lblEl.value = meta.label;
+        }
+      }
+
+      window.getPenHealthState = function () {
+        const enabled = !!(document.getElementById('penIncHealthDed')?.checked);
+        const amount = Math.max(0, Number(document.getElementById('penHealthAmt')?.value) || 0);
+        const schemeKey = document.getElementById('penHealthScheme')?.value || 'echs_jco';
+        const fallbackLbl = (SCHEME_META[schemeKey] && SCHEME_META[schemeKey].label) || 'ECHS / CGHS';
+        const label = (document.getElementById('penHealthLabel')?.value || '').trim() || fallbackLbl;
+        const mode = document.getElementById('penHealthMode')?.value || 'lumpsum';
+        const parts = getEmolumentsParts();
+        return {
+          enabled,
+          amount,
+          label,
+          schemeKey,
+          mode,
+          basic: parts.basic,
+          msp: parts.msp,
+          extra: parts.extra,
+          lastEmol: parts.total,
+          netEmol: parts.total - (enabled ? amount : 0)
+        };
+      };
+
+      window.renderPenHealthSummary = function () {
+        const hintEl = document.getElementById('penHealthHint');
+        const fieldsWrap = document.getElementById('penHealthFields');
+        const st = window.getPenHealthState();
+        if (fieldsWrap) fieldsWrap.style.display = st.enabled ? 'block' : 'none';
+        if (!hintEl) return;
+
+        const mspPart = st.msp > 0 ? ` + MSP ${fmtINR(st.msp)}` : '';
+        const extPart = st.extra > 0 ? ` + NPA/Gp X ${fmtINR(st.extra)}` : '';
+        const emolLine = `Last Pensionary Emoluments: Basic ${fmtINR(st.basic)}${mspPart}${extPart} = <strong>${fmtINR(st.lastEmol)}</strong>`;
+
+        if (!st.enabled) {
+          hintEl.className = 'pen-health-hint override';
+          hintEl.innerHTML = `ℹ️ Health contribution deduction excluded (₹0). ${emolLine}`;
+          return;
+        }
+
+        const safeLbl = st.label.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const netVal = st.lastEmol - st.amount;
+        const netStr = (netVal < 0 ? '−' : '') + fmtINR(Math.abs(netVal));
+        const ovTag = manualAmtOverride ? ' <span style="color:#B45309;">[Manual Edit]</span>' : '';
+        const modeTag = st.mode === 'lumpsum'
+          ? 'Deducted from Grand Total Lump-Sum / Gratuity below (monthly Basic Pension unaffected).'
+          : 'Compare-only against Last Emoluments (not subtracted from Grand Total Lump-Sum).';
+
+        if (netVal < 0) {
+          hintEl.className = 'pen-health-hint shortfall';
+          hintEl.innerHTML = `${emolLine}<br />Less ${safeLbl}: <strong>−${fmtINR(st.amount)}</strong>${ovTag} → Balance vs. 1-Mo Emoluments: <strong>${netStr}</strong><br />⚠️ ${modeTag}`;
+        } else {
+          hintEl.className = manualAmtOverride ? 'pen-health-hint override' : 'pen-health-hint';
+          hintEl.innerHTML = `${emolLine}<br />Less ${safeLbl}: <strong>−${fmtINR(st.amount)}</strong>${ovTag} → Net After Deduction: <strong>${netStr}</strong><br />📌 ${modeTag}`;
+        }
+      };
+
+      function refreshAll() {
+        window.renderPenHealthSummary();
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      }
+
+      window.onPenHealthToggle = refreshAll;
+
+      window.onPenHealthSchemeChange = function () {
+        manualSchemeOverride = true;
+        manualAmtOverride = false;
+        manualLabelOverride = false;
+        updatePctVisibility();
+        const schEl = document.getElementById('penHealthScheme');
+        const amtEl = document.getElementById('penHealthAmt');
+        const lblEl = document.getElementById('penHealthLabel');
+        if (schEl && amtEl) {
+          const meta = SCHEME_META[schEl.value] || SCHEME_META.echs_jco;
+          const parts = getEmolumentsParts();
+          if (meta.kind !== 'manual') {
+            amtEl.value = computeSchemeAmount(schEl.value, parts);
+          }
+          if (lblEl) lblEl.value = meta.label;
+        }
+        refreshAll();
+      };
+
+      window.onPenHealthAmtManual = function () {
+        manualAmtOverride = true;
+        refreshAll();
+      };
+
+      window.onPenHealthPctChange = function () {
+        manualAmtOverride = false;
+        const amtEl = document.getElementById('penHealthAmt');
+        if (amtEl) amtEl.value = computeSchemeAmount('custom_pct', getEmolumentsParts());
+        refreshAll();
+      };
+
+      window.onPenHealthLabelEdit = function () {
+        manualLabelOverride = true;
+        refreshAll();
+      };
+
+      window.resetPenHealthToAuto = function () {
+        manualAmtOverride = false;
+        manualLabelOverride = false;
+        manualSchemeOverride = false;
+        applyHealthDefaults(false);
+        refreshAll();
+      };
+
+      window.togglePenHealthSlabs = function () {
+        const card = document.getElementById('penHealthCard');
+        const btn = document.getElementById('penHealthSlabsBtn');
+        const lbl = document.getElementById('penHealthSlabsLbl');
+        if (!card || !btn || !lbl) return;
+        const open = card.classList.toggle('show-slabs');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        lbl.setAttribute('data-i18n', open ? 'pen.h.slabsHide' : 'pen.h.slabsShow');
+        lbl.textContent = open ? '🙈 Hide Slabs ▴' : 'ℹ️ Slabs & Rules ▾';
+        try { window.dispatchEvent(new CustomEvent('arthaniti:refreshi18n')); } catch (e) {}
+      };
+
+      ['penBasic', 'penExtra'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', () => {
+            const schVal = document.getElementById('penHealthScheme')?.value;
+            if (!manualAmtOverride && (schVal === 'relhs_1m' || schVal === 'custom_pct' || (!manualSchemeOverride && document.getElementById('penCat')?.value === 'civ'))) {
+              applyHealthDefaults(true);
+            }
+            refreshAll();
+          });
+        }
+      });
+
+      ['penCat', 'penRankPolicy'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', () => {
+            setTimeout(() => {
+              if (id === 'penCat' && !manualAmtOverride) manualSchemeOverride = false;
+              applyHealthDefaults(true);
+              refreshAll();
+            }, 0);
+          });
+        }
+      });
+
+      // Keep relhs_1m / custom_pct / Grand Total synced even when #penBasic is changed via Matrix Picker
+      if (typeof window.calcPension === 'function') {
+        const origPenForHealth = window.calcPension;
+        window.calcPension = function () {
+          const out = origPenForHealth.apply(this, arguments);
+          const schVal = document.getElementById('penHealthScheme')?.value;
+          if (!manualAmtOverride && (schVal === 'relhs_1m' || schVal === 'custom_pct')) {
+            const amtEl = document.getElementById('penHealthAmt');
+            if (amtEl) amtEl.value = computeSchemeAmount(schVal, getEmolumentsParts());
+          }
+          window.renderPenHealthSummary();
+          if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+          return out;
+        };
+      }
+
+      setTimeout(() => {
+        applyHealthDefaults(false);
+        refreshAll();
+      }, 200);
+    })();
+  </script>
+
+  <script>
+    // Split / Custom Other Retirement Recoveries (Drop-Down Heads + Default Amount ₹0)
+    (function () {
+      const HEAD_GROUPS = [
+        {
+          grpKey: 'pen.od.grpHouse',
+          grpFallback: 'Housing & Quarters',
+          items: [
+            { id: 'licence_fee', fallback: 'Licence Fee / Quarters Rent' },
+            { id: 'allied_chg', fallback: 'Electricity, Water & Allied Charges' },
+            { id: 'damage_rent', fallback: 'Damage / Penal Quarters Rent' }
+          ]
+        },
+        {
+          grpKey: 'pen.od.grpTaxPay',
+          grpFallback: 'Tax & Pay Adjustments',
+          items: [
+            { id: 'it_tds', fallback: 'Income Tax / TDS (Terminal Settlement)' },
+            { id: 'excess_pay', fallback: 'Excess Pay / Allowance Adjustment' },
+            { id: 'pay_fix_rec', fallback: 'Pay Fixation / Overpayment Recovery' }
+          ]
+        },
+        {
+          grpKey: 'pen.od.grpLoan',
+          grpFallback: 'Loans & Advances',
+          items: [
+            { id: 'hba', fallback: 'House Building Advance (HBA) Balance' },
+            { id: 'mca_pc', fallback: 'Vehicle / Computer / Festival Advance' },
+            { id: 'agif_loan', fallback: 'AGIF / HBA / Vehicle Loan Recovery' },
+            { id: 'pf_neg', fallback: 'PF / DSOP / AFPP Debit Balance' }
+          ]
+        },
+        {
+          grpKey: 'pen.od.grpDept',
+          grpFallback: 'Defence / Departmental Dues',
+          items: [
+            { id: 'kit_eqpt', fallback: 'Kit / Clothing / Equipment Loss' },
+            { id: 'mess_regt', fallback: 'Mess / Regimental / Club Dues' },
+            { id: 'unit_adv', fallback: 'Unit Imprest / Dept. Dues' }
+          ]
+        },
+        {
+          grpKey: 'pen.od.grpMisc',
+          grpFallback: 'Other',
+          items: [
+            { id: 'misc_other', fallback: 'Other Custom Recovery (See Remark)' }
+          ]
+        }
+      ];
+
+      const ALL_HEADS = [];
+      HEAD_GROUPS.forEach(g => g.items.forEach(it => ALL_HEADS.push(it)));
+
+      // Strictly starts with 1 row at Amount = 0 by default
+      let otherRows = [
+        { uid: 1, head: 'licence_fee', amount: 0, note: '' }
+      ];
+      let nextUid = 2;
+
+      function getText(key, fb) {
+        return typeof window.getArthaText === 'function' ? window.getArthaText(key, fb) : fb;
+      }
+
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function escAttr(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/\x22/g, '&quot;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function getHeadLabel(headId) {
+        const meta = ALL_HEADS.find(h => h.id === headId) || ALL_HEADS[0];
+        return getText('pen.od.h.' + meta.id, meta.fallback);
+      }
+
+      function pickNextUnusedHead() {
+        const used = new Set(otherRows.map(r => r.head));
+        const free = ALL_HEADS.find(h => !used.has(h.id));
+        return free ? free.id : 'misc_other';
+      }
+
+      function buildSelectOptionsHtml(selectedId) {
+        return HEAD_GROUPS.map(g => {
+          const opts = g.items.map(it => {
+            const lbl = escAttr(getText('pen.od.h.' + it.id, it.fallback));
+            const sel = (it.id === selectedId) ? ' selected' : '';
+            return `<option value="${it.id}"${sel}>${lbl}</option>`;
+          }).join('');
+          return `<optgroup label="${escAttr(getText(g.grpKey, g.grpFallback))}">${opts}</optgroup>`;
+        }).join('');
+      }
+
+      function renderOtherDedRows() {
+        const listEl = document.getElementById('penOtherDedList');
+        if (!listEl) return;
+
+        const lblHead = escAttr(getText('pen.od.lblHead', 'Recovery Head'));
+        const lblAmt = escAttr(getText('pen.od.lblAmt', 'Amount (₹)'));
+        const phNote = escAttr(getText('pen.od.phNote', 'Optional remark / ref (e.g. Qtr No., Form 16, Loan A/C)'));
+
+        listEl.innerHTML = otherRows.map(r => {
+          const showAmt = (r.amount === '' || r.amount === null || r.amount === undefined) ? '0' : String(r.amount);
+          return `
+            <div class="pen-od-row" data-uid="${r.uid}">
+              <div class="pen-od-top">
+                <div class="field pen-od-head-field">
+                  <label for="odHead-${r.uid}">${lblHead}</label>
+                  <select id="odHead-${r.uid}" data-uid="${r.uid}" onchange="onPenOdHeadChange(${r.uid}, this.value)">
+                    ${buildSelectOptionsHtml(r.head)}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="odAmt-${r.uid}">${lblAmt}</label>
+                  <input type="number" id="odAmt-${r.uid}" data-uid="${r.uid}" min="0" step="100" value="${escAttr(showAmt)}" oninput="onPenOdAmtChange(${r.uid}, this.value)" />
+                </div>
+                <button type="button" class="pen-od-del" title="Remove / Clear Row" aria-label="Remove deduction row" onclick="removePenOtherDedRow(${r.uid})">✕</button>
+              </div>
+              <input type="text" class="pen-od-note" id="odNote-${r.uid}" maxlength="60" placeholder="${phNote}" value="${escAttr(r.note)}" oninput="onPenOdNoteChange(${r.uid}, this.value)" />
+            </div>
+          `;
+        }).join('');
+      }
+
+      window.getPenOtherDedState = function () {
+        const enabled = !!(document.getElementById('penIncOtherDed')?.checked);
+        const mode = document.getElementById('penOtherDedMode')?.value || 'lumpsum';
+        const nonZeroRows = otherRows
+          .map(r => ({
+            id: r.uid,
+            headKey: r.head,
+            headLabel: getHeadLabel(r.head),
+            amount: Math.max(0, Number(r.amount) || 0),
+            note: (r.note || '').trim()
+          }))
+          .filter(r => r.amount > 0);
+        const total = nonZeroRows.reduce((acc, r) => acc + r.amount, 0);
+        return { enabled, mode, rows: nonZeroRows, total };
+      };
+
+      window.renderPenOtherDedSummary = function () {
+        const fieldsWrap = document.getElementById('penOtherDedFields');
+        const pillEl = document.getElementById('penOtherDedTotalPill');
+        const hintEl = document.getElementById('penOtherDedHint');
+        const st = window.getPenOtherDedState();
+
+        if (fieldsWrap) fieldsWrap.style.display = st.enabled ? 'block' : 'none';
+        if (pillEl) pillEl.textContent = `Total: ${fmtINR(st.total)}`;
+        if (!hintEl) return;
+
+        if (!st.enabled) {
+          hintEl.className = 'pen-od-hint muted';
+          hintEl.innerHTML = 'ℹ️ Other retirement recoveries excluded (₹0). Check the box above to apply.';
+          return;
+        }
+        if (st.total <= 0) {
+          hintEl.className = 'pen-od-hint';
+          hintEl.innerHTML = 'No other recoveries applied (₹0). Select a head above &amp; enter an amount, or tap <strong>+ Add Deduction Head</strong>.';
+          return;
+        }
+
+        const modeTxt = st.mode === 'lumpsum'
+          ? 'Deducted from Net Grand Total In-Hand below.'
+          : 'Compare-only against Last Emoluments (not subtracted from Grand Total Lump-Sum).';
+        hintEl.className = 'pen-od-hint active';
+        hintEl.innerHTML = `Active Recoveries (${st.rows.length} head${st.rows.length > 1 ? 's' : ''}): <strong>−${fmtINR(st.total)}</strong> • ${modeTxt}`;
+      };
+
+      function refreshGrand() {
+        window.renderPenOtherDedSummary();
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      }
+
+      window.onPenOtherDedToggle = refreshGrand;
+      window.onPenOtherDedModeChange = refreshGrand;
+
+      window.onPenOdHeadChange = function (uid, val) {
+        const row = otherRows.find(r => r.uid === uid);
+        if (row) row.head = val;
+        refreshGrand();
+      };
+
+      window.onPenOdAmtChange = function (uid, val) {
+        const row = otherRows.find(r => r.uid === uid);
+        if (row) row.amount = Math.max(0, Number(val) || 0);
+        refreshGrand();
+      };
+
+      window.onPenOdNoteChange = function (uid, val) {
+        const row = otherRows.find(r => r.uid === uid);
+        if (row) row.note = String(val || '');
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      };
+
+      window.addPenOtherDedRow = function () {
+        const nextHead = pickNextUnusedHead();
+        const uid = nextUid++;
+        otherRows.push({ uid, head: nextHead, amount: 0, note: '' });
+        const chk = document.getElementById('penIncOtherDed');
+        if (chk && !chk.checked) chk.checked = true;
+        renderOtherDedRows();
+        refreshGrand();
+        const amtEl = document.getElementById('odAmt-' + uid);
+        if (amtEl) {
+          try { amtEl.focus(); amtEl.select(); } catch (e) {}
+        }
+      };
+
+      window.removePenOtherDedRow = function (uid) {
+        if (otherRows.length <= 1) {
+          otherRows[0].amount = 0;
+          otherRows[0].note = '';
+        } else {
+          otherRows = otherRows.filter(r => r.uid !== uid);
+        }
+        renderOtherDedRows();
+        refreshGrand();
+      };
+
+      window.resetPenOtherDeds = function () {
+        otherRows = [{ uid: nextUid++, head: 'licence_fee', amount: 0, note: '' }];
+        renderOtherDedRows();
+        refreshGrand();
+      };
+
+      window.addEventListener('arthaniti:langchange', () => {
+        renderOtherDedRows();
+        window.renderPenOtherDedSummary();
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      });
+
+      // Initialize cleanly with 1 row at Amount = 0
+      renderOtherDedRows();
+      window.renderPenOtherDedSummary();
+      setTimeout(refreshGrand, 220);
     })();
   </script>
 </body>

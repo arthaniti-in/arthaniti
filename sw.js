@@ -1,11 +1,11 @@
 /* ArthaNiti Auto-Updating Service Worker (Network-First + Full Offline Fallback)
  * - Online users automatically receive fresh uploads on every open/refresh (no reinstall needed).
- * - Offline users seamlessly load cached Home, all 6 Calculators (including popup ?embed=1),
+ * - Offline users seamlessly load cached Home, all 8 Calculators (including popup ?embed=1),
  *   EN/HI/OR language dictionary, Pay Matrix, Commutation factors, and last synced JSON data.
  * - Strictly same-origin GET caching only; external links (Drive, Forms, YouTube, UPI) bypass SW.
  */
 
-const CACHE_NAME = 'arthaniti-cache-v7';
+const CACHE_NAME = 'arthaniti-cache-v9';
 
 const CORE_ASSETS = [
   './',
