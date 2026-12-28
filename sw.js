@@ -5,7 +5,7 @@
  * - Strictly same-origin GET caching only; external links (Drive, Forms, YouTube, UPI) bypass SW.
  */
 
-const CACHE_NAME = 'arthaniti-cache-v5';
+const CACHE_NAME = 'arthaniti-cache-v6';
 
 const CORE_ASSETS = [
   './',
@@ -20,6 +20,8 @@ const CORE_ASSETS = [
   './calc-fixation.js',
   './calc-pension.js',
   './calc-suffix.js',
+  './calc-agif.js',
+  './calc-pf.js',
   './compendium.json',
   './data.json',
   './manifest.json',

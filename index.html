@@ -76,6 +76,8 @@
     .cpc-c3 { background: linear-gradient(90deg, #0F766E, #0D9488); animation-delay: 0.9s; }
     .cpc-c4 { background: linear-gradient(90deg, #6D28D9, #7C3AED); animation-delay: 1.35s; }
     .cpc-c5 { background: linear-gradient(90deg, #B45309, #D97706); animation-delay: 1.8s; }
+    .cpc-c6 { background: linear-gradient(90deg, #047857, #10B981); animation-delay: 2.1s; }
+    .cpc-c7 { background: linear-gradient(90deg, #3730A3, #4F46E5); animation-delay: 2.4s; }
 
     @keyframes cpcDimPulse {
       0%, 100% { opacity: 1; filter: brightness(1.06); box-shadow: 0 0 8px rgba(251,191,36,0.42), 0 2px 5px rgba(15,30,51,0.16); }
@@ -860,6 +862,12 @@
             <a class="cpc-calc-row cpc-c4" href="./calculators.html#suffix">
               <span class="lbl" data-i18n="cpc.calcSfx">🔤 No. Suffix</span><span class="arr">›</span>
             </a>
+            <a class="cpc-calc-row cpc-c6" href="./calculators.html#agif">
+              <span class="lbl" data-i18n="cpc.calcAgif">🛡️ AGIF / GIS</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c7" href="./calculators.html#pf">
+              <span class="lbl" data-i18n="cpc.calcPf">🏦 PF / DSOP / AFPP</span><span class="arr">›</span>
+            </a>
             <a class="cpc-calc-row cpc-c5" href="./calculators.html#datable">
               <span class="lbl" data-i18n="cpc.calcTbl">📅 DA Table</span><span class="arr">›</span>
             </a>
@@ -1367,7 +1375,7 @@
   <script>
     // Middle-Max Calculator Popup Controller (Keeps Homepage URL & Topbar Always Visible)
     (function () {
-      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'matrix', 'suffix'];
+      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'agif', 'pf', 'matrix', 'suffix'];
       let frameLoaded = false;
 
       function syncTopbarHeight() {

@@ -789,6 +789,142 @@
       border-top: 1px solid #E2E8F0;
       line-height: 1.3;
     }
+
+    /* AGIF / PF Formula Toggle (Hidden by Default, Shown on Click) */
+    #pane-agif:not(.show-formula) .ag-formula-part,
+    #pane-pf:not(.show-formula) .pf-formula-part {
+      display: none !important;
+    }
+
+    /* PF Active Rate Banner & Mid-FY Override Controls */
+    .pf-rate-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #3B82F6;
+      border-left: 4px solid #162A45;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .pf-ov-box {
+      background: #FFFBEB;
+      border: 1px dashed #F59E0B;
+      border-radius: 8px;
+      padding: 8px 9px;
+      margin-bottom: 10px;
+    }
+    .pf-ov-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 6px;
+    }
+    .pf-ov-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .pf-ov-chips:empty { display: none; margin-top: 0; }
+    .pf-ov-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FFFFFF;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .pf-ov-chip button {
+      border: none;
+      background: #FEF3C7;
+      color: #92400E;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      font-size: 10px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0;
+    }
+
+    /* Pension Tab — AGIF & PF Retirement Corpus Integration Card */
+    .pen-corpus-box {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%);
+      border: 1.5px solid #10B981;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .pen-corpus-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pen-corpus-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #065F46;
+    }
+    .pen-sync-btn {
+      border: 1px solid #10B981;
+      background: #FFFFFF;
+      color: #047857;
+      border-radius: 999px;
+      padding: 2.5px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pen-mini-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 5px;
+      font-size: 10px;
+    }
+    .pen-mini-links a {
+      color: #1D4ED8;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .pen-grand-box {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #0F1E33 0%, #1E3A5F 100%);
+      color: #FFFFFF;
+      border: 1.5px solid #F59E0B;
+      border-radius: 10px;
+      padding: 11px 12px;
+      box-shadow: 0 4px 12px rgba(15, 30, 51, 0.16);
+    }
+    .pen-grand-box:empty { display: none; }
+    .pen-grand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding: 3.5px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+    .pen-grand-row:last-of-type { border-bottom: none; }
+    .pen-grand-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+      padding-top: 7px;
+      border-top: 1.5px solid #F59E0B;
+      font-size: 14px;
+      font-weight: 900;
+      color: #FBBF24;
+    }
   </style>
 </head>
 <body>
@@ -868,6 +1004,8 @@
       <button class="hub-tab" data-tab="datable" onclick="switchTab('datable')" data-i18n="calc.tabTbl">📅 DA Table</button>
       <button class="hub-tab" data-tab="fixation" onclick="switchTab('fixation')" data-i18n="calc.tabFix">📈 Pay Fixation</button>
       <button class="hub-tab" data-tab="pension" onclick="switchTab('pension')" data-i18n="calc.tabPen">🎖️ Pension</button>
+      <button class="hub-tab" data-tab="agif" onclick="switchTab('agif')" data-i18n="calc.tabAgif">🛡️ AGIF / GIS</button>
+      <button class="hub-tab" data-tab="pf" onclick="switchTab('pf')" data-i18n="calc.tabPf">🏦 PF / DSOP / AFPP</button>
       <button class="hub-tab" data-tab="matrix" onclick="switchTab('matrix')" data-i18n="calc.tabMx">📊 Pay Matrix</button>
       <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')" data-i18n="calc.tabSfx">🔤 No. Suffix</button>
     </nav>
@@ -1146,11 +1284,37 @@
               </div>
             </div>
 
+            <div class="pen-corpus-box" id="penCorpusSyncBox">
+              <div class="pen-corpus-head">
+                <span class="pen-corpus-title" data-i18n="pen.corpusTitle">🛡️ AGIF / GIS &amp; 🏦 PF Retirement Corpus Integration</span>
+                <button type="button" class="pen-sync-btn" onclick="syncCorpusToPension('both', true)" data-i18n="pen.btnSyncCorpus">↻ Sync from AGIF &amp; PF Tabs</button>
+              </div>
+              <div class="check-row" style="margin-bottom:7px; padding:6px 8px;">
+                <input type="checkbox" id="penIncCorpus" checked onchange="renderPensionGrandTotal()" />
+                <label for="penIncCorpus" data-i18n="pen.incCorpus">Include AGIF / GIS Maturity &amp; PF Closing Balance in Total Retirement Lump-Sum</label>
+              </div>
+              <div class="two-col">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="penAgifAmt" data-i18n="pen.lblAgifAmt">AGIF / GIS Maturity (₹)</label>
+                  <input type="number" id="penAgifAmt" value="0" min="0" oninput="onPenCorpusManualEdit('agif')" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="penPfAmt" data-i18n="pen.lblPfAmt">PF / DSOP / AFPP Balance (₹)</label>
+                  <input type="number" id="penPfAmt" value="0" min="0" oninput="onPenCorpusManualEdit('pf')" />
+                </div>
+              </div>
+              <div class="pen-mini-links">
+                <a href="#agif" onclick="switchTab('agif'); return false;">🛡️ Edit AGIF / GIS Calculator →</a>
+                <a href="#pf" onclick="switchTab('pf'); return false;">🏦 Edit PF / DSOP / AFPP Calculator →</a>
+              </div>
+            </div>
+
             <button class="btn-primary" onclick="calcPension()" data-i18n="pen.btnCalc">Calculate Pension &amp; Retirement Benefits</button>
           </div>
 
           <div>
             <div class="result-box" id="penRes"></div>
+            <div class="pen-grand-box" id="penGrandTotalBox"></div>
             <div class="policy-box">
               <strong>📌 Key Pension Rules:</strong><br />
               • <strong>Commutation:</strong> Up to <strong>50%</strong> for Armed Forces &amp; <strong>40%</strong> for Civilian OPS; restored after <strong>15 years</strong>. DR continues on <strong>full</strong> basic pension.<br />
@@ -1200,6 +1364,180 @@
           </div>
           <div>
             <div class="result-box" id="sfxRes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- TAB 7: AGIF / SISTER SERVICES & CGEGIS GROUP INSURANCE CALCULATOR -->
+    <section class="hub-pane" id="pane-agif">
+      <div class="calc-card">
+        <div class="sfx-head-row">
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="ag.head">🛡️ AGIF / Sister Services &amp; CGEGIS Maturity Calculator</div>
+          <button type="button" class="sfx-toggle-btn" id="agFormulaToggle" onclick="toggleAgifFormula()" aria-expanded="false">
+            <span id="agFormulaToggleLbl" data-i18n="ag.showFormula">ℹ️ Formula &amp; Slabs ▾</span>
+          </button>
+        </div>
+        <p class="small-muted" style="margin-bottom:8px;" data-i18n-html="ag.introHtml">Estimates Group Insurance maturity for <strong>Army (AGIF)</strong>, <strong>Air Force (AFGIS)</strong>, <strong>Navy (NGIF)</strong> &amp; <strong>Civilians (CGEGIS)</strong> from your Enrolment / Commission Date to Retirement Date.</p>
+        <div class="pf-rate-banner" id="agSchemeInfo">Loading scheme rates...</div>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="agScheme" data-i18n="ag.lblScheme">Service &amp; Group Insurance Scheme</label>
+              <select id="agScheme" onchange="onAgifSchemeChange()">
+                <option value="agif_jco" selected>Army — AGIF (JCOs / OR / Jawans • ₹7,500/mo • ₹75L Cover)</option>
+                <option value="agif_off">Army — AGIF (Officers: Lt–Gen • ₹12,500/mo • ₹1.25 Cr Cover)</option>
+                <option value="afgis_off">Air Force — AFGIS (Officers • ₹6,400/mo base • ₹1.10 Cr Cover)</option>
+                <option value="afgis_air">Air Force — AFGIS (Airmen • ₹3,200/mo • ₹50L Cover)</option>
+                <option value="ngif_off">Navy — NGIF / NGIS (Officers • ₹10,000/mo • ₹1.25 Cr Cover)</option>
+                <option value="ngif_sail">Navy — NGIF / NGIS (Sailors • ₹5,000/mo • ₹75L Cover)</option>
+                <option value="cgegis_a">Civilian — CGEGIS Group A (Level 10+ • ₹120/mo • ₹1.2L Cover)</option>
+                <option value="cgegis_b">Civilian — CGEGIS Group B (Level 6–9 • ₹60/mo • ₹60K Cover)</option>
+                <option value="cgegis_c">Civilian — CGEGIS Group C (Level 1–5 • ₹30/mo • ₹30K Cover)</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="agJoinDate" data-i18n="ag.lblJoin">Enrolment / Commission / Joining Date</label>
+                <input type="date" id="agJoinDate" value="2000-01-01" min="1976-01-01" oninput="calcAGIF()" onchange="calcAGIF()" />
+              </div>
+              <div class="field">
+                <label for="agRetDate" data-i18n="ag.lblRet">Retirement / Discharge / Target Date</label>
+                <input type="date" id="agRetDate" value="2028-01-31" min="1980-01-01" oninput="calcAGIF()" onchange="calcAGIF()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="agRate" data-i18n="ag.lblRate">Interest / Bonus Rate (% p.a.)</label>
+                <input type="number" id="agRate" value="8.70" min="0" max="20" step="0.05" oninput="calcAGIF()" />
+              </div>
+              <div class="field">
+                <label for="agSavingPct" data-i18n="ag.lblSavPct">Saving Element (%) — Auto per Scheme</label>
+                <input type="number" id="agSavingPct" value="81.0" min="10" max="100" step="0.5" oninput="calcAGIF()" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="agCustomSub" data-i18n="ag.lblCustomSub">Custom Monthly Subscription Override (Optional ₹)</label>
+              <input type="number" id="agCustomSub" value="" min="0" placeholder="Leave blank for automatic historical slabs" oninput="calcAGIF()" />
+            </div>
+
+            <div class="check-row" id="agEiRow">
+              <input type="checkbox" id="agDeductEi" checked onchange="calcAGIF()" />
+              <label for="agDeductEi" id="agEiLabel">Deduct Post-Retirement Extended Insurance (EI) Premium</label>
+            </div>
+
+            <button class="btn-primary" onclick="calcAGIF()" data-i18n="ag.btnCalc">Calculate Group Insurance Maturity</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="agRes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: PF CALCULATOR (DSOP / AFPP / GPF) WITH MID-FY RATE CHANGES -->
+    <section class="hub-pane" id="pane-pf">
+      <div class="calc-card">
+        <div class="sfx-head-row">
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="pf.head">🏦 PF Calculator (DSOP / AFPP / GPF) — Mid-FY Rate Aware</div>
+          <button type="button" class="sfx-toggle-btn" id="pfFormulaToggle" onclick="togglePfFormula()" aria-expanded="false">
+            <span id="pfFormulaToggleLbl" data-i18n="pf.showFormula">ℹ️ Formula &amp; Schedule ▾</span>
+          </button>
+        </div>
+
+        <!-- Always-Visible Active PF Interest Rate Banner -->
+        <div class="pf-rate-banner" id="pfRateBanner">Loading active PF interest rate...</div>
+
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="pfType" data-i18n="pf.lblType">Provident Fund Type</label>
+              <select id="pfType" onchange="calcPF()">
+                <option value="afpp" selected>AFPP Fund — Army JCOs / OR (PBOR)</option>
+                <option value="dsop">DSOP Fund — Defence Services Officers</option>
+                <option value="gpf">GPF — Central Govt Civilian Employees</option>
+              </select>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="pfOpening" data-i18n="pf.lblOpen">Opening Balance (₹)</label>
+                <input type="number" id="pfOpening" value="1000000" min="0" step="100" oninput="calcPF()" />
+              </div>
+              <div class="field">
+                <label for="pfMonthlySub" data-i18n="pf.lblSub">Monthly Subscription (₹)</label>
+                <input type="number" id="pfMonthlySub" value="15000" min="0" step="100" oninput="calcPF()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="pfStartDate" data-i18n="pf.lblStart">From Date (Start of FY / Balance Date)</label>
+                <input type="date" id="pfStartDate" value="2026-04-01" min="2003-04-01" oninput="calcPF()" onchange="calcPF()" />
+              </div>
+              <div class="field">
+                <label for="pfEndDate" data-i18n="pf.lblEnd">To Date / Retirement Date</label>
+                <input type="date" id="pfEndDate" value="2027-03-31" min="2003-04-01" oninput="calcPF()" onchange="calcPF()" />
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="pfRateMode" data-i18n="pf.lblRateMode">PF Interest Rate Mode (Default: Current 7.10%)</label>
+                <select id="pfRateMode" onchange="calcPF()">
+                  <option value="auto" selected>Official Rates (7.10% Current + Historical Mid-FY)</option>
+                  <option value="flat">Custom Flat Base Rate (%)</option>
+                </select>
+              </div>
+              <div class="field" id="pfFlatWrap" style="display:none;">
+                <label for="pfFlatRate" data-i18n="pf.lblFlatRate">Custom Base Rate (% p.a.)</label>
+                <input type="number" id="pfFlatRate" value="7.10" min="0" max="20" step="0.05" oninput="calcPF()" />
+              </div>
+              <div class="field">
+                <label for="pfStepUp" data-i18n="pf.lblStepUp">Annual Sub Step-Up % (Optional)</label>
+                <input type="number" id="pfStepUp" value="0" min="0" max="30" step="1" oninput="calcPF()" />
+              </div>
+            </div>
+
+            <!-- Mid-FY Manual Rate Override Builder (Effective Date + Rate %) -->
+            <div class="pf-ov-box">
+              <div class="pf-ov-title" data-i18n="pf.ovTitle">⚡ Manual Rate Override with Effective Date (Mid-FY Changes)</div>
+              <div class="two-col" style="margin-bottom:6px;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="pfOvDate" data-i18n="pf.lblOvDate">Effective From Date</label>
+                  <input type="date" id="pfOvDate" oninput="calcPF()" onchange="calcPF()" />
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="pfOvRate" data-i18n="pf.lblOvRate">Override Rate (%)</label>
+                  <input type="number" id="pfOvRate" min="0" max="25" step="0.05" placeholder="e.g. 7.40" oninput="calcPF()" />
+                </div>
+              </div>
+              <button type="button" class="use-btn" style="padding:4.5px 10px; font-size:10.5px;" onclick="addPfRateOverride()" data-i18n="pf.btnAddOv">+ Add Rate Change</button>
+              <div class="pf-ov-chips" id="pfOverrideList"></div>
+            </div>
+
+            <div class="two-col">
+              <div class="field">
+                <label for="pfWithdrawAmt" data-i18n="pf.lblWdAmt">Part-Final Withdrawal (Optional ₹)</label>
+                <input type="number" id="pfWithdrawAmt" value="0" min="0" step="1000" oninput="calcPF()" />
+              </div>
+              <div class="field">
+                <label for="pfWithdrawDate" data-i18n="pf.lblWdDate">Withdrawal Date (Optional)</label>
+                <input type="date" id="pfWithdrawDate" oninput="calcPF()" onchange="calcPF()" />
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcPF()" data-i18n="pf.btnCalc">Calculate PF Closing Balance &amp; Interest</button>
+          </div>
+
+          <div>
+            <div class="result-box" id="pfRes"></div>
           </div>
         </div>
       </div>
@@ -1370,6 +1708,8 @@
   </script>
   <script src="./calc-pension.js"></script>
   <script src="./calc-suffix.js"></script>
+  <script src="./calc-agif.js"></script>
+  <script src="./calc-pf.js"></script>
   <script>
     // Hide No. Suffix Formula / Weighted Sum / Breakdown Grid / Remainder Map by Default
     (function () {
@@ -1463,7 +1803,7 @@
       setTimeout(tagSuffixFormulaParts, 150);
 
       // Secure same-origin message listener for parent popup control (tab + language sync)
-      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'matrix', 'suffix'];
+      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'agif', 'pf', 'matrix', 'suffix'];
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data || e.data.type !== 'arthaniti-calc') return;
         if (e.data.tab && ALLOWED_TABS.includes(e.data.tab) && typeof window.switchTab === 'function') {
@@ -2078,6 +2418,200 @@
       });
 
       setTimeout(ensureMatrixCache, 80);
+    })();
+  </script>
+
+  <script>
+    // Pension Calculator Integration with AGIF / GIS Maturity & PF (DSOP / AFPP / GPF) + Safe Tab Guard
+    (function () {
+      const manualEdits = { agif: false, pf: false };
+      let penResObs = null;
+
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+
+      function parseRupee(txt) {
+        const s = String(txt || '');
+        const m = s.match(/₹\s*([\d,]+)/);
+        if (m) return Number(m[1].replace(/,/g, '')) || 0;
+        const m2 = s.match(/([\d,]{4,})/);
+        return m2 ? (Number(m2[1].replace(/,/g, '')) || 0) : 0;
+      }
+
+      function extractPensionLumpSum() {
+        const res = document.getElementById('penRes');
+        if (!res) return { totalBase: 0, comm: 0, grat: 0, leave: 0 };
+
+        let explicitTotal = 0;
+        let comm = 0;
+        let grat = 0;
+        let leave = 0;
+
+        const rows = Array.from(res.querySelectorAll('tr, .res-row, .result-row, div'));
+        rows.forEach(el => {
+          if (el.children.length > 3) return;
+          const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (!txt || txt.length > 140) return;
+          const val = parseRupee(txt);
+          if (!val) return;
+
+          if (/Total\s*(Lump|Retirement|Benefit|Terminal)/i.test(txt) && val > explicitTotal) {
+            explicitTotal = val;
+          } else if (/Commut(?:ed|ation)\s*(Value|Amount|Lump)/i.test(txt) && !/Monthly|Reduced|%/i.test(txt) && !comm) {
+            comm = val;
+          } else if (/Gratuity/i.test(txt) && !/Cap|Max/i.test(txt) && !grat) {
+            grat = val;
+          } else if (/Leave\s*Encash/i.test(txt) && !leave) {
+            leave = val;
+          }
+        });
+
+        const summed = comm + grat + leave;
+        const totalBase = explicitTotal > 0 ? explicitTotal : summed;
+        return { totalBase, comm, grat, leave };
+      }
+
+      window.syncCorpusToPension = function (which, force) {
+        const store = window.arthaCalcStore || {};
+        const agEl = document.getElementById('penAgifAmt');
+        const pfEl = document.getElementById('penPfAmt');
+
+        if ((which === 'agif' || which === 'both') && agEl && store.agif) {
+          if (force || !manualEdits.agif) {
+            agEl.value = Math.round(store.agif.netMaturity || 0);
+            if (force) manualEdits.agif = false;
+          }
+        }
+        if ((which === 'pf' || which === 'both') && pfEl && store.pf) {
+          if (force || !manualEdits.pf) {
+            pfEl.value = Math.round(store.pf.closingBalance || 0);
+            if (force) manualEdits.pf = false;
+          }
+        }
+        window.renderPensionGrandTotal();
+      };
+
+      window.onPenCorpusManualEdit = function (which) {
+        if (which === 'agif') manualEdits.agif = true;
+        if (which === 'pf') manualEdits.pf = true;
+        window.renderPensionGrandTotal();
+      };
+
+      window.renderPensionGrandTotal = function () {
+        const box = document.getElementById('penGrandTotalBox');
+        const incEl = document.getElementById('penIncCorpus');
+        if (!box) return;
+
+        if (incEl && !incEl.checked) {
+          box.innerHTML = '';
+          return;
+        }
+
+        const agVal = Math.max(0, Number(document.getElementById('penAgifAmt')?.value) || 0);
+        const pfVal = Math.max(0, Number(document.getElementById('penPfAmt')?.value) || 0);
+        const pen = extractPensionLumpSum();
+        const grandTotal = pen.totalBase + agVal + pfVal;
+
+        const store = window.arthaCalcStore || {};
+        const agLabel = (store.agif && store.agif.schemeName && !manualEdits.agif) ? store.agif.schemeName : 'AGIF / Group Insurance';
+        const pfLabel = (store.pf && store.pf.fundName && !manualEdits.pf) ? store.pf.fundName : 'PF / DSOP / AFPP';
+
+        box.innerHTML = `
+          <div style="font-size:11.5px; font-weight:900; color:#FCD34D; letter-spacing:0.2px; margin-bottom:6px;">💰 Total Retirement Corpus (Including AGIF / GIS &amp; PF)</div>
+          <div class="pen-grand-row">
+            <span>Pension Lump-Sum (Commutation + Gratuity + Leave)</span>
+            <strong>${fmtINR(pen.totalBase)}</strong>
+          </div>
+          <div class="pen-grand-row">
+            <span>+ ${agLabel} Maturity</span>
+            <strong style="color:#93C5FD;">${fmtINR(agVal)}</strong>
+          </div>
+          <div class="pen-grand-row">
+            <span>+ ${pfLabel} Closing Balance</span>
+            <strong style="color:#6EE7B7;">${fmtINR(pfVal)}</strong>
+          </div>
+          <div class="pen-grand-total">
+            <span>Grand Total Lump-Sum</span>
+            <span>${fmtINR(grandTotal)}</span>
+          </div>
+        `;
+      };
+
+      // Wrap calcPension so Grand Total always refreshes immediately after Pension recalculates
+      if (typeof window.calcPension === 'function') {
+        const origPen = window.calcPension;
+        window.calcPension = function () {
+          const out = origPen.apply(this, arguments);
+          window.renderPensionGrandTotal();
+          return out;
+        };
+      }
+
+      // Safely observe #penRes in case calc-pension.js updates asynchronously
+      const penResEl = document.getElementById('penRes');
+      if (penResEl && typeof MutationObserver !== 'undefined') {
+        penResObs = new MutationObserver(() => {
+          penResObs.disconnect();
+          try { window.renderPensionGrandTotal(); } finally {
+            penResObs.takeRecords();
+            penResObs.observe(penResEl, { childList: true, subtree: true });
+          }
+        });
+        penResObs.observe(penResEl, { childList: true, subtree: true });
+      }
+
+      // Sync retirement date from Pension tab into AGIF & PF when user picks a Date of Retirement
+      const penDorEl = document.getElementById('penDor');
+      if (penDorEl) {
+        penDorEl.addEventListener('change', () => {
+          if (!penDorEl.value) return;
+          const agRet = document.getElementById('agRetDate');
+          const pfEnd = document.getElementById('pfEndDate');
+          if (agRet) { agRet.value = penDorEl.value; if (typeof window.calcAGIF === 'function') window.calcAGIF(); }
+          if (pfEnd) { pfEnd.value = penDorEl.value; if (typeof window.calcPF === 'function') window.calcPF(); }
+        });
+      }
+
+      // Auto-sync whenever AGIF or PF updates
+      window.addEventListener('arthaniti:corpusupdate', (e) => {
+        const src = (e && e.detail && e.detail.source) ? e.detail.source : 'both';
+        window.syncCorpusToPension(src, false);
+      });
+
+      // Bulletproof switchTab guard so #agif and #pf always activate cleanly
+      if (typeof window.switchTab === 'function') {
+        const prevSwitch = window.switchTab;
+        window.switchTab = function (tabName) {
+          const out = prevSwitch.apply(this, arguments);
+          const targetPane = document.getElementById('pane-' + tabName);
+          if (targetPane && !targetPane.classList.contains('active')) {
+            document.querySelectorAll('.hub-pane').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
+            targetPane.classList.add('active');
+            const tabBtn = document.querySelector('.hub-tab[data-tab="' + tabName + '"]');
+            if (tabBtn) tabBtn.classList.add('active');
+          }
+          if (tabName === 'agif' && typeof window.calcAGIF === 'function') window.calcAGIF();
+          if (tabName === 'pf' && typeof window.calcPF === 'function') window.calcPF();
+          if (tabName === 'pension') window.renderPensionGrandTotal();
+          return out;
+        };
+      }
+
+      // Handle direct #agif or #pf URL hash on initial load
+      const initHash = (window.location.hash || '').replace('#', '').split('?')[0];
+      if (initHash === 'agif' || initHash === 'pf') {
+        setTimeout(() => {
+          if (typeof window.switchTab === 'function') window.switchTab(initHash);
+        }, 40);
+      }
+
+      // Initial sync after calc-agif.js, calc-pf.js & calc-pension.js finish loading
+      setTimeout(() => {
+        window.syncCorpusToPension('both', false);
+        window.renderPensionGrandTotal();
+      }, 180);
     })();
   </script>
 </body>
