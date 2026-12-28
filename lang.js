@@ -246,7 +246,17 @@
     "pen.incCorpus": "Include AGIF / GIS Maturity & PF Closing Balance in Total Retirement Lump-Sum",
     "pen.lblAgifAmt": "AGIF / GIS Maturity (₹)",
     "pen.lblPfAmt": "PF / DSOP / AFPP Balance (₹)",
-    "pen.btnSyncCorpus": "↻ Sync from AGIF & PF Tabs"
+    "pen.btnSyncCorpus": "↻ Sync from AGIF & PF Tabs",
+    "pf.stopTitle": "⏸ Compulsory 3-Month Prior PF Stoppage Rule (Retirement)",
+    "pf.stopChk": "Stop PF Subscription 3 Months Prior to Retirement (DSOP / AFPP / GPF Rule)",
+    "pf.lblStopOv": "Override Subscription Stop Date (Optional)",
+    "pf.btnResetStop": "↻ Auto",
+    "pf.stopNote": "Note: Under DSOP / AFPP / GPF rules, subscription stops compulsorily for the last 3 months before superannuation to settle claims, while interest continues accruing till retirement. Uncheck for mid-career FY projections or override the stop date above.",
+    "pen.policyBoxTitle": "📅 Retirement Policy Auto-Calc (Age vs. Tenure — Override Open)",
+    "pen.lblRankPolicy": "Rank / Cadre (Sets Present Retirement Policy)",
+    "pen.lblDoj": "Enrolment / Commission / Joining Date",
+    "pen.lblExt2": "Include 2-Year Service Extension (Standard JCO / OR Screening)",
+    "pen.btnAutoDor": "↻ Auto Policy"
   },
   "hi": {
     "hdr.sub": "वेतन आयोग • नीति • परीक्षाएं • बाज़ार",
@@ -488,7 +498,17 @@
     "pen.incCorpus": "कुल सेवानिवृत्ति एकमुश्त राशि में AGIF / GIS परिपक्वता व PF बैलेंस शामिल करें",
     "pen.lblAgifAmt": "AGIF / GIS परिपक्वता (₹)",
     "pen.lblPfAmt": "PF / DSOP / AFPP बैलेंस (₹)",
-    "pen.btnSyncCorpus": "↻ AGIF व PF टैब से सिंक करें"
+    "pen.btnSyncCorpus": "↻ AGIF व PF टैब से सिंक करें",
+    "pf.stopTitle": "⏸ सेवानिवृत्ति से 3 माह पूर्व अनिवार्य PF रोक नियम",
+    "pf.stopChk": "सेवानिवृत्ति से 3 माह पूर्व PF अंशदान रोकें (DSOP / AFPP / GPF नियम)",
+    "pf.lblStopOv": "अंशदान रोकने की तिथि ओवरराइड करें (वैकल्पिक)",
+    "pf.btnResetStop": "↻ स्वतः",
+    "pf.stopNote": "नोट: DSOP / AFPP / GPF नियमों के अनुसार सेवानिवृत्ति से अंतिम 3 माह पहले अंशदान अनिवार्य रूप से बंद हो जाता है, जबकि ब्याज सेवानिवृत्ति तक मिलता रहता है। मध्य-करियर FY गणना हेतु अनचेक करें या ऊपर तिथि बदलें।",
+    "pen.policyBoxTitle": "📅 सेवानिवृत्ति नीति ऑटो-गणना (आयु बनाम सेवा अवधि — ओवरराइड उपलब्ध)",
+    "pen.lblRankPolicy": "रैंक / संवर्ग (वर्तमान सेवानिवृत्ति नीति स्वतः सेट होगी)",
+    "pen.lblDoj": "भर्ती / कमीशन / जॉइनिंग तिथि",
+    "pen.lblExt2": "2 वर्ष का सेवा विस्तार शामिल करें (मानक JCO / OR स्क्रीनिंग)",
+    "pen.btnAutoDor": "↻ ऑटो नीति"
   },
   "or": {
     "hdr.sub": "ବେତନ କମିଶନ • ନୀତି • ପରୀକ୍ଷା • ବଜାର",
@@ -730,7 +750,17 @@
     "pen.incCorpus": "ମୋଟ ଅବସର ଏକକାଳୀନ ରାଶିରେ AGIF / GIS ମ୍ୟାଚ୍ୟୁରିଟି ଓ PF ବାଲାନ୍ସ ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ",
     "pen.lblAgifAmt": "AGIF / GIS ମ୍ୟାଚ୍ୟୁରିଟି (₹)",
     "pen.lblPfAmt": "PF / DSOP / AFPP ବାଲାନ୍ସ (₹)",
-    "pen.btnSyncCorpus": "↻ AGIF ଓ PF ଟ୍ୟାବ୍ ରୁ ସିଙ୍କ୍ କରନ୍ତୁ"
+    "pen.btnSyncCorpus": "↻ AGIF ଓ PF ଟ୍ୟାବ୍ ରୁ ସିଙ୍କ୍ କରନ୍ତୁ",
+    "pf.stopTitle": "⏸ ଅବସର ପୂର୍ବରୁ ୩ ମାସ ବାଧ୍ୟତାମୂଳକ PF ବନ୍ଦ ନିୟମ",
+    "pf.stopChk": "ଅବସର ପୂର୍ବରୁ ୩ ମାସ PF ଦେୟ ବନ୍ଦ କରନ୍ତୁ (DSOP / AFPP / GPF ନିୟମ)",
+    "pf.lblStopOv": "PF ବନ୍ଦ ତାରିଖ ଓଭରରାଇଡ୍ କରନ୍ତୁ (ବୈକଳ୍ପିକ)",
+    "pf.btnResetStop": "↻ ଅଟୋ",
+    "pf.stopNote": "ସୂଚନା: DSOP / AFPP / GPF ନିୟମ ଅନୁସାରେ ଅବସରର ଶେଷ ୩ ମାସ ପାଇଁ ମାସିକ ଦେୟ ବନ୍ଦ ହୁଏ, କିନ୍ତୁ ସୁଧ ଅବସର ପର୍ଯ୍ୟନ୍ତ ମିଳୁଥାଏ। ମଧ୍ୟ-ସେବା FY ଗଣନା ପାଇଁ ଅନଚେକ୍ କରନ୍ତୁ କିମ୍ବା ଉପରେ ତାରିଖ ବଦଳାନ୍ତୁ।",
+    "pen.policyBoxTitle": "📅 ଅବସର ନୀତି ଅଟୋ-ଗଣନା (ବୟସ ବନାମ ସେବା ଅବଧି — ଓଭରରାଇଡ୍ ଉପଲବ୍ଧ)",
+    "pen.lblRankPolicy": "ର୍ୟାଙ୍କ / ବର୍ଗ (ବର୍ତ୍ତମାନ ଅବସର ନୀତି ଅଟୋ-ସେଟ୍)",
+    "pen.lblDoj": "ଯୋଗଦାନ / କମିଶନ / ଏନରୋଲମେଣ୍ଟ ତାରିଖ",
+    "pen.lblExt2": "୨ ବର୍ଷ ସେବା ସମ୍ପ୍ରସାରଣ ଅନ୍ତର୍ଭୁକ୍ତ କରନ୍ତୁ (ମାନକ JCO / OR)",
+    "pen.btnAutoDor": "↻ ଅଟୋ ନୀତି"
   }
 };
 

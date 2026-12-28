@@ -925,6 +925,152 @@
       font-weight: 900;
       color: #FBBF24;
     }
+
+    /* Frozen Header & Left Column for PF Monthly Schedule & AGIF Slabs */
+    .pf-sched-wrap {
+      max-height: 240px;
+      overflow: auto;
+      position: relative;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      background: #FFFFFF;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pf-sched-tbl {
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      width: 100%;
+      min-width: 390px;
+      font-size: 10.5px;
+    }
+    .pf-sched-tbl thead th {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 4 !important;
+      background: #162A45 !important;
+      color: #FFFFFF !important;
+      font-weight: 800;
+      white-space: nowrap;
+      padding: 6px 7px !important;
+      border-bottom: 2px solid #0F1E33;
+      border-right: 1px solid #29466E;
+      text-align: right;
+      box-shadow: 0 2px 4px rgba(15, 30, 51, 0.22);
+    }
+    .pf-sched-tbl thead th:first-child {
+      position: sticky !important;
+      left: 0 !important;
+      top: 0 !important;
+      z-index: 6 !important;
+      background: #0F1E33 !important;
+      color: #FCD34D !important;
+      text-align: left;
+      border-right: 2px solid #F59E0B;
+    }
+    .pf-sched-tbl tbody td {
+      white-space: nowrap;
+      padding: 5px 7px !important;
+      border-bottom: 1px solid #E2E8F0;
+      border-right: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .pf-sched-tbl tbody tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+    .pf-sched-tbl tbody td:first-child {
+      position: sticky !important;
+      left: 0 !important;
+      z-index: 3 !important;
+      background: #EEF2F7 !important;
+      color: #162A45;
+      font-weight: 800;
+      text-align: left;
+      border-right: 2px solid #CBD5E1;
+    }
+    .pf-sched-tbl tbody tr.pf-row-stopped td {
+      background: #FFFBEB !important;
+    }
+    .pf-sched-tbl tbody tr.pf-row-stopped td:first-child {
+      background: #FEF3C7 !important;
+      color: #92400E;
+    }
+    .pf-sched-tbl tbody tr.pf-row-ratechg td {
+      background: #FEF9C3 !important;
+    }
+    .pf-sched-tbl tbody tr.pf-row-fyend td {
+      background: #ECFDF5 !important;
+    }
+
+    /* PF 3-Month Prior Compulsory Stoppage Card */
+    .pf-stop-box {
+      background: linear-gradient(180deg, #FEF3C7 0%, #FFFFFF 100%);
+      border: 1.5px solid #F59E0B;
+      border-radius: 8px;
+      padding: 8px 9px;
+      margin-bottom: 10px;
+    }
+    .pf-stop-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 5px;
+    }
+    .pf-stop-hint {
+      font-size: 10px;
+      color: #1E3A8A;
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 6px;
+      padding: 4.5px 7px;
+      margin: 6px 0;
+      line-height: 1.32;
+    }
+    .pf-stop-note {
+      font-size: 9.5px;
+      color: #475569;
+      line-height: 1.32;
+      margin-top: 5px;
+    }
+
+    /* Pension Retirement Policy Auto-Calculator Card */
+    .pen-policy-card {
+      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%);
+      border: 1.5px solid #3B82F6;
+      border-radius: 8px;
+      padding: 8px 9px;
+      margin-bottom: 10px;
+    }
+    .pen-policy-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pen-policy-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1E3A8A;
+    }
+    .pen-policy-hint {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 7px;
+      border-radius: 6px;
+      margin-top: 6px;
+      line-height: 1.34;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+    .pen-policy-hint.override {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
   </style>
 </head>
 <body>
@@ -1240,15 +1386,34 @@
             </div>
             <div class="basic-picker-anchor" id="anchor-penBasic"></div>
 
-            <div class="two-col">
-              <div class="field">
-                <label for="penDob" data-i18n="pen.lblDob">Date of Birth (Optional Auto-Age)</label>
-                <input type="date" id="penDob" onchange="syncAgeFromDates()" />
+            <div class="pen-policy-card" id="penPolicyCard">
+              <div class="pen-policy-head">
+                <span class="pen-policy-title" data-i18n="pen.policyBoxTitle">📅 Retirement Policy Auto-Calc (Age vs. Tenure — Override Open)</span>
+                <button type="button" class="pen-sync-btn" id="penAutoDorBtn" onclick="resetPenDorToPolicy()" data-i18n="pen.btnAutoDor">↻ Auto Policy</button>
               </div>
-              <div class="field">
+              <div class="field" style="margin-bottom:7px;">
+                <label for="penRankPolicy" data-i18n="pen.lblRankPolicy">Rank / Cadre (Sets Present Retirement Policy)</label>
+                <select id="penRankPolicy" onchange="applyRetirementPolicy(false)"></select>
+              </div>
+              <div class="check-row" id="penExt2Wrap" style="margin-bottom:7px; padding:6px 8px;">
+                <input type="checkbox" id="penExt2" checked onchange="applyRetirementPolicy(false)" />
+                <label for="penExt2" data-i18n="pen.lblExt2">Include 2-Year Service Extension (Standard JCO / OR Screening)</label>
+              </div>
+              <div class="two-col">
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="penDob" data-i18n="pen.lblDob">Date of Birth (Optional Auto-Age)</label>
+                  <input type="date" id="penDob" oninput="onPenDatePolicyInput()" onchange="onPenDatePolicyInput()" />
+                </div>
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="penDoj" data-i18n="pen.lblDoj">Enrolment / Commission / Joining Date</label>
+                  <input type="date" id="penDoj" oninput="onPenDatePolicyInput()" onchange="onPenDatePolicyInput()" />
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
                 <label for="penDor" data-i18n="pen.lblDor">Date of Retirement (Optional)</label>
-                <input type="date" id="penDor" onchange="syncAgeFromDates()" />
+                <input type="date" id="penDor" oninput="onPenDorManualOverride()" onchange="onPenDorManualOverride()" />
               </div>
+              <div class="pen-policy-hint" id="penPolicyHint">Enter Date of Birth (Officers / Civilians) or Enrolment Date + DOB (JCOs / OR) to auto-compute Retirement Date &amp; Qualifying Service.</div>
             </div>
 
             <div class="two-col">
@@ -1485,6 +1650,24 @@
                 <label for="pfEndDate" data-i18n="pf.lblEnd">To Date / Retirement Date</label>
                 <input type="date" id="pfEndDate" value="2027-03-31" min="2003-04-01" oninput="calcPF()" onchange="calcPF()" />
               </div>
+            </div>
+
+            <!-- Compulsory 3-Month Prior PF Stoppage Rule (with Manual Override Date & Note) -->
+            <div class="pf-stop-box" id="pfStopBox">
+              <div class="pf-stop-title" data-i18n="pf.stopTitle">⏸ Compulsory 3-Month Prior PF Stoppage Rule (Retirement)</div>
+              <div class="check-row" style="margin-bottom:5px; padding:6px 8px; background:#FFFFFF;">
+                <input type="checkbox" id="pfStop3m" checked onchange="calcPF()" />
+                <label for="pfStop3m" data-i18n="pf.stopChk">Stop PF Subscription 3 Months Prior to Retirement (DSOP / AFPP / GPF Rule)</label>
+              </div>
+              <div class="pf-stop-hint" id="pfStopHint">Computing compulsory 3-month stoppage date...</div>
+              <div class="field" id="pfStopOvWrap" style="margin-bottom:0;">
+                <label for="pfStopDateOverride" data-i18n="pf.lblStopOv">Override Subscription Stop Date (Optional)</label>
+                <div class="date-row">
+                  <input type="date" id="pfStopDateOverride" style="flex:1;" oninput="calcPF()" onchange="calcPF()" />
+                  <button type="button" class="use-btn" style="padding:7px 9px;" onclick="clearPfStopOverride()" data-i18n="pf.btnResetStop">↻ Auto</button>
+                </div>
+              </div>
+              <div class="pf-stop-note" data-i18n="pf.stopNote">Note: Under DSOP / AFPP / GPF rules, subscription stops compulsorily for the last 3 months before superannuation to settle claims, while interest continues accruing till retirement. Uncheck for mid-career FY projections or override the stop date above.</div>
             </div>
 
             <div class="two-col">
@@ -2579,18 +2762,19 @@
         window.syncCorpusToPension(src, false);
       });
 
-      // Bulletproof switchTab guard so #agif and #pf always activate cleanly
+      // Bulletproof switchTab guard: ALWAYS sync BOTH pane & active tab pill cleanly (fixes wrong pill highlight!)
       if (typeof window.switchTab === 'function') {
         const prevSwitch = window.switchTab;
         window.switchTab = function (tabName) {
           const out = prevSwitch.apply(this, arguments);
           const targetPane = document.getElementById('pane-' + tabName);
-          if (targetPane && !targetPane.classList.contains('active')) {
-            document.querySelectorAll('.hub-pane').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.hub-tab').forEach(t => t.classList.remove('active'));
-            targetPane.classList.add('active');
-            const tabBtn = document.querySelector('.hub-tab[data-tab="' + tabName + '"]');
-            if (tabBtn) tabBtn.classList.add('active');
+          const targetBtn = document.querySelector('.hub-tab[data-tab="' + tabName + '"]');
+          if (targetPane) {
+            document.querySelectorAll('.hub-pane').forEach(p => p.classList.toggle('active', p === targetPane));
+          }
+          if (targetBtn) {
+            document.querySelectorAll('.hub-tab').forEach(t => t.classList.toggle('active', t === targetBtn));
+            try { targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); } catch (e) {}
           }
           if (tabName === 'agif' && typeof window.calcAGIF === 'function') window.calcAGIF();
           if (tabName === 'pf' && typeof window.calcPF === 'function') window.calcPF();
@@ -2612,6 +2796,270 @@
         window.syncCorpusToPension('both', false);
         window.renderPensionGrandTotal();
       }, 180);
+    })();
+  </script>
+
+  <script>
+    // Retirement Policy Auto-Calculator (Age-Based Officers/Civilians vs Service-Tenure JCOs/OR + Manual Override)
+    (function () {
+      const POLICY_CATALOG = {
+        army_jco: [
+          { id: 'sep_x', label: 'Sepoy / Rfn / Gnr (Gp X) — 17+2=19 yrs Service or Age 42', mode: 'tenure_or_age', baseTenure: 17, ext: 2, ageLimit: 42 },
+          { id: 'sep_y', label: 'Sepoy / Tradesman (Gp Y) — 20+2=22 yrs Service or Age 48', mode: 'tenure_or_age', baseTenure: 20, ext: 2, ageLimit: 48 },
+          { id: 'nk', label: 'Naik (Nk) — 22+2=24 yrs Service or Age 49', mode: 'tenure_or_age', baseTenure: 22, ext: 2, ageLimit: 49 },
+          { id: 'hav', label: 'Havildar (Hav) — 24+2=26 yrs Service or Age 49', mode: 'tenure_or_age', baseTenure: 24, ext: 2, ageLimit: 49 },
+          { id: 'nb_sub', label: 'Naib Subedar (Nb Sub) — 26+2=28 yrs Service or Age 52', mode: 'tenure_or_age', baseTenure: 26, ext: 2, ageLimit: 52 },
+          { id: 'sub', label: 'Subedar (Sub) — 28+2=30 yrs Service or Age 52', mode: 'tenure_or_age', baseTenure: 28, ext: 2, ageLimit: 52, isDefault: true },
+          { id: 'sub_maj', label: 'Subedar Major (Sub Maj) — 32+2=34 yrs Service or Age 54 (or 4-yr tenure)', mode: 'tenure_or_age', baseTenure: 32, ext: 2, ageLimit: 54 }
+        ],
+        army_off: [
+          { id: 'off_ltcol', label: 'Maj / Lt Col (Combat & Support Arms) — Age 54 yrs', mode: 'age', ageLimit: 54 },
+          { id: 'off_col', label: 'Colonel (Select / TS — Combat & Support) — Age 54 yrs', mode: 'age', ageLimit: 54, isDefault: true },
+          { id: 'off_col_spec', label: 'Lt Col / Col (AMC / ADC / JAG / AEC / SL / RVC) — Age 57 yrs', mode: 'age', ageLimit: 57 },
+          { id: 'off_brig', label: 'Brigadier (Eq. Cmde / Air Cmde) — Age 56 yrs', mode: 'age', ageLimit: 56 },
+          { id: 'off_brig_spec', label: 'Brigadier (AMC / ADC / JAG / AEC / RVC) — Age 58 yrs', mode: 'age', ageLimit: 58 }
+        ],
+        army_mns: [
+          { id: 'mns_ltcol', label: 'MNS Officer (Up to Lt Col) — Age 55 yrs', mode: 'age', ageLimit: 55 },
+          { id: 'mns_col', label: 'MNS Colonel — Age 57 yrs', mode: 'age', ageLimit: 57, isDefault: true },
+          { id: 'mns_brig', label: 'MNS Brigadier — Age 58 yrs', mode: 'age', ageLimit: 58 },
+          { id: 'mns_majgen', label: 'MNS Major General — Age 59 yrs', mode: 'age', ageLimit: 59 }
+        ],
+        army_majgen: [
+          { id: 'off_majgen', label: 'Major General (Eq. Rear Adm / AVM) — Age 58 yrs', mode: 'age', ageLimit: 58, isDefault: true },
+          { id: 'off_ltgen', label: 'Lieutenant General (Eq. Vice Adm / Air Marshal) — Age 60 yrs', mode: 'age', ageLimit: 60 },
+          { id: 'off_gen', label: 'General / COAS (Eq. Adm / ACM) — Age 62 yrs (or 3-yr tenure)', mode: 'age', ageLimit: 62 }
+        ],
+        civ: [
+          { id: 'civ_60', label: 'Central Govt Civilian (FR 56(a) Standard) — Age 60 yrs', mode: 'age', ageLimit: 60, isDefault: true },
+          { id: 'civ_62', label: 'Central Govt Teaching / Scientific / Specialist — Age 62 yrs', mode: 'age', ageLimit: 62 },
+          { id: 'civ_65', label: 'Central Health Service (CHS) Doctors — Age 65 yrs', mode: 'age', ageLimit: 65 }
+        ]
+      };
+
+      const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      let dorManualOverride = false;
+
+      function parseYMD(str) {
+        if (!str) return null;
+        const p = str.split('-').map(Number);
+        if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+        return { y: p[0], m: p[1], d: p[2] };
+      }
+
+      function fmtYMD(y, m, d) {
+        return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      }
+
+      function fmtPretty(ymd) {
+        const p = parseYMD(ymd);
+        if (!p) return ymd || '--';
+        return `${String(p.d).padStart(2, '0')} ${MONTHS_SHORT[p.m - 1]} ${p.y}`;
+      }
+
+      // Official FR 56(a) / Defence Superannuation End-of-Month Rule:
+      // Add `years` to base date; if day === 1 -> last day of preceding month; else -> last day of same month.
+      function addYearsToEndOfMonth(baseYMD, years) {
+        const b = parseYMD(baseYMD);
+        if (!b || !years) return null;
+        const targetY = b.y + years;
+        const dt = (b.d === 1)
+          ? new Date(targetY, b.m - 1, 0) // last day of previous month
+          : new Date(targetY, b.m, 0);    // last day of same month
+        return fmtYMD(dt.getFullYear(), dt.getMonth() + 1, dt.getDate());
+      }
+
+      function diffYearsMonths(startYMD, endYMD) {
+        const s = parseYMD(startYMD);
+        const e = parseYMD(endYMD);
+        if (!s || !e) return null;
+        let totalMonths = (e.y - s.y) * 12 + (e.m - s.m);
+        if (e.d >= s.d - 1) totalMonths += 1; // inclusive full-month superannuation credit
+        if (totalMonths < 0) return null;
+        return {
+          years: Math.floor(totalMonths / 12),
+          months: totalMonths % 12
+        };
+      }
+
+      function getCurrentPolicyObj() {
+        const cat = document.getElementById('penCat')?.value || 'army_jco';
+        const list = POLICY_CATALOG[cat] || POLICY_CATALOG.army_jco;
+        const rankId = document.getElementById('penRankPolicy')?.value;
+        return list.find(x => x.id === rankId) || list.find(x => x.isDefault) || list[0];
+      }
+
+      function populateRankDropdown() {
+        const cat = document.getElementById('penCat')?.value || 'army_jco';
+        const sel = document.getElementById('penRankPolicy');
+        const extWrap = document.getElementById('penExt2Wrap');
+        if (!sel) return;
+
+        const list = POLICY_CATALOG[cat] || POLICY_CATALOG.army_jco;
+        const prevVal = sel.value;
+        sel.innerHTML = list.map(item =>
+          `<option value="${item.id}"${item.isDefault ? ' selected' : ''}>${item.label}</option>`
+        ).join('');
+
+        if (list.some(item => item.id === prevVal)) sel.value = prevVal;
+
+        if (extWrap) {
+          extWrap.style.display = (cat === 'army_jco') ? 'flex' : 'none';
+        }
+      }
+
+      function syncDatesToAgifAndPf(dojVal, dorVal) {
+        const cat = document.getElementById('penCat')?.value || 'army_jco';
+        const agJoin = document.getElementById('agJoinDate');
+        const agRet = document.getElementById('agRetDate');
+        const agScheme = document.getElementById('agScheme');
+        const pfEnd = document.getElementById('pfEndDate');
+        const pfType = document.getElementById('pfType');
+
+        let agChanged = false;
+        if (dojVal && agJoin && agJoin.value !== dojVal) { agJoin.value = dojVal; agChanged = true; }
+        if (dorVal && agRet && agRet.value !== dorVal) { agRet.value = dorVal; agChanged = true; }
+        if (agScheme) {
+          const wantAg = (cat === 'army_jco') ? 'agif_jco' : (cat === 'civ' ? 'cgegis_a' : 'agif_off');
+          if (agScheme.value !== wantAg && (agScheme.value.startsWith('agif_') || agScheme.value.startsWith('cgegis_'))) {
+            agScheme.value = wantAg;
+            if (typeof window.onAgifSchemeChange === 'function') {
+              window.onAgifSchemeChange();
+              agChanged = false;
+            }
+          }
+        }
+        if (agChanged && typeof window.calcAGIF === 'function') window.calcAGIF();
+
+        let pfChanged = false;
+        if (dorVal && pfEnd && pfEnd.value !== dorVal) { pfEnd.value = dorVal; pfChanged = true; }
+        if (pfType) {
+          const wantPf = (cat === 'army_jco') ? 'afpp' : (cat === 'civ' ? 'gpf' : 'dsop');
+          if (pfType.value !== wantPf) { pfType.value = wantPf; pfChanged = true; }
+        }
+        if (pfChanged && typeof window.calcPF === 'function') window.calcPF();
+      }
+
+      function updateQualifyingServiceFromDates(dojVal, dorVal) {
+        if (!dojVal || !dorVal) return;
+        const diff = diffYearsMonths(dojVal, dorVal);
+        if (!diff) return;
+        const yEl = document.getElementById('penYears');
+        const mEl = document.getElementById('penMonths');
+        if (yEl) yEl.value = Math.min(45, diff.years);
+        if (mEl) mEl.value = Math.min(11, diff.months);
+      }
+
+      window.applyRetirementPolicy = function (forceResetOverride) {
+        if (forceResetOverride) dorManualOverride = false;
+
+        const pol = getCurrentPolicyObj();
+        const dobVal = document.getElementById('penDob')?.value || '';
+        const dojVal = document.getElementById('penDoj')?.value || '';
+        const dorEl = document.getElementById('penDor');
+        const ext2 = document.getElementById('penExt2')?.checked !== false;
+        const hintEl = document.getElementById('penPolicyHint');
+        if (!pol || !dorEl) return;
+
+        let computedDor = '';
+        let reasonText = '';
+
+        if (pol.mode === 'age') {
+          if (dobVal) {
+            computedDor = addYearsToEndOfMonth(dobVal, pol.ageLimit);
+            const bornFirst = (parseYMD(dobVal)?.d === 1);
+            reasonText = `✅ Age-Based Policy (${pol.ageLimit} yrs): Retires on <strong>${fmtPretty(computedDor)}</strong>${bornFirst ? ' (1st-of-month DOB → prev month end)' : ' (last day of birth month)'}.`;
+          } else {
+            reasonText = `ℹ️ Age-Based Policy (${pol.ageLimit} yrs for selected rank). Enter <strong>Date of Birth</strong> above to auto-fill Retirement Date, or set DOR manually.`;
+          }
+        } else {
+          // JCOs / OR: Earlier of Service Tenure (base + optional 2-yr extension) OR Age Limit
+          const effTenure = pol.baseTenure + (ext2 ? (pol.ext || 0) : 0);
+          const tenureDor = dojVal ? addYearsToEndOfMonth(dojVal, effTenure) : '';
+          const ageDor = dobVal ? addYearsToEndOfMonth(dobVal, pol.ageLimit) : '';
+
+          if (tenureDor && ageDor) {
+            if (tenureDor <= ageDor) {
+              computedDor = tenureDor;
+              reasonText = `✅ Tenure-Based Policy (${effTenure} yrs service vs. ${pol.ageLimit} yrs age): Governed by <strong>Service Tenure → ${fmtPretty(computedDor)}</strong> (earlier than age limit ${fmtPretty(ageDor)}).`;
+            } else {
+              computedDor = ageDor;
+              reasonText = `✅ Tenure/Age Policy (${effTenure} yrs service vs. ${pol.ageLimit} yrs age): Governed by <strong>Age Limit → ${fmtPretty(computedDor)}</strong> (earlier than tenure ${fmtPretty(tenureDor)}).`;
+            }
+          } else if (tenureDor) {
+            computedDor = tenureDor;
+            reasonText = `✅ Tenure-Based Policy (${effTenure} yrs service): Retires on <strong>${fmtPretty(computedDor)}</strong>. Add DOB too to verify the ${pol.ageLimit}-yr age cap.`;
+          } else if (ageDor) {
+            computedDor = ageDor;
+            reasonText = `ℹ️ Age Limit (${pol.ageLimit} yrs → ${fmtPretty(ageDor)}). Enter <strong>Enrolment Date</strong> to apply the ${effTenure}-yr service tenure limit (whichever earlier).`;
+          } else {
+            reasonText = `ℹ️ JCO / OR Policy: Earlier of <strong>${effTenure} yrs Service</strong> (with${ext2 ? '' : 'out'} 2-yr ext) or <strong>Age ${pol.ageLimit} yrs</strong>. Enter Enrolment Date &amp; DOB to auto-fill DOR.`;
+          }
+        }
+
+        if (!dorManualOverride && computedDor) {
+          dorEl.value = computedDor;
+        }
+
+        const activeDor = dorEl.value || computedDor;
+        updateQualifyingServiceFromDates(dojVal, activeDor);
+
+        if (hintEl) {
+          if (dorManualOverride && dorEl.value) {
+            hintEl.className = 'pen-policy-hint override';
+            hintEl.innerHTML = `✏️ <strong>Manual DOR Override:</strong> Using <strong>${fmtPretty(dorEl.value)}</strong>${computedDor ? ` (Policy default: ${fmtPretty(computedDor)})` : ''}. Tap <strong>↻ Auto Policy</strong> to restore.`;
+          } else {
+            hintEl.className = 'pen-policy-hint';
+            hintEl.innerHTML = reasonText;
+          }
+        }
+
+        if (typeof window.syncAgeFromDates === 'function' && dobVal && activeDor) {
+          window.syncAgeFromDates();
+        } else if (typeof window.calcPension === 'function') {
+          window.calcPension();
+        }
+
+        syncDatesToAgifAndPf(dojVal, activeDor);
+      };
+
+      window.onPenDatePolicyInput = function () {
+        window.applyRetirementPolicy(false);
+      };
+
+      window.onPenDorManualOverride = function () {
+        dorManualOverride = true;
+        window.applyRetirementPolicy(false);
+      };
+
+      window.resetPenDorToPolicy = function () {
+        window.applyRetirementPolicy(true);
+      };
+
+      // Wrap onPenServiceChange so switching Officer / JCO / MNS / Civilian updates rank policy list automatically
+      if (typeof window.onPenServiceChange === 'function') {
+        const origPenSvc = window.onPenServiceChange;
+        window.onPenServiceChange = function () {
+          const res = origPenSvc.apply(this, arguments);
+          dorManualOverride = false;
+          populateRankDropdown();
+          window.applyRetirementPolicy(true);
+          return res;
+        };
+      } else {
+        const catEl = document.getElementById('penCat');
+        if (catEl) {
+          catEl.addEventListener('change', () => {
+            dorManualOverride = false;
+            populateRankDropdown();
+            window.applyRetirementPolicy(true);
+          });
+        }
+      }
+
+      // Initialize rank dropdown cleanly on load
+      populateRankDropdown();
+      setTimeout(() => window.applyRetirementPolicy(false), 120);
     })();
   </script>
 </body>

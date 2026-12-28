@@ -2,9 +2,10 @@
  * Independently editable/replaceable module.
  * Features:
  * - Visible current notified PF rate (7.10% p.a. — MoF Oct-Dec 2026) when opting
+ * - Compulsory 3-month prior-to-retirement subscription stoppage (default ON, with Date Override & Note)
  * - Handles mid-FY quarterly rate changes accurately month-by-month
  * - Supports live manual rate override with effective date (+ multiple custom rate changes)
- * - Formula & month-by-month addition schedule hidden by default, shown on click
+ * - Formula & frozen-header monthly addition schedule hidden by default, shown on click
  * - Auto-syncs Closing Balance to Pension Calculator Retirement Corpus Summary
  */
 (function () {
@@ -15,21 +16,21 @@
     afpp: {
       name: 'AFPP Fund (Army JCOs / OR)',
       shortName: 'AFPP Fund',
-      ruleNote: 'Min 6% of Basic Pay • Annual compounding credited on 31 March • Tax-free up to ₹5L/yr subscription'
+      ruleNote: 'Min 6% of Basic Pay • Subscription stops 3 mos prior to retirement • Annual compounding on 31 Mar'
     },
     dsop: {
       name: 'DSOP Fund (Defence Officers)',
       shortName: 'DSOP Fund',
-      ruleNote: 'Min 6% of Basic Pay • Annual compounding credited on 31 March • Tax-free up to ₹5L/yr subscription'
+      ruleNote: 'Min 6% of Basic Pay • Subscription stops 3 mos prior to retirement • Annual compounding on 31 Mar'
     },
     gpf: {
       name: 'GPF (Central Govt Civilians)',
       shortName: 'GPF',
-      ruleNote: 'Min 6% of Basic Pay (OPS eligible) • Annual compounding on 31 March • Tax-free up to ₹5L/yr subscription'
+      ruleNote: 'Min 6% of Basic Pay (OPS) • Subscription stops 3 mos prior to retirement • Annual compounding on 31 Mar'
     }
   };
 
-  // Official MoF historical GPF / DSOP / AFPP rates (including mid-FY quarterly changes!)
+  // Official MoF historical GPF / DSOP / AFPP rates (including mid-FY quarterly changes)
   const OFFICIAL_PF_RATES = [
     { from: '2003-04-01', rate: 8.00 },
     { from: '2011-12-01', rate: 8.60 },
@@ -65,6 +66,16 @@
     return `${y}-${String(m).padStart(2, '0')}`;
   }
 
+  function ymLabel(y, m) {
+    return `${MONTHS_SHORT[m - 1]} ${y}`;
+  }
+
+  // Shift (y, m) by delta months (can be negative)
+  function shiftYM(y, m, delta) {
+    const idx = y * 12 + (m - 1) + delta;
+    return { y: Math.floor(idx / 12), m: (idx % 12) + 1 };
+  }
+
   function getBaseRateForMonth(y, m, mode, flatRate) {
     if (mode === 'flat') return flatRate;
     const k = `${ymKey(y, m)}-01`;
@@ -76,7 +87,6 @@
   }
 
   function collectActiveOverrides() {
-    // Combine saved override chips + any live typed value in the manual override inputs
     const list = customOverrides.map(o => ({ from: o.from, rate: o.rate, saved: true }));
     const liveDate = (document.getElementById('pfOvDate')?.value || '').trim();
     const liveRateRaw = (document.getElementById('pfOvRate')?.value || '').trim();
@@ -162,6 +172,10 @@
     const flatEl = document.getElementById('pfFlatRate');
     const wAmtEl = document.getElementById('pfWithdrawAmt');
     const wDateEl = document.getElementById('pfWithdrawDate');
+    const stopChkEl = document.getElementById('pfStop3m');
+    const stopOvEl = document.getElementById('pfStopDateOverride');
+    const stopHintEl = document.getElementById('pfStopHint');
+    const stopOvWrap = document.getElementById('pfStopOvWrap');
     const resEl = document.getElementById('pfRes');
     if (!resEl || !startEl || !endEl) return;
 
@@ -183,6 +197,38 @@
       return;
     }
 
+    // Determine Compulsory 3-Month Prior Subscription Stoppage (DSOP / AFPP / GPF Rule)
+    const stopEnabled = stopChkEl ? stopChkEl.checked : true;
+    const stopOvDate = parseYMD(stopOvEl?.value || '');
+    if (stopOvWrap) stopOvWrap.style.opacity = stopEnabled ? '1' : '0.55';
+
+    // Default stop month = start of the last 3 months of service (e.g. Ret Jul 2030 -> May, Jun, Jul 2030 stopped)
+    const defaultStopYM = shiftYM(eDate.y, eDate.m, -2);
+    let stopFromKey = '';
+    let stopLabel = 'Off (Mid-Career / Continuous)';
+    let stopIsOverride = false;
+
+    if (stopEnabled) {
+      if (stopOvDate) {
+        stopFromKey = ymKey(stopOvDate.y, stopOvDate.m);
+        stopLabel = `w.e.f. ${ymLabel(stopOvDate.y, stopOvDate.m)} (Manual Override)`;
+        stopIsOverride = true;
+      } else {
+        stopFromKey = ymKey(defaultStopYM.y, defaultStopYM.m);
+        stopLabel = `w.e.f. ${ymLabel(defaultStopYM.y, defaultStopYM.m)} (Last 3 Mos)`;
+      }
+    }
+
+    if (stopHintEl) {
+      if (!stopEnabled) {
+        stopHintEl.innerHTML = 'ℹ️ <strong>Continuous Mode:</strong> Monthly subscription is added right up to the To Date (use for mid-career FY projections).';
+      } else if (stopIsOverride) {
+        stopHintEl.innerHTML = `✏️ <strong>Manual Override Active:</strong> Subscription stops w.e.f. <strong>${ymLabel(stopOvDate.y, stopOvDate.m)}</strong> (₹0/mo); interest continues accruing till <strong>${ymLabel(eDate.y, eDate.m)}</strong>.`;
+      } else {
+        stopHintEl.innerHTML = `✅ <strong>3-Month Rule Active:</strong> Subscription stops compulsorily w.e.f. <strong>${ymLabel(defaultStopYM.y, defaultStopYM.m)}</strong> (last 3 mos before ${ymLabel(eDate.y, eDate.m)}); interest keeps accruing till retirement.`;
+      }
+    }
+
     const opening = Math.max(0, Number(openEl?.value) || 0);
     const baseSub = Math.max(0, Number(subEl?.value) || 0);
     const stepUpPct = Math.max(0, Math.min(30, Number(stepEl?.value) || 0));
@@ -201,7 +247,8 @@
     let fyInterest = 0;
     let fySub = 0;
     let maxAnnualSub = 0;
-    let rateChangeCount = 0;
+    let activeSubMonths = 0;
+    let stoppedSubMonths = 0;
     let prevRate = null;
 
     let cy = sDate.y;
@@ -217,19 +264,24 @@
       }
 
       const thisKey = ymKey(cy, cm);
-      const thisWithdraw = (wKey && thisKey === wKey) ? Math.min(wAmt, principal + curSub) : 0;
+      const isSubStopped = stopEnabled && stopFromKey && (thisKey >= stopFromKey);
+      const effectiveSub = isSubStopped ? 0 : curSub;
+      if (isSubStopped) stoppedSubMonths++;
+      else activeSubMonths++;
+
+      const thisWithdraw = (wKey && thisKey === wKey) ? Math.min(wAmt, principal + effectiveSub) : 0;
 
       const rateObj = getEffectiveRateForMonth(cy, cm, rateMode, flatRate, overrides);
       const r = rateObj.rate;
       const rateChangedHere = (prevRate !== null && Math.abs(r - prevRate) > 0.001);
-      if (rateChangedHere) rateChangeCount++;
       prevRate = r;
 
-      principal += curSub - thisWithdraw;
-      totalSub += curSub;
+      principal += effectiveSub - thisWithdraw;
+      totalSub += effectiveSub;
       totalWithdraw += thisWithdraw;
-      fySub += curSub;
+      fySub += effectiveSub;
 
+      // Interest continues accruing even during the final 3 stopped months!
       const mInt = principal * (r / 1200);
       fyInterest += mInt;
 
@@ -245,11 +297,12 @@
       }
 
       scheduleRows.push({
-        label: `${MONTHS_SHORT[cm - 1]} ${cy}`,
+        label: ymLabel(cy, cm),
         rate: r,
         overridden: rateObj.overridden,
         rateChangedHere,
-        sub: curSub,
+        isSubStopped,
+        sub: effectiveSub,
         withdraw: thisWithdraw,
         qualBal: principal - creditedNow,
         mInt,
@@ -268,14 +321,18 @@
 
     const distinctRates = Array.from(new Set(scheduleRows.map(x => x.rate.toFixed(2) + '%')));
     const rateSummaryBadge = distinctRates.length > 1
-      ? `Mid-FY / Multi-Rate Applied: ${distinctRates.join(' → ')}`
+      ? `Mid-FY / Multi-Rate: ${distinctRates.join(' → ')}`
       : `Interest Rate: ${distinctRates[0]} p.a.`;
 
     const taxCapWarn = maxAnnualSub > 500000
       ? `<div style="font-size:10px; color:#92400E; background:#FFFBEB; border:1px solid #FDE68A; border-radius:6px; padding:5px 7px; margin-top:7px;">⚠️ <strong>Tax Note (Sec 10(11)):</strong> Annual subscription reached ${fmtINR(maxAnnualSub)} (&gt; ₹5,00,000/FY). Interest earned on contribution exceeding ₹5 Lakh in a FY is taxable as per CBDT rules.</div>`
       : '';
 
-    // Limit rendered monthly table rows cleanly if multi-decade (show first 24 + last 24 or all if <= 60)
+    const stopSummarySub = stoppedSubMonths > 0
+      ? `${activeSubMonths} active mos • ${stoppedSubMonths} stopped`
+      : `${totalMonths} mos`;
+
+    // Limit rendered monthly rows cleanly if multi-decade (first 24 + last 24 or all if <= 60)
     let displayRows = scheduleRows;
     let truncatedNote = '';
     if (scheduleRows.length > 60) {
@@ -285,17 +342,22 @@
 
     const tblRowsHtml = displayRows.map(row => {
       if (row.sep) {
-        return `<tr style="background:#EFF6FF;"><td colspan="6" style="text-align:center; font-weight:700; color:#1D4ED8;">⋯ ${row.skipped} intermediate months calculated ⋯</td></tr>`;
+        return `<tr class="pf-row-sep"><td colspan="6" style="text-align:center; font-weight:700; color:#1D4ED8; background:#EFF6FF;">⋯ ${row.skipped} intermediate months calculated ⋯</td></tr>`;
       }
-      const hiBg = row.rateChangedHere ? 'background:#FEF3C7;' : (row.creditedNow > 0 ? 'background:#ECFDF5;' : '');
+      const rowCls = row.isSubStopped
+        ? 'pf-row-stopped'
+        : (row.rateChangedHere ? 'pf-row-ratechg' : (row.creditedNow > 0 ? 'pf-row-fyend' : ''));
       const rBadge = row.overridden ? `<strong style="color:#B45309;">${row.rate.toFixed(2)}%*</strong>` : `${row.rate.toFixed(2)}%`;
-      return `<tr style="${hiBg}">
-        <td style="white-space:nowrap;">${row.label}${row.creditedNow > 0 ? ' ★' : ''}</td>
-        <td style="text-align:right;">${rBadge}</td>
-        <td style="text-align:right;">${fmtINR(row.sub)}</td>
-        <td style="text-align:right;">${row.withdraw > 0 ? '−' + fmtINR(row.withdraw) : '—'}</td>
-        <td style="text-align:right;">${fmtINR(row.qualBal)}</td>
-        <td style="text-align:right; font-weight:700; color:#1D4ED8;">${fmtINR(row.mInt)}</td>
+      const subCell = row.isSubStopped
+        ? `<span style="color:#B45309; font-weight:800;">₹0 ⏸</span>`
+        : fmtINR(row.sub);
+      return `<tr class="${rowCls}">
+        <td>${row.label}${row.creditedNow > 0 ? ' ★' : ''}</td>
+        <td>${rBadge}</td>
+        <td>${subCell}</td>
+        <td>${row.withdraw > 0 ? '−' + fmtINR(row.withdraw) : '—'}</td>
+        <td>${fmtINR(row.qualBal)}</td>
+        <td style="font-weight:700; color:#1D4ED8;">${fmtINR(row.mInt)}</td>
       </tr>`;
     }).join('');
 
@@ -309,7 +371,8 @@
       <table class="log-tbl" style="font-size:11.5px; width:100%;">
         <tbody>
           <tr><td>Opening Balance</td><td style="text-align:right;">${fmtINR(opening)}</td></tr>
-          <tr><td>Total Subscriptions Added (${totalMonths} mos)</td><td style="text-align:right;">+${fmtINR(totalSub)}</td></tr>
+          <tr><td>Total Subscriptions Added (${stopSummarySub})</td><td style="text-align:right;">+${fmtINR(totalSub)}</td></tr>
+          <tr><td>Subscription Stoppage Rule</td><td style="text-align:right; font-weight:700; color:${stoppedSubMonths > 0 ? '#B45309' : '#475569'};">${stopLabel}</td></tr>
           ${totalWithdraw > 0 ? `<tr><td>Less: Withdrawal / Advance</td><td style="text-align:right; color:#B91C1C;">−${fmtINR(totalWithdraw)}</td></tr>` : ''}
           <tr><td>Total Interest Accrued (Compounded Annually)</td><td style="text-align:right; font-weight:800; color:#1D4ED8;">+${fmtINR(totalInterest)}</td></tr>
           <tr style="background:#ECFDF5;"><td><strong style="color:#065F46;">Closing Balance (Synced to Pension)</strong></td><td style="text-align:right;"><strong style="color:#065F46;">${fmtINR(closingBalance)}</strong></td></tr>
@@ -321,19 +384,19 @@
         <div style="font-size:11px; font-weight:800; color:#162A45; margin-bottom:4px;">📐 Monthly Addition Formula &amp; Mid-FY Schedule</div>
         <div style="font-size:10px; color:#334155; line-height:1.42; margin-bottom:6px;">
           • <strong>Monthly Qualifying Balance:</strong> <code>Bal(m) = Bal(m-1) + Monthly Subscription − Withdrawal</code><br />
-          • <strong>Monthly Interest (Mid-FY Aware):</strong> <code>Int(m) = Bal(m) × (Rate(m) ÷ 1200)</code> — where <code>Rate(m)</code> switches immediately from any official or overridden effective date.<br />
-          • <strong>Annual Compounding (★):</strong> All monthly interest in an FY (Apr–Mar) is credited to Principal on <strong>31 March</strong> (or final month).
+          • <strong>3-Month Stoppage Rule:</strong> During the last 3 months before retirement (or from your override date), <code>Subscription = ₹0</code> while <code>Int(m)</code> continues accruing on the full balance.<br />
+          • <strong>Monthly Interest (Mid-FY Aware):</strong> <code>Int(m) = Bal(m) × (Rate(m) ÷ 1200)</code>; compounded annually on <strong>31 March</strong> (★).
         </div>
         ${truncatedNote}
-        <div style="max-height:230px; overflow:auto; border:1px solid #E2E8F0; border-radius:6px; background:#FFFFFF;">
-          <table class="log-tbl" style="font-size:10px; width:100%;">
+        <div class="pf-sched-wrap">
+          <table class="pf-sched-tbl">
             <thead>
               <tr><th>Month</th><th>Rate</th><th>Sub</th><th>W/D</th><th>Qual. Bal</th><th>Mly Int</th></tr>
             </thead>
             <tbody>${tblRowsHtml}</tbody>
           </table>
         </div>
-        <div style="font-size:9px; color:#64748B; margin-top:4px;">★ = Interest credited to principal • Highlighted yellow row = Mid-FY rate change • * = Manual override</div>
+        <div style="font-size:9px; color:#64748B; margin-top:4px;">★ = Interest credited • ⏸ = Sub stopped (interest continues) • Yellow = Mid-FY rate change • * = Manual override</div>
       </div>
 
       <div style="display:flex; gap:6px; margin-top:8px;">
@@ -341,7 +404,6 @@
       </div>
     `;
 
-    // Publish to shared ArthaNiti retirement store for live Pension Calculator integration
     window.arthaCalcStore = window.arthaCalcStore || {};
     window.arthaCalcStore.pf = {
       fundKey: typeEl?.value || 'afpp',
@@ -349,6 +411,7 @@
       closingBalance,
       totalInterest: Math.round(totalInterest),
       totalSub: Math.round(totalSub),
+      stoppedSubMonths,
       endDate: endEl.value
     };
     try {
@@ -382,6 +445,12 @@
   window.removePfRateOverride = function (idx) {
     customOverrides.splice(idx, 1);
     renderOverrideChips();
+    calcPF();
+  };
+
+  window.clearPfStopOverride = function () {
+    const el = document.getElementById('pfStopDateOverride');
+    if (el) el.value = '';
     calcPF();
   };
 

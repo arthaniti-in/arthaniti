@@ -375,8 +375,8 @@
           • Monthly interest = <code>Running Balance × (Rate / 1200)</code>, compounded ${sc.cgegisRule ? '<strong>quarterly</strong> (CGEGIS)' : '<strong>annually in March</strong> (MMF)'}.<br />
           • Leaving <em>Custom Subscription</em> blank auto-applies the historical slabs below:
         </div>
-        <div style="overflow-x:auto;">
-          <table class="log-tbl" style="font-size:10px; width:100%;">
+        <div class="pf-sched-wrap" style="max-height:190px;">
+          <table class="pf-sched-tbl">
             <thead><tr><th>Effective From</th><th>Monthly Sub</th><th>Saving Part</th><th>Risk Part</th></tr></thead>
             <tbody>${slabRowsHtml}</tbody>
           </table>
