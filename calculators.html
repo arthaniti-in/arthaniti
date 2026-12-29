@@ -1363,6 +1363,24 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    .upi-fallback-note {
+      font-size: 9px;
+      color: #64748B;
+      margin: 5px 0 0;
+      line-height: 1.3;
+    }
+    .upi-qr-img {
+      display: block;
+      width: 168px;
+      height: 168px;
+      object-fit: contain;
+      margin: 6px auto 4px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      padding: 8px;
+    }
   </style>
 </head>
 <body>
@@ -2162,7 +2180,7 @@
       <div class="support-box">
         <div class="support-msg" data-i18n-html="support.msg">Found this Content / Developer's Efforts Useful ? <span class="sup-turn">Your Turn !!!</span></div>
         <div class="support-btns">
-          <a class="sup-btn sup-wa" id="calcWaBtn" href="#" target="_blank" rel="noopener" data-i18n="support.wa">💬 Say Thanks on WhatsApp</a>
+          <button type="button" class="sup-btn sup-wa" id="calcWaBtn" data-i18n="support.wa">💬 Say Thanks on WhatsApp</button>
           <button type="button" class="sup-btn sup-toffee" onclick="openCalcOffer('toffee')" data-i18n="support.toffee">🍬 Offer a Toffee</button>
           <button type="button" class="sup-btn sup-tea" onclick="openCalcOffer('tea')" data-i18n="support.tea">☕ Offer a Cup of Tea</button>
           <button type="button" class="sup-btn sup-fb" onclick="openCalcFeedback()" data-i18n="support.feedback">💡 Feedback</button>
@@ -2175,11 +2193,14 @@
             <span class="upi-reveal-tag" id="calcOfferTag">🍬 Offer a Toffee — ₹2</span>
             <button type="button" class="upi-reveal-close" onclick="closeCalcOffer()" aria-label="Hide UPI">✕</button>
           </div>
-          <div class="upi-id-line">UPI ID: <strong id="calcUpiText">Loading...</strong></div>
+          <div class="upi-id-line">UPI ID: <strong id="calcUpiText">arthaniti@ybl</strong></div>
+          <img class="upi-qr-img" src="./upi-qr.png" alt="ArthaNiti UPI QR" onerror="this.style.display='none'" />
           <div class="upi-reveal-acts">
             <a class="sup-btn sup-toffee" id="calcUpiPayBtn" href="#">📲 Pay ₹2 (UPI)</a>
+            <a class="sup-btn sup-tea" id="calcUpiManualBtn" href="#" style="background:#0F766E;" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
             <button type="button" class="sup-btn sup-fb" id="calcUpiCopyBtn" onclick="copyCalcOfferUpi()" data-i18n="thx.copyUpi">📋 Copy UPI ID</button>
           </div>
+          <p class="upi-fallback-note" data-i18n="support.upiManualNote">GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.</p>
         </div>
       </div>
     </div>
@@ -2203,7 +2224,7 @@
           <button type="button" class="btn-yt" onclick="onCalcWaPromptYoutube()" data-i18n="thx.ytBtn">▶ Subscribe on YouTube</button>
           <p class="wap-yt-note" data-i18n="wap.ytNote">Opens YouTube's confirmation — never forced or auto-subscribed.</p>
         </div>
-        <a class="btn-primary btn-green" id="waPromptContinueBtn" href="#" target="_blank" rel="noopener" style="display:block; text-align:center; text-decoration:none; background:#047857; padding:9px 10px;" onclick="closeCalcWaPrompt()" data-i18n="wap.waBtn">💬 Continue to Say Thanks on WhatsApp →</a>
+        <button type="button" class="btn-primary btn-green" id="waPromptContinueBtn" style="display:block; width:100%; background:#047857; padding:9px 10px;" onclick="continueCalcWaPrompt()" data-i18n="wap.waBtn">💬 Continue to Say Thanks on WhatsApp →</button>
         <p class="wap-step-note" data-i18n="wap.skipNote">Completely voluntary — works even if you skip YouTube.</p>
       </div>
     </div>
@@ -2430,42 +2451,115 @@
   </script>
   <script src="./lang.js"></script>
   <script>
-    // Calculator Common Offer Box — Direct-Launch UPI + Voluntary 1-Tap YouTube Prompt (Zero Hardcoded UPI ID)
+    // Calculator Common Offer Box — Direct-Launch UPI + WhatsApp Business Controller (Zero Phone Shown On Screen)
     (function () {
-      const UPI_PAYEE_LABEL = 'ArthaNiti (Facilitator - Madhabananda Rout)';
+      // ===== QUICK EDIT SETTINGS (Change UPI / WhatsApp Business / QR ONLY here) =====
+      const ARTHA_CONFIG = {
+        upiId: 'arthaniti@ybl',
+        payeeName: 'ArthaNiti',
+        waNumber: '919910494603',     // 91 + 10-digit WhatsApp Business number (no + or spaces)
+        callNumber: '+919910494603',  // +91 + 10-digit mobile number
+        qrImage: './upi-qr.png',
+        forceConfig: true             // Overrides older cached values from data.json
+      };
+      const DEFAULT_CALC_WA_TEXT = 'Hi ArthaNiti, your Calculators were very helpful!';
+
       let activeCalcOffer = 'toffee';
+      let pendingCalcWaUrl = '';
       let cachedYoutubeUrl = '';
       let toastTimer = null;
+      let upiObs = null;
 
       function getText(key, fb) {
         return typeof window.getArthaText === 'function' ? window.getArthaText(key, fb) : fb;
       }
 
       function getCleanUpi() {
+        if (ARTHA_CONFIG.forceConfig && ARTHA_CONFIG.upiId && ARTHA_CONFIG.upiId.includes('@')) {
+          return ARTHA_CONFIG.upiId.trim();
+        }
         const el = document.getElementById('calcUpiText');
         const txt = el ? (el.textContent || '').trim() : '';
-        return txt.includes('@') ? txt : '';
+        return txt.includes('@') ? txt : (ARTHA_CONFIG.upiId || '').trim();
       }
 
-      function offerMeta(kind) {
-        const isTea = kind === 'tea';
-        const amt = isTea ? 5 : 2;
-        const item = isTea ? 'a Cup of Tea' : 'a Toffee';
-        const note = 'Paying Rs ' + amt + ' to ' + UPI_PAYEE_LABEL + ' for ' + item;
-        return { isTea, amt, note };
-      }
-
-      function buildUpiUrl(upi, amt, note) {
-        if (!upi) return '#';
-        return 'upi://pay?pa=' + encodeURIComponent(upi)
-          + '&pn=' + encodeURIComponent(UPI_PAYEE_LABEL)
-          + '&am=' + encodeURIComponent(String(amt))
-          + '&cu=INR&tn=' + encodeURIComponent(note);
+      function buildWaUrlFromText(msg) {
+        const cleanMsg = String(msg || '').trim();
+        const base = 'https://wa.me/' + ARTHA_CONFIG.waNumber;
+        return cleanMsg ? (base + '?text=' + encodeURIComponent(cleanMsg)) : base;
       }
 
       function isSafeWaHref(href) {
         if (!href) return false;
         return /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href) || /^whatsapp:\/\//i.test(href);
+      }
+
+      function openExternalWa(url) {
+        if (!url || !isSafeWaHref(url)) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+      }
+
+      function copyTextSafely(txt, onDone) {
+        if (!txt) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(onDone).catch(() => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = txt;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              document.body.removeChild(ta);
+              onDone();
+            } catch (e) {}
+          });
+          return;
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          onDone();
+        } catch (e) {}
+      }
+
+      function offerMeta(kind) {
+        const isTea = kind === 'tea';
+        const amt = isTea ? 5 : 2;
+        const note = isTea ? 'Tea for ArthaNiti' : 'Toffee for ArthaNiti';
+        return { isTea, amt, note };
+      }
+
+      function buildUpiUrl(upi, amt, note) {
+        if (!upi) return '#';
+        const amtStr = Number(amt).toFixed(2);
+        return 'upi://pay?pa=' + encodeURIComponent(upi)
+          + '&pn=' + encodeURIComponent(ARTHA_CONFIG.payeeName)
+          + '&am=' + encodeURIComponent(amtStr)
+          + '&cu=INR&tn=' + encodeURIComponent(note);
+      }
+
+      function buildUpiOpenOnlyUrl(upi) {
+        if (!upi) return '#';
+        return 'upi://pay?pa=' + encodeURIComponent(upi)
+          + '&pn=' + encodeURIComponent(ARTHA_CONFIG.payeeName)
+          + '&cu=INR';
       }
 
       function showCalcToast(msg) {
@@ -2477,16 +2571,40 @@
         toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2600);
       }
 
+      function syncCalcQrImages() {
+        document.querySelectorAll('img.upi-qr-img').forEach(img => {
+          if (img.getAttribute('src') !== ARTHA_CONFIG.qrImage) {
+            img.setAttribute('src', ARTHA_CONFIG.qrImage);
+            img.style.display = 'block';
+          }
+        });
+      }
+
       function refreshCalcOfferUi() {
+        const upiEl = document.getElementById('calcUpiText');
         const tag = document.getElementById('calcOfferTag');
         const payBtn = document.getElementById('calcUpiPayBtn');
+        const manBtn = document.getElementById('calcUpiManualBtn');
+        const upi = getCleanUpi();
+
+        if (upiObs) upiObs.disconnect();
+        try {
+          if (upiEl && upi && upiEl.textContent !== upi) upiEl.textContent = upi;
+        } finally {
+          if (upiObs && upiEl) {
+            upiObs.takeRecords();
+            upiObs.observe(upiEl, { childList: true, characterData: true, subtree: true });
+          }
+        }
+
+        syncCalcQrImages();
         if (!tag || !payBtn) return;
         const m = offerMeta(activeCalcOffer);
-        const upi = getCleanUpi();
         tag.textContent = m.isTea ? getText('support.teaAsk', '☕ Offer a Cup of Tea — ₹5') : getText('support.toffeeAsk', '🍬 Offer a Toffee — ₹2');
         payBtn.textContent = m.isTea ? getText('support.pay5', '📲 Pay ₹5 (UPI)') : getText('support.pay2', '📲 Pay ₹2 (UPI)');
         payBtn.className = m.isTea ? 'sup-btn sup-tea' : 'sup-btn sup-toffee';
         payBtn.href = buildUpiUrl(upi, m.amt, m.note);
+        if (manBtn) manBtn.href = buildUpiOpenOnlyUrl(upi);
       }
 
       window.openCalcOffer = function (kind) {
@@ -2526,21 +2644,12 @@
         const upi = getCleanUpi();
         if (!upi) return;
         const btn = document.getElementById('calcUpiCopyBtn');
-        const done = () => {
+        copyTextSafely(upi, () => {
           if (btn) {
             btn.textContent = getText('support.copied', '✅ UPI ID Copied!');
             setTimeout(() => { btn.textContent = getText('thx.copyUpi', '📋 Copy UPI ID'); }, 1800);
           }
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(upi).then(done).catch(() => {
-            if (typeof window.copyCalcUpi === 'function') window.copyCalcUpi();
-            done();
-          });
-        } else if (typeof window.copyCalcUpi === 'function') {
-          window.copyCalcUpi();
-          done();
-        }
+        });
       };
 
       window.openCalcFeedback = function () {
@@ -2553,13 +2662,18 @@
         window.location.href = './index.html#feedback';
       };
 
-      // Standalone Voluntary 1-Tap Prompt Modal (used when calculators.html isn't inside index.html iframe)
-      window.openCalcWaPrompt = function (waHref) {
+      // Standalone Voluntary 1-Tap Prompt Modal (number NEVER displayed before sending)
+      window.openCalcWaPrompt = function (msg) {
         const modal = document.getElementById('waThanksPromptModal');
-        const contBtn = document.getElementById('waPromptContinueBtn');
-        if (!modal || !contBtn) return;
-        contBtn.setAttribute('href', isSafeWaHref(waHref) ? waHref : '#');
+        if (!modal) return;
+        pendingCalcWaUrl = buildWaUrlFromText(msg || DEFAULT_CALC_WA_TEXT);
         modal.classList.add('open');
+      };
+
+      window.continueCalcWaPrompt = function () {
+        const url = pendingCalcWaUrl || buildWaUrlFromText(DEFAULT_CALC_WA_TEXT);
+        window.closeCalcWaPrompt();
+        openExternalWa(url);
       };
 
       window.closeCalcWaPrompt = function () {
@@ -2606,20 +2720,18 @@
         });
       };
 
-      // Intercept "Say Thanks on WhatsApp" button inside Calculators
+      // Intercept "Say Thanks on WhatsApp" button (no phone number in DOM or postMessage!)
       const calcWaBtn = document.getElementById('calcWaBtn');
       if (calcWaBtn) {
         calcWaBtn.addEventListener('click', function (e) {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-          const waHref = this.getAttribute('href') || '';
           e.preventDefault();
           if (window.self !== window.top && window.parent) {
             try {
-              window.parent.postMessage({ type: 'arthaniti-parent', action: 'openWaThanksPrompt', waHref }, window.location.origin);
+              window.parent.postMessage({ type: 'arthaniti-parent', action: 'openWaThanksPrompt', waText: DEFAULT_CALC_WA_TEXT }, window.location.origin);
               return;
             } catch (err) {}
           }
-          window.openCalcWaPrompt(waHref);
+          window.openCalcWaPrompt(DEFAULT_CALC_WA_TEXT);
         });
       }
 
@@ -2631,7 +2743,8 @@
 
       const upiEl = document.getElementById('calcUpiText');
       if (upiEl && typeof MutationObserver !== 'undefined') {
-        new MutationObserver(refreshCalcOfferUi).observe(upiEl, { childList: true, characterData: true, subtree: true });
+        upiObs = new MutationObserver(refreshCalcOfferUi);
+        upiObs.observe(upiEl, { childList: true, characterData: true, subtree: true });
       }
       refreshCalcOfferUi();
     })();

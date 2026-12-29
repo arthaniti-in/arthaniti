@@ -1,4 +1,5 @@
 /* ArthaNiti Modular Offline Language Switcher (English | हिन्दी | ଓଡ଼ିଆ)
+ * Version: v12 | 300 keys per language (en / hi / or) | Synced with index.html, calculators.html & sw.js v12
  * Edit or add any translation key below without touching index.html, calculators.html, or app.js.
  */
 (function () {
@@ -304,7 +305,9 @@
     "wap.ytSub": "Enjoying these free calculators & updates? Consider a voluntary subscribe on YouTube for future updates:",
     "wap.ytNote": "Opens YouTube's confirmation — never forced or auto-subscribed.",
     "wap.waBtn": "💬 Continue to Say Thanks on WhatsApp →",
-    "wap.skipNote": "Completely voluntary — works even if you skip YouTube."
+    "wap.skipNote": "Completely voluntary — works even if you skip YouTube.",
+    "support.upiManual": "🔓 Open UPI (Enter ₹)",
+    "support.upiManualNote": "GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR."
   },
   "hi": {
     "hdr.sub": "वेतन आयोग • नीति • परीक्षाएं • बाज़ार",
@@ -604,7 +607,9 @@
     "wap.ytSub": "ये निःशुल्क कैलकुलेटर व अपडेट पसंद आए? नए अपडेट हेतु YouTube पर स्वैच्छिक सब्सक्राइब करें:",
     "wap.ytNote": "यह YouTube का पुष्टि बॉक्स खोलता है — कोई जबरन सब्सक्रिप्शन नहीं।",
     "wap.waBtn": "💬 WhatsApp पर धन्यवाद भेजें →",
-    "wap.skipNote": "पूर्णतः स्वैच्छिक — YouTube स्किप करने पर भी WhatsApp खुलेगा।"
+    "wap.skipNote": "पूर्णतः स्वैच्छिक — YouTube स्किप करने पर भी WhatsApp खुलेगा।",
+    "support.upiManual": "🔓 UPI खोलें (₹ स्वयं भरें)",
+    "support.upiManualNote": "GPay / iMobile ने पूर्व-भरी राशि रोकी? UPI ID कॉपी करें, बिना ₹ खोलें, या QR स्कैन करें।"
   },
   "or": {
     "hdr.sub": "ବେତନ କମିଶନ • ନୀତି • ପରୀକ୍ଷା • ବଜାର",
@@ -904,7 +909,9 @@
     "wap.ytSub": "ଏହି ମାଗଣା କାଲକୁଲେଟର୍ ଓ ଅପଡେଟ୍ ଭଲ ଲାଗିଲା କି? ନୂଆ ଅପଡେଟ୍ ପାଇଁ YouTube ରେ ସ୍ୱେଚ୍ଛାକୃତ ସବସ୍କ୍ରାଇବ୍ କରନ୍ତୁ:",
     "wap.ytNote": "ଏହା YouTube ର ପୁଷ୍ଟି ବକ୍ସ ଖୋଲେ — ବାଧ୍ୟତାମୂଳକ ନୁହେଁ।",
     "wap.waBtn": "💬 WhatsApp ରେ ଧନ୍ୟବାଦ ଜଣାନ୍ତୁ →",
-    "wap.skipNote": "ସମ୍ପୂର୍ଣ୍ଣ ସ୍ୱେଚ୍ଛାକୃତ — YouTube ଛାଡ଼ିଦେଲେ ମଧ୍ୟ WhatsApp ଖୋଲିବ।"
+    "wap.skipNote": "ସମ୍ପୂର୍ଣ୍ଣ ସ୍ୱେଚ୍ଛାକୃତ — YouTube ଛାଡ଼ିଦେଲେ ମଧ୍ୟ WhatsApp ଖୋଲିବ।",
+    "support.upiManual": "🔓 UPI ଖୋଲନ୍ତୁ (₹ ନିଜେ ଦିଅନ୍ତୁ)",
+    "support.upiManualNote": "GPay / iMobile ପୂର୍ବ-ଭରା ରାଶି ଅଟକାଇଲା? UPI ID କପି କରନ୍ତୁ, ବିନା ₹ ଖୋଲନ୍ତୁ, ବା QR ସ୍କାନ୍ କରନ୍ତୁ।"
   }
 };
 

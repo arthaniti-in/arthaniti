@@ -5,7 +5,7 @@
  * - Strictly same-origin GET caching only; external links (Drive, Forms, YouTube, UPI) bypass SW.
  */
 
-const CACHE_NAME = 'arthaniti-cache-v10';
+const CACHE_NAME = 'arthaniti-cache-v12';
 
 const CORE_ASSETS = [
   './',
@@ -28,7 +28,8 @@ const CORE_ASSETS = [
   './icon.png',
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png'
+  './icon-512-maskable.png',
+  './upi-qr.png'
 ];
 
 // Install: Pre-cache all modular files cleanly (bypassing stale HTTP cache) & activate immediately
