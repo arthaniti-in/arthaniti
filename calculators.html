@@ -1961,6 +1961,23 @@
                   <input type="text" id="penEiNote" maxlength="48" placeholder="e.g. AGIF EI / Policy ref" oninput="onPenEiPmrChange()" />
                 </div>
               </div>
+              <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:7px; padding:7px 8px; margin-bottom:7px;">
+                <div style="font-size:10px; font-weight:800; color:#1E3A8A; margin-bottom:5px;">Appendix B — AGIF Extended Insurance (EI) Auto-Lookup (Ref: A/56271/10/AG/Ins, Jan 2026)</div>
+                <div class="two-col" style="margin-bottom:5px;">
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="eiCadre" style="font-size:9.5px;">Cadre</label>
+                    <select id="eiCadre" onchange="applyEiAppendixB()">
+                      <option value="jco_or" selected>JCOs / OR</option>
+                      <option value="off">Officers</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="eiRetDate" style="font-size:9.5px;">Retirement / Discharge Date</label>
+                    <input type="date" id="eiRetDate" onchange="applyEiAppendixB()" />
+                  </div>
+                </div>
+                <div id="eiAppendixInfo" style="font-size:9.8px; color:#0F1E33; line-height:1.35;">Select Retirement Date (or sync from DOR above) to fill EI premium, refundability, validity &amp; NOK cover.</div>
+              </div>
 
               <div style="border-top:1px dashed #CBD5E1; padding-top:7px; margin-top:4px;">
                 <div class="pen-other-title" style="margin-bottom:5px;" data-i18n="pen.pmr.title">🚪 Premature Retirement (PMR) — Pension &amp; Emoluments Implications</div>
@@ -4644,6 +4661,90 @@
       setTimeout(() => {
         if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
       }, 260);
+    })();
+  </script>
+
+  <script>
+    // AGIF Appendix B — Extended Insurance (EI) Scheme Table Lookup (Ref: A/56271/10/AG/Ins, Jan 2026)
+    (function () {
+      const EI_SLABS = [
+        { from: '1981-01-01', to: '1989-03-31', offPrem: 1640, offStatus: 'one time non refundable', offNok: 65000,
+          jcoFrom: '1981-04-01', jcoPrem: 580, jcoStatus: 'one time non refundable', jcoNok: 30000,
+          valOff: '10–15 yrs from retirement or 65/70 yrs age (earlier)', valJco: '15 yrs from retirement or 70 yrs age (earlier)' },
+        { from: '1989-04-01', to: '1994-03-31', offPrem: 1640, offStatus: 'one time non refundable', offNok: 100000,
+          jcoPrem: 580, jcoStatus: 'one time non refundable', jcoNok: 50000, val: 'Same as above (-do-)' },
+        { from: '1994-04-01', to: '1999-07-01', offPrem: 6900, offStatus: 'one time non refundable', offNok: 200000,
+          jcoPrem: 3500, jcoStatus: 'one time non refundable', jcoNok: 100000, val: '20 yrs / 70 yrs age (earlier)' },
+        { from: '1999-07-02', to: '2004-12-30', offPrem: 15300, offStatus: 'one time non refundable', offNok: 300000,
+          jcoPrem: 6800, jcoStatus: 'one time non refundable', jcoNok: 150000, val: '20 yrs / 72 yrs age (earlier)' },
+        { from: '2004-12-31', to: '2009-06-29', offPrem: 31300, offStatus: 'one time non refundable', offNok: 400000,
+          jcoPrem: 15500, jcoStatus: 'one time non refundable', jcoNok: 200000, val: '26 yrs / 75 yrs age (25 yrs 2005–07 upgraded to 26)' },
+        { from: '2009-06-30', to: '2010-07-30', offPrem: 42660, offStatus: 'one time non refundable', offNok: 600000,
+          jcoPrem: 22200, jcoStatus: 'one time non refundable', jcoNok: 300000, val: '26 yrs / 75 yrs age (earlier)' },
+        { from: '2010-07-31', to: '2013-12-30', offPrem: 51900, offStatus: 'one time refundable', offNok: 600000,
+          jcoPrem: 25900, jcoStatus: 'one time refundable', jcoNok: 300000, val: '-do- (26 yrs / 75 yrs)' },
+        { from: '2013-12-31', to: '2014-12-31', offPrem: 82300, offStatus: 'one time refundable', offNok: 1000000,
+          jcoPrem: 41590, jcoStatus: 'one time refundable', jcoNok: 500000, val: '-do-' },
+        { from: '2015-01-01', to: '2017-03-31', offPrem: 122250, offStatus: 'one time refundable', offNok: 1000000,
+          jcoPrem: 63500, jcoStatus: 'one time refundable', jcoNok: 500000, val: '30 yrs from retirement or 80 yrs age (earlier)' },
+        { from: '2017-04-01', to: '2021-12-31', offPrem: 109220, offStatus: 'one time non refundable', offNok: 1000000,
+          jcoPrem: 55291, offStatus: 'one time non refundable', jcoNok: 500000, val: '-do- (30 yrs / 80 yrs)' },
+        { from: '2022-01-01', to: '2022-05-30', offPrem: 90000, offStatus: 'one time non refundable', offNok: 1000000,
+          jcoPrem: 40000, offStatus: 'one time non refundable', jcoNok: 500000, val: 'Offr: 26 yrs / 80 yrs • JCO/OR: 30 yrs / 75 yrs' },
+        { from: '2022-05-31', to: '2025-03-31', offPrem: 160000, offStatus: 'one time refundable', offNok: 1500000,
+          jcoPrem: 68000, offStatus: 'one time refundable', jcoNok: 750000, val: '-do-' },
+        { from: '2025-04-01', to: '2099-12-31', offPrem: 275000, offStatus: 'one time refundable', offNok: 3000000,
+          jcoPrem: 120000, offStatus: 'one time refundable', jcoNok: 1500000, val: '-do- (w.e.f. 01 Apr 2025 onwards)' }
+      ];
+
+      function fmtINR(n) { return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN'); }
+
+      window.applyEiAppendixB = function () {
+        const cadreEl = document.getElementById('eiCadre');
+        const dateEl = document.getElementById('eiRetDate');
+        const infoEl = document.getElementById('eiAppendixInfo');
+        const amtEl = document.getElementById('penEiAmt');
+        const noteEl = document.getElementById('penEiNote');
+        if (!cadreEl || !dateEl || !infoEl) return;
+
+        const dor = dateEl.value || document.getElementById('penDor')?.value || '';
+        if (!dor) return;
+        if (!dateEl.value) dateEl.value = dor;
+
+        const isOff = cadreEl.value === 'off';
+        const slab = EI_SLABS.find(s => dor >= s.from && dor <= s.to) || EI_SLABS[EI_SLABS.length - 1];
+        const prem = isOff ? slab.offPrem : slab.jcoPrem;
+        const status = isOff ? slab.offStatus : slab.jcoStatus;
+        const nok = isOff ? slab.offNok : slab.jcoNok;
+        const valText = slab.val || (isOff ? slab.valOff : slab.valJco);
+
+        if (amtEl) amtEl.value = String(prem);
+        if (noteEl) noteEl.value = `EI (${isOff ? 'Offr' : 'JCO/OR'}, ${status})`;
+
+        infoEl.innerHTML =
+          `<strong>Slab:</strong> ${slab.from} to ${slab.to === '2099-12-31' ? 'onwards' : slab.to}<br />` +
+          `<strong>Premium:</strong> ${fmtINR(prem)} (${status}) • <strong>NOK Cover:</strong> ${fmtINR(nok)}<br />` +
+          `<strong>Validity:</strong> ${valText}`;
+
+        if (typeof window.onPenEiPmrChange === 'function') window.onPenEiPmrChange();
+      };
+
+      const penCat = document.getElementById('penCat');
+      const penDor = document.getElementById('penDor');
+      const eiCadre = document.getElementById('eiCadre');
+      if (penCat && eiCadre) {
+        penCat.addEventListener('change', () => {
+          eiCadre.value = (penCat.value === 'army_jco') ? 'jco_or' : 'off';
+          window.applyEiAppendixB();
+        });
+      }
+      if (penDor) {
+        penDor.addEventListener('change', () => {
+          const eiRet = document.getElementById('eiRetDate');
+          if (eiRet && penDor.value) { eiRet.value = penDor.value; window.applyEiAppendixB(); }
+        });
+      }
+      setTimeout(window.applyEiAppendixB, 300);
     })();
   </script>
 </body>
