@@ -1422,6 +1422,92 @@
     .fit-verdict.ok { background: #ECFDF5; border-color: #10B981; color: #065F46; }
     .fit-verdict.warn { background: #FFFBEB; border-color: #F59E0B; color: #92400E; }
     .fit-verdict.crit { background: #FEF2F2; border-color: #DC2626; color: #991B1B; }
+
+    .fit-abw-ibw-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: end;
+    }
+    .fit-ibw-btn-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .fit-ibw-readonly {
+      flex: 1;
+      background: #EFF6FF;
+      border: 1.5px solid #3B82F6;
+      color: #1E3A8A;
+      border-radius: 7px;
+      padding: 8px 9px;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+      min-height: 36px;
+      box-sizing: border-box;
+    }
+    .fit-metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .fit-metric-card {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 6px 5px;
+      text-align: center;
+    }
+    .fit-metric-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+    }
+    .fit-metric-val {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0F1E33;
+      line-height: 1.2;
+    }
+    .fit-metric-sub {
+      font-size: 9px;
+      color: #64748B;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .fit-tables-panel {
+      display: none;
+    }
+    .fit-tables-panel.open {
+      display: block;
+    }
+    .fit-caution-blink {
+      color: #DC2626 !important;
+      background: #FEF2F2 !important;
+      border-color: #DC2626 !important;
+      border-left-color: #DC2626 !important;
+    }
+    .fit-caution-blink .fit-blink-head {
+      animation: fitRedBlink 1.1s ease-in-out infinite;
+      font-weight: 900;
+    }
+    @keyframes fitRedBlink {
+      0%, 100% { opacity: 1; color: #DC2626; }
+      50% { opacity: 0.22; color: #991B1B; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fit-caution-blink .fit-blink-head { animation: none; }
+    }
+    @media (max-width: 420px) {
+      .fit-metrics-3 { grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+      .fit-metric-val { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
@@ -2328,15 +2414,18 @@
           <div class="calc-head" style="margin-bottom:0;" data-i18n="fit.head">⚖️ Know Your Weight &lt;Stay Fit&gt;</div>
           <span class="yt-prompt-pill" style="background:#ECFDF5; color:#065F46; border-color:#10B981;">AO 9/2011/DGMS • IBW + BMI</span>
         </div>
-        <div class="da-layout">
+
+        <div class="da-layout" style="align-items:start;">
+          <!-- LEFT COLUMN: Inputs, ABW/IBW row, Variance/Acceptable/BMI row, Caution & Investigations -->
           <div>
             <div class="field">
               <label for="fitSex" data-i18n="fit.lblSex">Sex / Chart Reference</label>
               <select id="fitSex" onchange="calcStayFit()">
-                <option value="male" selected>Male (App C to Para 12, AO 9/2011/DGMS)</option>
-                <option value="female">Female (App D to Para 12, AO 9/2011/DGMS)</option>
+                <option value="male" selected>Male (Appendix C to Para 12, AO 9/2011/DGMS)</option>
+                <option value="female">Female (Appendix D to Para 12, AO 9/2011/DGMS)</option>
               </select>
             </div>
+
             <div class="two-col">
               <div class="field">
                 <label for="fitHeight" data-i18n="fit.lblHeight">Height (cm)</label>
@@ -2347,61 +2436,100 @@
                 <input type="number" id="fitAge" value="25" min="15" max="70" step="1" oninput="calcStayFit()" />
               </div>
             </div>
-            <div class="field">
-              <label for="fitWeight" data-i18n="fit.lblWeight">Current Weight (kg)</label>
-              <input type="number" id="fitWeight" value="66.5" min="25" max="180" step="0.5" oninput="calcStayFit()" />
-            </div>
-            <button class="btn-primary" onclick="calcStayFit()" data-i18n="fit.btnCalc">Check Weight &amp; BMI</button>
-          </div>
-          <div>
-            <div class="fit-verdict" id="fitRes"></div>
-            <div class="policy-box" id="fitCautionBox"></div>
-          </div>
-        </div>
 
-        <div style="margin-top:12px;">
-          <div style="font-size:11.5px; font-weight:800; color:#162A45; margin-bottom:6px;">Side-by-Side IBW Reference Tables (Odd Heights = Average of Adjacent Rows)</div>
-          <div class="da-layout">
-            <div>
-              <div style="font-size:10.5px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">Appendix C (Male) to Para 12 of AO 9/2011/DGMS (kg)</div>
-              <div class="pf-sched-wrap" style="max-height:220px;">
-                <table class="pf-sched-tbl" id="tblMaleIbw" style="min-width:460px;"></table>
+            <!-- Same Row: ABW (Actual Body Weight) & IBW (Ideal Body Weight) + Table Toggle Button -->
+            <div class="fit-abw-ibw-row">
+              <div class="field" style="margin-bottom:0;">
+                <label for="fitWeight">ABW (Actual Body Weight, kg)</label>
+                <input type="number" id="fitWeight" value="66.5" min="25" max="180" step="0.5" oninput="calcStayFit()" />
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label>IBW (Ideal Body Weight)</label>
+                <div class="fit-ibw-btn-wrap">
+                  <div class="fit-ibw-readonly" id="fitIbwVal">60 kg</div>
+                  <button type="button" class="btn-pick-matrix" id="fitTblToggleBtn" onclick="toggleFitTables()" style="padding:0 8px; height:36px;" aria-expanded="false">📊 Table</button>
+                </div>
               </div>
             </div>
-            <div>
-              <div style="font-size:10.5px; font-weight:800; color:#9F1239; margin-bottom:4px;">Appendix D (Female) to Para 12 of AO 9/2011/DGMS (kg)</div>
-              <div class="pf-sched-wrap" style="max-height:220px;">
-                <table class="pf-sched-tbl" id="tblFemaleIbw" style="min-width:420px;"></table>
+            <div class="small-muted" id="fitIbwNote" style="margin-bottom:8px; font-weight:700; color:#1E3A8A;"></div>
+
+            <!-- Same Row: Variance, Acceptable Band & BMI -->
+            <div class="fit-metrics-3">
+              <div class="fit-metric-card" id="fitCardVar">
+                <div class="fit-metric-lbl">Variance</div>
+                <div class="fit-metric-val" id="fitVarVal">0.0%</div>
+                <div class="fit-metric-sub" id="fitVarSub">vs IBW</div>
+              </div>
+              <div class="fit-metric-card">
+                <div class="fit-metric-lbl">Acceptable Band</div>
+                <div class="fit-metric-val" id="fitBandVal">--</div>
+                <div class="fit-metric-sub">±10% IBW</div>
+              </div>
+              <div class="fit-metric-card" id="fitCardBmi">
+                <div class="fit-metric-lbl">BMI</div>
+                <div class="fit-metric-val" id="fitBmiVal">--</div>
+                <div class="fit-metric-sub" id="fitBmiSub">kg/m²</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" onclick="calcStayFit()" style="margin-bottom:8px;" data-i18n="fit.btnCalc">Check Weight &amp; BMI</button>
+
+            <div class="policy-box" id="fitCautionBox" style="margin-top:0;"></div>
+
+            <!-- Collapsible Descriptions from Source Sheet (Excluding ECG which has no description) -->
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+              <details class="pol-item pol-navy">
+                <summary>(i) Body Mass Index (BMI)</summary>
+                <div class="pol-body">
+                  <strong>Formula:</strong> BMI = Weight in Kg ÷ (Height in Meter)<sup>2</sup><br />
+                  <strong>Normal range:</strong> 20 – 25<br />
+                  A person is definitely obese if BMI is more than 27.
+                </div>
+              </details>
+              <details class="pol-item">
+                <summary>(ii) Waist and Hip Ratio</summary>
+                <div class="pol-body">
+                  <strong>Method of measurement of waist:</strong> Take a point mid-way between 12th rib and upper border of iliac crest on both sides and measure with a tape.<br />
+                  <strong>Method of measurement of hip:</strong> Take upper point of greater trochanter of Femur on both sides and measure with a tape.<br />
+                  <strong>Normal range:</strong> 0.6 to 0.9. A person has definite central obesity if it is more than 0.9.
+                </div>
+              </details>
+              <details class="pol-item pol-navy">
+                <summary>(iii) Skin Fold Thickness (with Caliper)</summary>
+                <div class="pol-body">
+                  • <strong>(aa) Triceps skin fold:</strong> Normal range 12 – 15 mm.<br />
+                  • <strong>(ab) Sub scapular skin fold:</strong> Normal range 18 – 20 mm.
+                </div>
+              </details>
+              <details class="pol-item">
+                <summary>(iv) Estimation of Percentage of Body Fat</summary>
+                <div class="pol-body">Estimation of percentage of body fat (if available).</div>
+              </details>
+              <details class="pol-item pol-navy">
+                <summary>(v) Biochemical Parameters</summary>
+                <div class="pol-body">Biochemical parameters like blood sugar fasting and postprandial and lipid profile. Other investigations like thyroid profile may be carried out if necessary.</div>
+              </details>
+              <div style="font-size:10px; color:#334155; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:6px 8px; line-height:1.38;">
+                <strong>(b) Muscle Mass / Thick Bones Check:</strong> If overweight is due to increased muscle mass/thick bones — i.e., waist–hip ratio 0.9 or less, BMI less than 25, triceps skin fold 15 mm or less, sub scapular skin fold 20 mm or less, and no metabolic/ECG abnormality — the officer will be considered fit in P1 irrespective of percentage of overweight.
               </div>
             </div>
           </div>
-        </div>
 
-        <div style="margin-top:12px; display:flex; flex-direction:column; gap:6px;">
-          <details class="pol-item pol-navy">
-            <summary>BMI Formula &amp; Reference Range</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
-          <details class="pol-item">
-            <summary>Waist–Hip Ratio</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
-          <details class="pol-item pol-navy">
-            <summary>Skin Fold Thickness (Calipers)</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
-          <details class="pol-item">
-            <summary>Percentage of Body Fat</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
-          <details class="pol-item pol-navy">
-            <summary>Biochemical Parameters</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
-          <details class="pol-item">
-            <summary>ECG</summary>
-            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
-          </details>
+          <!-- RIGHT COLUMN (Shown alongside IBW when user clicks Table button) -->
+          <div class="fit-tables-panel" id="fitTablesPanel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="font-size:11.5px; color:#162A45;">Appendix C &amp; D Reference Tables (kg)</strong>
+              <button type="button" class="upi-reveal-close" onclick="toggleFitTables()">✕ Hide</button>
+            </div>
+            <div style="font-size:10px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">Appendix C (Male) to Para 12 of AO 9/2011/DGMS</div>
+            <div class="pf-sched-wrap" style="max-height:240px; margin-bottom:10px;">
+              <table class="pf-sched-tbl" id="tblMaleIbw" style="min-width:440px;"></table>
+            </div>
+            <div style="font-size:10px; font-weight:800; color:#9F1239; margin-bottom:4px;">Appendix D (Female) to Para 12 of AO 9/2011/DGMS</div>
+            <div class="pf-sched-wrap" style="max-height:220px;">
+              <table class="pf-sched-tbl" id="tblFemaleIbw" style="min-width:400px;"></table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -4742,58 +4870,74 @@
         if (fTbl) fTbl.innerHTML = buildHtml(FEMALE_IBW, FEMALE_COLS, activeSex === 'female');
       }
 
+      window.toggleFitTables = function () {
+        const panel = document.getElementById('fitTablesPanel');
+        const btn = document.getElementById('fitTblToggleBtn');
+        if (!panel || !btn) return;
+        const open = panel.classList.toggle('open');
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.textContent = open ? '🙈 Hide' : '📊 Table';
+      };
+
       window.calcStayFit = function () {
         const sex = document.getElementById('fitSex')?.value || 'male';
         const h = Math.max(120, Number(document.getElementById('fitHeight')?.value) || 170);
         const age = Math.max(15, Number(document.getElementById('fitAge')?.value) || 25);
         const wt = Math.max(25, Number(document.getElementById('fitWeight')?.value) || 66.5);
-        const res = document.getElementById('fitRes');
-        const cBox = document.getElementById('fitCautionBox');
-        if (!res) return;
 
         const isFemale = sex === 'female';
         const lookup = lookupIbw(isFemale ? FEMALE_IBW : MALE_IBW, isFemale ? FEMALE_COLS : MALE_COLS, h, age);
         const ibw = lookup.ibw;
         const pctDiff = ((wt - ibw) / ibw) * 100;
         const bmi = wt / Math.pow(h / 100, 2);
-        const bmiCat = bmi < 18.5 ? 'Underweight' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Overweight' : 'Obese'));
+        const bmiCat = bmi < 18.5 ? 'Underweight' : (bmi <= 25 ? 'Normal (20–25)' : (bmi > 27 ? 'Obese (>27)' : 'Overweight'));
+        const isObese = (pctDiff > 20) || (bmi > 27);
 
-        let diffBadge = '';
-        let cls = 'ok';
-        if (pctDiff > 10) {
-          diffBadge = `<span style="color:#DC2626; font-weight:900;">+${pctDiff.toFixed(1)}% Overweight</span>`;
-          cls = pctDiff > 20 ? 'crit' : 'warn';
-        } else if (pctDiff < -10) {
-          diffBadge = `<span style="color:#D97706; font-weight:900;">${pctDiff.toFixed(1)}% Underweight</span>`;
-          cls = 'warn';
-        } else if (pctDiff > 0) {
-          diffBadge = `<span style="color:#DC2626; font-weight:800;">+${pctDiff.toFixed(1)}% vs IBW</span> (within ±10%)`;
-        } else if (pctDiff < 0) {
-          diffBadge = `<span style="color:#D97706; font-weight:800;">${pctDiff.toFixed(1)}% vs IBW</span> (within ±10%)`;
-        } else {
-          diffBadge = `<span style="color:#065F46; font-weight:800;">0.0% vs IBW</span>`;
+        const ibwValEl = document.getElementById('fitIbwVal');
+        const ibwNoteEl = document.getElementById('fitIbwNote');
+        const varValEl = document.getElementById('fitVarVal');
+        const varSubEl = document.getElementById('fitVarSub');
+        const bandValEl = document.getElementById('fitBandVal');
+        const bmiValEl = document.getElementById('fitBmiVal');
+        const bmiSubEl = document.getElementById('fitBmiSub');
+        const cBox = document.getElementById('fitCautionBox');
+
+        if (ibwValEl) ibwValEl.textContent = `${ibw} kg`;
+        if (ibwNoteEl) ibwNoteEl.textContent = lookup.note;
+        if (bandValEl) bandValEl.textContent = `${(ibw * 0.9).toFixed(1)}–${(ibw * 1.1).toFixed(1)}`;
+        if (bmiValEl) bmiValEl.textContent = bmi.toFixed(1);
+        if (bmiSubEl) bmiSubEl.textContent = bmiCat;
+
+        if (varValEl && varSubEl) {
+          if (pctDiff > 0) {
+            varValEl.innerHTML = `<span style="color:#DC2626;">+${pctDiff.toFixed(1)}%</span>`;
+            varSubEl.textContent = pctDiff > 10 ? 'Overweight' : 'Within +10%';
+          } else if (pctDiff < 0) {
+            varValEl.innerHTML = `<span style="color:#D97706;">${pctDiff.toFixed(1)}%</span>`;
+            varSubEl.textContent = pctDiff < -10 ? 'Underweight' : 'Within −10%';
+          } else {
+            varValEl.innerHTML = `<span style="color:#065F46;">0.0%</span>`;
+            varSubEl.textContent = 'Exact IBW';
+          }
         }
-
-        res.className = 'fit-verdict ' + cls;
-        res.innerHTML =
-          `IBW: <strong>${ibw} kg</strong> (${esc(lookup.note)})<br />` +
-          `Variance: ${diffBadge} • Acceptable Band: <strong>${(ibw * 0.9).toFixed(1)}–${(ibw * 1.1).toFixed(1)} kg</strong><br />` +
-          `BMI: <strong>${bmi.toFixed(1)} kg/m²</strong> (${bmiCat})`;
 
         if (cBox) {
           if (pctDiff > 10) {
+            cBox.className = isObese ? 'policy-box fit-caution-blink' : 'policy-box';
             const invNote = pctDiff > 20
-              ? '<br /><strong style="color:#991B1B;">Overweight &gt;20% of IBW:</strong> Investigations to carry out (BMI, Waist–Hip Ratio, Skin Fold Thickness, Body Fat %, Biochemical/Lipid/Thyroid profile, ECG).'
+              ? '<br /><strong>Overweight &gt;20% of IBW:</strong> Investigations to carry out (BMI, Waist–Hip Ratio, Skin Fold Thickness, Body Fat %, Biochemical/Lipid/Thyroid profile, ECG).'
               : '';
             cBox.innerHTML =
-              `<strong>Caution (Disposal) — Ref: Para 63 of AO 9/2011/DGMS:</strong><br />` +
+              `<div class="fit-blink-head">⚠️ Caution (Disposal) — Ref: Para 63 of AO 9/2011/DGMS:</div>` +
               `• <strong>&lt; 12 weeks:</strong> Warning to lose weight within 12 weeks.<br />` +
               `• <strong>12 weeks – 6 months:</strong> Low Medical Class P2 (T-24).<br />` +
               `• <strong>6 months – 3 years:</strong> Low Medical Class P2.<br />` +
               `• <strong>P2 for 3 years:</strong> Low Medical Class P3.${invNote}`;
           } else {
+            cBox.className = 'policy-box';
             cBox.innerHTML =
-              `<strong>Ref: Para 12 &amp; 63 of AO 9/2011/DGMS</strong> — ±10% variation around IBW is acceptable. If overweight exceeds <strong>10%</strong>, Para 63 disposal &amp; <strong>&gt;20%</strong> investigation guidance will appear here.`;
+              `<strong>Ref: Para 12 &amp; 63 of AO 9/2011/DGMS</strong> — ±10% variation around IBW is acceptable. If overweight exceeds <strong>10%</strong>, Para 63 disposal guidance appears here.`;
           }
         }
 
