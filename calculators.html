@@ -1630,8 +1630,8 @@
             <div class="field">
               <label for="dLevel" data-i18n="da.lblLevel">Pay Matrix Level (Auto-sets TPTA Slab)</label>
               <select id="dLevel" onchange="calcDA()">
-                <option value="14_car">Level 14–18 (Army: Maj Gen to COAS) — ₹15,750 in lieu of Staff Car</option>
-                <option value="14_norm">Level 14–18 (Army: Maj Gen to COAS) — Normal TPTA Rate</option>
+                <option value="14_car">Level 14–18 (Maj Gen to COAS) — ₹15,750 (Opt-Out / All Cities)</option>
+                <option value="14_norm">Level 14–18 (Maj Gen to COAS) — City TPTA Slab (Staff Car Availing)</option>
                 <option value="9_13a" selected>Level 9–13A (Army: Lt, Capt 10B, Maj, Lt Col 12A, Col, Brig 13A)</option>
                 <option value="3_8">Level 3–8 (Army: Sep, Nk, Hav, Nb Sub, Sub, Sub Maj)</option>
                 <option value="1_2">Level 1 &amp; 2 (Civilian — Auto-checks ₹24,200 Basic rule)</option>
@@ -2627,6 +2627,69 @@
   <script src="./commutation-factors.js"></script>
   <script src="./pay-matrix.js"></script>
   <script src="./calc-da.js"></script>
+  <script>
+    // ArthaNiti Level 14+ TPTA Override (Ref: DoE OM 07 Jul 2017 / MoD 15 Sep 2017)
+    // Ensures Level 14–18 Opt-Out (14_car) uses ₹15,750 base TPTA across ALL cities (irrespective of city class).
+    (function () {
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+      function getDaPct() {
+        const raw = Number(document.getElementById('dRate')?.value);
+        return Number.isFinite(raw) && raw >= 0 ? raw : 63;
+      }
+      function applyLevel14OptOutOverride() {
+        const lvl = document.getElementById('dLevel')?.value || '';
+        const resEl = document.getElementById('daRes');
+        if (lvl !== '14_car' || !resEl) return;
+
+        const baseTpta = 15750;
+        const daPct = getDaPct();
+        const daOnTpta = Math.round(baseTpta * (daPct / 100));
+        const totalTpta = baseTpta + daOnTpta;
+
+        // Update any visible ₹7,200 / ₹4,536 / ₹11,736 TPTA lines in #daRes if calc-da.js used standard slab
+        const text = resEl.innerHTML;
+        if (!text.includes('15,750')) {
+          resEl.innerHTML = text
+            .replace(/₹\s*7,200/g, fmtINR(baseTpta))
+            .replace(/₹\s*4,536/g, fmtINR(daOnTpta))
+            .replace(/₹\s*11,736/g, fmtINR(totalTpta));
+        }
+
+        // Append a crisp Level 14+ Opt-Out verification banner inside #daRes if not already present
+        if (!resEl.querySelector('[data-l14-optout]')) {
+          const note = document.createElement('div');
+          note.setAttribute('data-l14-optout', '1');
+          note.style.cssText = 'margin-top:8px;padding:7px 9px;border-radius:7px;background:#ECFDF5;border:1px solid #10B981;color:#065F46;font-size:10.5px;line-height:1.38;';
+          note.innerHTML =
+            `<strong>Level 14+ Opt-Out (All Cities):</strong> Base TPTA <strong>${fmtINR(baseTpta)}</strong> + DA @ ${daPct}% (<strong>${fmtINR(daOnTpta)}</strong>) = <strong>${fmtINR(totalTpta)}</strong> (exact: ${(baseTpta * (1 + daPct / 100)).toFixed(2)}).`;
+          resEl.appendChild(note);
+        }
+      }
+
+      if (typeof window.calcDA === 'function') {
+        const origDa = window.calcDA;
+        window.calcDA = function () {
+          const out = origDa.apply(this, arguments);
+          applyLevel14OptOutOverride();
+          return out;
+        };
+      }
+      const daResEl = document.getElementById('daRes');
+      if (daResEl && typeof MutationObserver !== 'undefined') {
+        const obs = new MutationObserver(() => {
+          obs.disconnect();
+          try { applyLevel14OptOutOverride(); } finally {
+            obs.takeRecords();
+            obs.observe(daResEl, { childList: true, subtree: true });
+          }
+        });
+        obs.observe(daResEl, { childList: true, subtree: true });
+      }
+      setTimeout(applyLevel14OptOutOverride, 180);
+    })();
+  </script>
   <script src="./calc-fixation.js"></script>
   <script>
     // Sync Direct Basic Pay Input <-> Feeder Level Slab Dropdown (#fCell)
