@@ -1,5 +1,5 @@
 /* ArthaNiti Modular Offline Language Switcher (English | हिन्दी | ଓଡ଼ିଆ)
- * Version: v12 | 300 keys per language (en / hi / or) | Synced with index.html, calculators.html & sw.js v12
+ * Version: v13 | 323 keys per language (en / hi / or) | EI, PMR, Agniveer, 8th CPC & Stay Fit
  * Edit or add any translation key below without touching index.html, calculators.html, or app.js.
  */
 (function () {
@@ -7,6 +7,8 @@
   const VALID_LANGS = ['en', 'hi', 'or'];
 
   const DICT = {
+  "en": {
+   {
   "en": {
     "hdr.sub": "Pay Commission • Policy • Exams • Markets",
     "hdr.install": "📲 Install App",
@@ -307,7 +309,45 @@
     "wap.waBtn": "💬 Continue to Say Thanks on WhatsApp →",
     "wap.skipNote": "Completely voluntary — works even if you skip YouTube.",
     "support.upiManual": "🔓 Open UPI (Enter ₹)",
-    "support.upiManualNote": "GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR."
+    "support.upiManualNote": "GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.",
+    "calc.tabAgn": "🎖️ Agniveer",
+    "calc.tab8cpc": "🆕 What's New (8th CPC)",
+    "calc.tabFit": "⚖️ Stay Fit",
+    "cpc.calcAgn": "🎖️ Agniveer Pay & Seva Nidhi",
+    "cpc.calc8cpc": "🆕 What's New (8th CPC)",
+    "cpc.calcFit": "⚖️ Stay Fit <Know Your Weight>",
+    "support.qrFirstHint": "Direct UPI links are blocked on many apps for personal IDs. Scan the QR (or save it) or copy arthaniti@ybl.",
+    "support.saveQr": "⬇ Save QR",
+    "support.tryDirectUpi": "📲 Try Direct UPI (₹)",
+    "pen.ei.title": "🛡️ Extended Insurance (EI) Deduction at Retirement",
+    "pen.ei.chk": "Deduct Extended Insurance (EI) Lump-Sum from Total Retirement Benefits",
+    "pen.ei.lblAmt": "EI Deduction Amount (₹)",
+    "pen.ei.lblNote": "Remark / Policy Note (Optional)",
+    "pen.ei.btnReset": "↻ Reset ₹0",
+    "pen.pmr.title": "🚪 Premature Retirement (PMR) — Pension & Emoluments Implications",
+    "pen.pmr.chk": "Mark as Premature Retirement (PMR / Voluntary)",
+    "pen.pmr.lblType": "PMR Type / Qualifying Service Check",
+    "pen.pmr.type20": "Standard PMR (≥ 20 yrs qualifying service — full proportionate pension)",
+    "pen.pmr.typeShort": "Below 20 yrs (verify eligibility / forfeiture risk)",
+    "pen.pmr.lblComm": "Commutation After PMR",
+    "pen.pmr.commNormal": "Eligible (subject to age factor & service rules)",
+    "pen.pmr.commHold": "Flag for PCDA / PAO review (provisional hold)",
+    "agn.head": "🎖️ Agniveer Pay Structure & Seva Nidhi (After 4-Yr Engagement)",
+    "agn.tag": "4-Yr Engagement • No Pension",
+    "agn.introHtml": "Agnipath Scheme summary across Army, Navy &amp; Air Force: <strong>70% monthly in-hand</strong>, <strong>30% corpus match</strong>, and tax-free <strong>Seva Nidhi</strong> lump sum after 4 years (no pension or gratuity).",
+    "agn.lblService": "Service Wing",
+    "agn.lblRetain": "Post-4-Yr Path Preview",
+    "agn.lblNote": "Policy / Allowance Note",
+    "cpc8.head": "🆕 What's New — 8th CPC Proposals & Actions",
+    "cpc8.tag": "Status Update",
+    "cpc8.introHtml": "Latest official status on the <strong>8th Central Pay Commission (CPC)</strong>: Terms of Reference approved (Oct/Nov 2025) and Finance Ministry Lok Sabha clarification (28 Dec 2026) confirming pensions are within mandate — final recommendations pending.",
+    "fit.head": "⚖️ Overweight / Underweight? Stay Fit <Know Your Weight>",
+    "fit.tag": "Defence Ref + BMI",
+    "fit.lblSex": "Sex / Chart Reference",
+    "fit.lblHeight": "Height (cm)",
+    "fit.lblAge": "Age (Years)",
+    "fit.lblWeight": "Current Weight (kg)",
+    "fit.btnCalc": "Check Weight & BMI"
   },
   "hi": {
     "hdr.sub": "वेतन आयोग • नीति • परीक्षाएं • बाज़ार",
@@ -609,7 +649,45 @@
     "wap.waBtn": "💬 WhatsApp पर धन्यवाद भेजें →",
     "wap.skipNote": "पूर्णतः स्वैच्छिक — YouTube स्किप करने पर भी WhatsApp खुलेगा।",
     "support.upiManual": "🔓 UPI खोलें (₹ स्वयं भरें)",
-    "support.upiManualNote": "GPay / iMobile ने पूर्व-भरी राशि रोकी? UPI ID कॉपी करें, बिना ₹ खोलें, या QR स्कैन करें।"
+    "support.upiManualNote": "GPay / iMobile ने पूर्व-भरी राशि रोकी? UPI ID कॉपी करें, बिना ₹ खोलें, या QR स्कैन करें।",
+    "calc.tabAgn": "🎖️ अग्निवीर",
+    "calc.tab8cpc": "🆕 नया क्या है (8th CPC)",
+    "calc.tabFit": "⚖️ फिट रहें",
+    "cpc.calcAgn": "🎖️ अग्निवीर वेतन व सेवा निधि",
+    "cpc.calc8cpc": "🆕 नया क्या है (8th CPC)",
+    "cpc.calcFit": "⚖️ फिट रहें <अपना वज़न जानें>",
+    "support.qrFirstHint": "व्यक्तिगत UPI ID पर कई ऐप्स में डायरेक्ट लिंक ब्लॉक होता है। QR स्कैन/सेव करें या arthaniti@ybl कॉपी करें।",
+    "support.saveQr": "⬇ QR सेव करें",
+    "support.tryDirectUpi": "📲 डायरेक्ट UPI आज़माएं (₹)",
+    "pen.ei.title": "🛡️ सेवानिवृत्ति पर एक्सटेंडेड इंश्योरेंस (EI) कटौती",
+    "pen.ei.chk": "कुल सेवानिवृत्ति लाभ से एक्सटेंडेड इंश्योरेंस (EI) एकमुश्त घटाएं",
+    "pen.ei.lblAmt": "EI कटौती राशि (₹)",
+    "pen.ei.lblNote": "टिप्पणी / पॉलिसी नोट (वैकल्पिक)",
+    "pen.ei.btnReset": "↻ ₹0 रीसेट",
+    "pen.pmr.title": "🚪 समयपूर्व सेवानिवृत्ति (PMR) — पेंशन व परिलब्धि प्रभाव",
+    "pen.pmr.chk": "समयपूर्व सेवानिवृत्ति (PMR / स्वैच्छिक) के रूप में चिह्नित करें",
+    "pen.pmr.lblType": "PMR प्रकार / अर्हक सेवा जांच",
+    "pen.pmr.type20": "मानक PMR (≥ 20 वर्ष अर्हक सेवा — आनुपातिक पेंशन)",
+    "pen.pmr.typeShort": "20 वर्ष से कम (पात्रता / PCDA सत्यापन आवश्यक)",
+    "pen.pmr.lblComm": "PMR के बाद कम्यूटेशन",
+    "pen.pmr.commNormal": "पात्र (आयु फैक्टर व नियमों के अधीन)",
+    "pen.pmr.commHold": "PCDA / PAO समीक्षा हेतु चिह्नित",
+    "agn.head": "🎖️ अग्निवीर वेतन संरचना व सेवा निधि (4 वर्ष बाद)",
+    "agn.tag": "4-वर्षीय सेवा • पेंशन नहीं",
+    "agn.introHtml": "अग्निपथ योजना (थल, नौ, वायु सेना): <strong>70% मासिक इन-हैंड</strong>, <strong>30% कॉर्पस मिलान</strong>, और 4 वर्ष बाद कर-मुक्त <strong>सेवा निधि</strong> (पेंशन या ग्रेच्युटी नहीं)।",
+    "agn.lblService": "सेवा शाखा",
+    "agn.lblRetain": "4 वर्ष बाद विकल्प झलक",
+    "agn.lblNote": "नीति / भत्ता नोट",
+    "cpc8.head": "🆕 नया क्या है — 8वां वेतन आयोग (8th CPC) प्रस्ताव व कार्रवाई",
+    "cpc8.tag": "स्थिति अपडेट",
+    "cpc8.introHtml": "<strong>8वें वेतन आयोग (CPC)</strong> की स्थिति: संदर्भ शर्तें (ToR) स्वीकृत (अक्टूबर/नवंबर 2025) और वित्त मंत्रालय का लोकसभा स्पष्टीकरण (28 Dec 2026) कि पेंशन दायरे में है — अंतिम सिफारिशें प्रतीक्षित।",
+    "fit.head": "⚖️ अधिक/कम वज़न? फिट रहें <अपना वज़न जानें>",
+    "fit.tag": "रक्षा संदर्भ + BMI",
+    "fit.lblSex": "लिंग / चार्ट संदर्भ",
+    "fit.lblHeight": "ऊंचाई (cm)",
+    "fit.lblAge": "आयु (वर्ष)",
+    "fit.lblWeight": "वर्तमान वज़न (kg)",
+    "fit.btnCalc": "वज़न व BMI जांचें"
   },
   "or": {
     "hdr.sub": "ବେତନ କମିଶନ • ନୀତି • ପରୀକ୍ଷା • ବଜାର",
@@ -911,11 +989,47 @@
     "wap.waBtn": "💬 WhatsApp ରେ ଧନ୍ୟବାଦ ଜଣାନ୍ତୁ →",
     "wap.skipNote": "ସମ୍ପୂର୍ଣ୍ଣ ସ୍ୱେଚ୍ଛାକୃତ — YouTube ଛାଡ଼ିଦେଲେ ମଧ୍ୟ WhatsApp ଖୋଲିବ।",
     "support.upiManual": "🔓 UPI ଖୋଲନ୍ତୁ (₹ ନିଜେ ଦିଅନ୍ତୁ)",
-    "support.upiManualNote": "GPay / iMobile ପୂର୍ବ-ଭରା ରାଶି ଅଟକାଇଲା? UPI ID କପି କରନ୍ତୁ, ବିନା ₹ ଖୋଲନ୍ତୁ, ବା QR ସ୍କାନ୍ କରନ୍ତୁ।"
+    "support.upiManualNote": "GPay / iMobile ପୂର୍ବ-ଭରା ରାଶି ଅଟକାଇଲା? UPI ID କପି କରନ୍ତୁ, ବିନା ₹ ଖୋଲନ୍ତୁ, ବା QR ସ୍କାନ୍ କରନ୍ତୁ।",
+    "calc.tabAgn": "🎖️ ଅଗ୍ନିବୀର",
+    "calc.tab8cpc": "🆕 ନୂଆ କ’ଣ (8th CPC)",
+    "calc.tabFit": "⚖️ ଫିଟ୍ ରୁହନ୍ତୁ",
+    "cpc.calcAgn": "🎖️ ଅଗ୍ନିବୀର ଦରମା ଓ ସେବା ନିଧି",
+    "cpc.calc8cpc": "🆕 ନୂଆ କ’ଣ (8th CPC)",
+    "cpc.calcFit": "⚖️ ଫିଟ୍ ରୁହନ୍ତୁ <ଓଜନ ଜାଣନ୍ତୁ>",
+    "support.qrFirstHint": "ବ୍ୟକ୍ତିଗତ UPI ID ରେ ଅନେକ ଆପ୍ ଡାଇରେକ୍ଟ ଲିଙ୍କ୍ ବ୍ଲକ୍ କରେ। QR ସ୍କାନ୍/ସେଭ୍ କରନ୍ତୁ କିମ୍ବା arthaniti@ybl କପି କରନ୍ତୁ।",
+    "support.saveQr": "⬇ QR ସେଭ୍",
+    "support.tryDirectUpi": "📲 ଡାଇରେକ୍ଟ UPI (₹)",
+    "pen.ei.title": "🛡️ ଅବସର ସମୟରେ ଏକ୍ସଟେଣ୍ଡେଡ୍ ଇନସ୍ୟୁରାନ୍ସ (EI) କାଟ",
+    "pen.ei.chk": "ମୋଟ ଅବସର ସୁବିଧାରୁ ଏକ୍ସଟେଣ୍ଡେଡ୍ ଇନସ୍ୟୁରାନ୍ସ (EI) କାଟନ୍ତୁ",
+    "pen.ei.lblAmt": "EI କାଟ ରାଶି (₹)",
+    "pen.ei.lblNote": "ଟିପ୍ପଣୀ / ପଲିସି ନୋଟ୍ (ବୈକଳ୍ପିକ)",
+    "pen.ei.btnReset": "↻ ₹0 ରିସେଟ୍",
+    "pen.pmr.title": "🚪 ସମୟପୂର୍ବ ଅବସର (PMR) — ପେନସନ୍ ଓ ବେତନ ପ୍ରଭାବ",
+    "pen.pmr.chk": "PMR / ସ୍ୱେଚ୍ଛାକୃତ ଅବସର ଭାବେ ଚିହ୍ନିତ କରନ୍ତୁ",
+    "pen.pmr.lblType": "PMR ପ୍ରକାର / ଯୋଗ୍ୟ ସେବା ଯାଞ୍ଚ",
+    "pen.pmr.type20": "ମାନକ PMR (≥ 20 ବର୍ଷ ଯୋଗ୍ୟ ସେବା — ଆନୁପାତିକ ପେନସନ୍)",
+    "pen.pmr.typeShort": "20 ବର୍ଷରୁ କମ୍ (PCDA ଯାଞ୍ଚ ଆବଶ୍ୟକ)",
+    "pen.pmr.lblComm": "PMR ପରେ କମ୍ୟୁଟେସନ୍",
+    "pen.pmr.commNormal": "ଯୋଗ୍ୟ (ବୟସ ଫ୍ୟାକ୍ଟର୍ ଓ ନିୟମ ଅନୁସାରେ)",
+    "pen.pmr.commHold": "PCDA / PAO ସମୀକ୍ଷା ପାଇଁ ଚିହ୍ନିତ",
+    "agn.head": "🎖️ ଅଗ୍ନିବୀର ଦରମା ଢାଞ୍ଚା ଓ ସେବା ନିଧି (୪ ବର୍ଷ ପରେ)",
+    "agn.tag": "୪-ବର୍ଷୀୟ ସେବା • ପେନସନ୍ ନାହିଁ",
+    "agn.introHtml": "ଅଗ୍ନିପଥ ଯୋଜନା: <strong>୭୦% ମାସିକ ଇନ୍-ହ୍ୟାଣ୍ଡ</strong>, <strong>୩୦% କର୍ପସ୍ ମେଳ</strong>, ଏବଂ ୪ ବର୍ଷ ପରେ କରମୁକ୍ତ <strong>ସେବା ନିଧି</strong> (ପେନସନ୍ ବା ଗ୍ରାଚ୍ୟୁଇଟି ନାହିଁ)।",
+    "agn.lblService": "ସେବା ଶାଖା",
+    "agn.lblRetain": "୪ ବର୍ଷ ପରେ ବିକଳ୍ପ ଝଲକ",
+    "agn.lblNote": "ନୀତି / ଭତ୍ତା ନୋଟ୍",
+    "cpc8.head": "🆕 ନୂଆ କ’ଣ — ୮ମ ବେତନ କମିଶନ (8th CPC) ପ୍ରସ୍ତାବ ଓ କାର୍ଯ୍ୟାନୁଷ୍ଠାନ",
+    "cpc8.tag": "ଅପଡେଟ୍",
+    "cpc8.introHtml": "<strong>୮ମ ବେତନ କମିଶନ (CPC)</strong> ସ୍ଥିତି: ToR ଅନୁମୋଦିତ (ଅକ୍ଟୋବର/ନଭେମ୍ବର 2025) ଏବଂ ଅର୍ଥ ମନ୍ତ୍ରଣାଳୟର ଲୋକସଭା ସ୍ପଷ୍ଟୀକରଣ (28 Dec 2026) — ଚୂଡ଼ାନ୍ତ ସୁପାରିଶ ଅପେକ୍ଷିତ।",
+    "fit.head": "⚖️ ଅଧିକ/କମ୍ ଓଜନ? ଫିଟ୍ ରୁହନ୍ତୁ <ଓଜନ ଜାଣନ୍ତୁ>",
+    "fit.tag": "ପ୍ରତିରକ୍ଷା + BMI",
+    "fit.lblSex": "ଲିଙ୍ଗ / ଚାର୍ଟ ସନ୍ଦର୍ଭ",
+    "fit.lblHeight": "ଉଚ୍ଚତା (cm)",
+    "fit.lblAge": "ବୟସ (ବର୍ଷ)",
+    "fit.lblWeight": "ବର୍ତ୍ତମାନ ଓଜନ (kg)",
+    "fit.btnCalc": "ଓଜନ ଓ BMI ଯାଞ୍ଚ କରନ୍ତୁ"
   }
-};
-
-  function safeGetSavedLang() {
+}afeGetSavedLang() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved && VALID_LANGS.includes(saved)) return saved;

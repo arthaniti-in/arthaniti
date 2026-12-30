@@ -807,6 +807,25 @@
       background: #FFFFFF;
       padding: 8px;
     }
+
+    .upi-qr-first-note {
+      font-size: 9.5px;
+      color: #0F1E33;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      padding: 5px 7px;
+      margin: 4px 0 6px;
+      line-height: 1.32;
+      font-weight: 700;
+    }
+    .upi-sec-launch-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
@@ -960,6 +979,15 @@
             </a>
             <a class="cpc-calc-row cpc-c5" href="./calculators.html#datable">
               <span class="lbl" data-i18n="cpc.calcTbl">📅 DA Table</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c2" href="./calculators.html#agniveer">
+              <span class="lbl" data-i18n="cpc.calcAgn">🎖️ Agniveer Pay &amp; Seva Nidhi</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c4" href="./calculators.html#whatsnew8cpc">
+              <span class="lbl" data-i18n="cpc.calc8cpc">🆕 What's New (8th CPC)</span><span class="arr">›</span>
+            </a>
+            <a class="cpc-calc-row cpc-c6" href="./calculators.html#stayfit">
+              <span class="lbl" data-i18n="cpc.calcFit">⚖️ Stay Fit &lt;Know Your Weight&gt;</span><span class="arr">›</span>
             </a>
           </div>
         </div>
@@ -1272,14 +1300,17 @@
             <span class="upi-reveal-tag" id="homeOfferTag">🍬 Offer a Toffee — ₹2</span>
             <button type="button" class="upi-reveal-close" onclick="closeHomeOffer()" aria-label="Hide UPI">✕</button>
           </div>
+          <div class="upi-qr-first-note" data-i18n="support.qrFirstHint">Direct UPI links are blocked on many apps for personal IDs. Scan the QR (or save it) or copy arthaniti@ybl.</div>
           <div class="upi-id-line">UPI ID: <strong id="homeSupportUpi">arthaniti@ybl</strong></div>
           <img class="upi-qr-img" src="./upi-qr.png" alt="ArthaNiti UPI QR" onerror="this.style.display='none'" />
           <div class="upi-reveal-acts">
-            <a class="sup-btn sup-toffee" id="homeUpiPayBtn" href="#">📲 Pay ₹2 (UPI)</a>
-            <a class="sup-btn sup-tea" id="homeUpiManualBtn" href="#" style="background:#0F766E;" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
             <button type="button" class="sup-btn sup-fb" id="homeUpiCopyBtn" onclick="copyHomeOfferUpi('homeUpiCopyBtn')" data-i18n="thx.copyUpi">📋 Copy UPI ID</button>
+            <a class="sup-btn sup-toffee" id="homeQrSaveBtn" href="./upi-qr.png" download="ArthaNiti-UPI-QR.png" data-i18n="support.saveQr">⬇ Save QR</a>
           </div>
-          <p class="upi-fallback-note" data-i18n="support.upiManualNote">GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.</p>
+          <div class="upi-sec-launch-row">
+            <a class="upi-fallback-link" id="homeUpiPayBtn" href="#" data-i18n="support.tryDirectUpi">📲 Try Direct UPI (₹)</a>
+            <a class="upi-fallback-link" id="homeUpiManualBtn" href="#" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1327,14 +1358,17 @@
               <span class="upi-reveal-tag" id="thanksOfferTag">🍬 Offer a Toffee — ₹2</span>
               <button type="button" class="upi-reveal-close" onclick="hideThanksOffer()" aria-label="Hide UPI">✕</button>
             </div>
+            <div class="upi-qr-first-note" data-i18n="support.qrFirstHint">Direct UPI links are blocked on many apps for personal IDs. Scan the QR (or save it) or copy arthaniti@ybl.</div>
             <div class="upi-id-line">UPI ID: <strong id="upiText">arthaniti@ybl</strong></div>
             <img class="upi-qr-img" src="./upi-qr.png" alt="ArthaNiti UPI QR" onerror="this.style.display='none'" />
             <div class="upi-row" style="margin-top:4px;">
-              <a class="btn-primary btn-amber" id="upiPayBtn" href="#" style="text-decoration:none; text-align:center; padding:7px 6px; font-size:11px;" data-i18n="thx.pay1">📲 Pay ₹2 (UPI)</a>
               <button type="button" class="btn-primary" id="thanksUpiCopyBtn" style="background:#162A45; padding:7px 6px; font-size:11px;" onclick="copyHomeOfferUpi('thanksUpiCopyBtn')" data-i18n="thx.copyUpi">📋 Copy UPI ID</button>
+              <a class="btn-primary btn-amber" id="thanksQrSaveBtn" href="./upi-qr.png" download="ArthaNiti-UPI-QR.png" style="text-decoration:none; text-align:center; padding:7px 6px; font-size:11px;" data-i18n="support.saveQr">⬇ Save QR</a>
             </div>
-            <a class="btn-primary" id="thanksUpiManualBtn" href="#" style="display:block; background:#0F766E; text-decoration:none; text-align:center; padding:6.5px 8px; font-size:10.5px; margin-top:5px;" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
-            <p class="upi-fallback-note" data-i18n="support.upiManualNote">GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.</p>
+            <div class="upi-sec-launch-row">
+              <a class="upi-fallback-link" id="upiPayBtn" href="#" data-i18n="support.tryDirectUpi">📲 Try Direct UPI (₹)</a>
+              <a class="upi-fallback-link" id="thanksUpiManualBtn" href="#" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
+            </div>
           </div>
           <button type="button" class="btn-primary btn-green" style="margin-top:6px; padding:8px;" onclick="openThanksLink('drive')" data-i18n="thx.drvBtn">🔓 Step 2: Submit UTR &amp; Get Drive Link →</button>
           <p class="thx-disc" data-i18n="thx.disc">Voluntary appreciation token (Offer a Toffee / Cup of Tea) for free educational &amp; utility content only — NOT a fee for any stock, mutual fund, or investment advice.</p>
@@ -1451,14 +1485,17 @@
               <span class="upi-reveal-tag" id="docAccOfferTag">🍬 Offer a Toffee — ₹2</span>
               <button type="button" class="upi-reveal-close" onclick="hideDocAccOffer()" aria-label="Hide UPI">✕</button>
             </div>
+            <div class="upi-qr-first-note" data-i18n="support.qrFirstHint">Direct UPI links are blocked on many apps for personal IDs. Scan the QR (or save it) or copy arthaniti@ybl.</div>
             <div class="upi-id-line">UPI ID: <strong id="docAccUpi">arthaniti@ybl</strong></div>
             <img class="upi-qr-img" src="./upi-qr.png" alt="ArthaNiti UPI QR" onerror="this.style.display='none'" />
             <div class="upi-row" style="margin-top:4px;">
-              <a class="btn-primary btn-amber" id="docAccPayBtn" href="#" style="text-decoration:none; text-align:center; padding:7px 6px; font-size:11px;">📲 Pay ₹2 (UPI)</a>
               <button type="button" class="btn-primary" id="docAccCopyBtn" style="background:#162A45; padding:7px 6px; font-size:11px;" onclick="copyHomeOfferUpi('docAccCopyBtn')" data-i18n="thx.copyUpi">📋 Copy UPI ID</button>
+              <a class="btn-primary btn-amber" id="docQrSaveBtn" href="./upi-qr.png" download="ArthaNiti-UPI-QR.png" style="text-decoration:none; text-align:center; padding:7px 6px; font-size:11px;" data-i18n="support.saveQr">⬇ Save QR</a>
             </div>
-            <a class="btn-primary" id="docAccManualBtn" href="#" style="display:block; background:#0F766E; text-decoration:none; text-align:center; padding:6.5px 8px; font-size:10.5px; margin-top:5px;" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
-            <p class="upi-fallback-note" data-i18n="support.upiManualNote">GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.</p>
+            <div class="upi-sec-launch-row">
+              <a class="upi-fallback-link" id="docAccPayBtn" href="#" data-i18n="support.tryDirectUpi">📲 Try Direct UPI (₹)</a>
+              <a class="upi-fallback-link" id="docAccManualBtn" href="#" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
+            </div>
           </div>
           <button type="button" class="btn-primary btn-green" id="docAccFormBtn" style="margin-top:6px; padding:8px;" onclick="openDocUnlockForm()">🔓 Step 2: Submit UTR &amp; Get Access →</button>
           <button type="button" class="btn-primary" id="docAccWaBtn" style="display:block; width:100%; background:#047857; margin-top:6px; padding:7px; font-size:11px;" data-i18n="doca.waAlt">💬 Or Send UTR on WhatsApp</button>
@@ -1893,7 +1930,8 @@
       window.openHomeOffer = function (kind) {
         activeHomeOffer = (kind === 'tea') ? 'tea' : 'toffee';
         syncAllContactsAndUpi();
-        launchUpiDirect(activeHomeOffer, 'homeUpiReveal');
+        const box = document.getElementById('homeUpiReveal');
+        if (box) box.classList.add('open');
       };
 
       window.toggleHomeUpiFallback = function () {
@@ -1911,7 +1949,8 @@
       window.selectThanksOffer = function (kind) {
         activeThanksOffer = (kind === 'tea') ? 'tea' : 'toffee';
         syncAllContactsAndUpi();
-        launchUpiDirect(activeThanksOffer, 'thanksUpiReveal');
+        const box = document.getElementById('thanksUpiReveal');
+        if (box) box.classList.add('open');
       };
 
       window.toggleThanksUpiFallback = function () {
@@ -2080,7 +2119,8 @@
 
       window.revealDocAccOffer = function () {
         syncDocAccessOffer();
-        launchUpiDirect(currentDocTier, 'docAccUpiReveal');
+        const box = document.getElementById('docAccUpiReveal');
+        if (box) box.classList.add('open');
       };
 
       window.toggleDocAccUpiFallback = function () {

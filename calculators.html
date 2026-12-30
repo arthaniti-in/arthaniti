@@ -1381,6 +1381,47 @@
       background: #FFFFFF;
       padding: 8px;
     }
+
+    .upi-qr-first-note {
+      font-size: 9.5px;
+      color: #0F1E33;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      border-radius: 6px;
+      padding: 5px 7px;
+      margin: 4px 0 6px;
+      line-height: 1.32;
+      font-weight: 700;
+    }
+    .upi-sec-launch-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .pen-ei-pmr-card {
+      background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+      border: 1.5px solid #475569;
+      border-radius: 8px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .fit-verdict {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.4;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #0F1E33;
+    }
+    .fit-verdict.ok { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+    .fit-verdict.warn { background: #FFFBEB; border-color: #F59E0B; color: #92400E; }
+    .fit-verdict.crit { background: #FEF2F2; border-color: #DC2626; color: #991B1B; }
   </style>
 </head>
 <body>
@@ -1464,6 +1505,9 @@
       <button class="hub-tab" data-tab="pf" onclick="switchTab('pf')" data-i18n="calc.tabPf">🏦 PF / DSOP / AFPP</button>
       <button class="hub-tab" data-tab="matrix" onclick="switchTab('matrix')" data-i18n="calc.tabMx">📊 Pay Matrix</button>
       <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')" data-i18n="calc.tabSfx">🔤 No. Suffix</button>
+      <button class="hub-tab" data-tab="agniveer" onclick="switchTab('agniveer')" data-i18n="calc.tabAgn">🎖️ Agniveer</button>
+      <button class="hub-tab" data-tab="whatsnew8cpc" onclick="switchTab('whatsnew8cpc')" data-i18n="calc.tab8cpc">🆕 What's New (8th CPC)</button>
+      <button class="hub-tab" data-tab="stayfit" onclick="switchTab('stayfit')" data-i18n="calc.tabFit">⚖️ Stay Fit</button>
     </nav>
 
     <div class="calc-workspace" id="calcWorkspace">
@@ -1898,6 +1942,52 @@
               <div class="pen-od-hint" id="penOtherDedHint">No other recoveries applied (₹0). Select a head above &amp; enter amount if applicable.</div>
             </div>
 
+            <div class="pen-ei-pmr-card" id="penEiPmrCard">
+              <div class="pen-other-head">
+                <span class="pen-other-title" data-i18n="pen.ei.title">🛡️ Extended Insurance (EI) Deduction at Retirement</span>
+                <button type="button" class="pen-other-btn" onclick="resetPenEi()" data-i18n="pen.ei.btnReset">↻ Reset ₹0</button>
+              </div>
+              <div class="check-row" style="margin-bottom:6px; padding:6px 8px; background:#FFFFFF;">
+                <input type="checkbox" id="penIncEiDed" checked onchange="onPenEiPmrChange()" />
+                <label for="penIncEiDed" data-i18n="pen.ei.chk">Deduct Extended Insurance (EI) Lump-Sum from Total Retirement Benefits</label>
+              </div>
+              <div class="two-col">
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="penEiAmt" data-i18n="pen.ei.lblAmt">EI Deduction Amount (₹)</label>
+                  <input type="number" id="penEiAmt" value="0" min="0" step="100" oninput="onPenEiPmrChange()" />
+                </div>
+                <div class="field" style="margin-bottom:6px;">
+                  <label for="penEiNote" data-i18n="pen.ei.lblNote">Remark / Policy Note (Optional)</label>
+                  <input type="text" id="penEiNote" maxlength="48" placeholder="e.g. AGIF EI / Policy ref" oninput="onPenEiPmrChange()" />
+                </div>
+              </div>
+
+              <div style="border-top:1px dashed #CBD5E1; padding-top:7px; margin-top:4px;">
+                <div class="pen-other-title" style="margin-bottom:5px;" data-i18n="pen.pmr.title">🚪 Premature Retirement (PMR) — Pension &amp; Emoluments Implications</div>
+                <div class="check-row" style="margin-bottom:6px; padding:6px 8px; background:#FFFFFF;">
+                  <input type="checkbox" id="penIsPmr" onchange="onPenEiPmrChange()" />
+                  <label for="penIsPmr" data-i18n="pen.pmr.chk">Mark as Premature Retirement (PMR / Voluntary)</label>
+                </div>
+                <div id="penPmrFields" style="display:none;">
+                  <div class="field" style="margin-bottom:6px;">
+                    <label for="penPmrType" data-i18n="pen.pmr.lblType">PMR Type / Qualifying Service Check</label>
+                    <select id="penPmrType" onchange="onPenEiPmrChange()">
+                      <option value="qs20" data-i18n="pen.pmr.type20">Standard PMR (≥ 20 yrs qualifying service — full proportionate pension)</option>
+                      <option value="short" data-i18n="pen.pmr.typeShort">Below 20 yrs (verify eligibility / forfeiture risk)</option>
+                    </select>
+                  </div>
+                  <div class="field" style="margin-bottom:0;">
+                    <label for="penPmrComm" data-i18n="pen.pmr.lblComm">Commutation After PMR</label>
+                    <select id="penPmrComm" onchange="onPenEiPmrChange()">
+                      <option value="normal" data-i18n="pen.pmr.commNormal">Eligible (subject to age factor &amp; service rules)</option>
+                      <option value="hold" data-i18n="pen.pmr.commHold">Flag for PCDA / PAO review (provisional hold)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="pen-od-hint" id="penPmrHint">Superannuation mode (normal). Toggle PMR above to review pension &amp; emoluments implications.</div>
+              </div>
+            </div>
+
             <button class="btn-primary" onclick="calcPension()" data-i18n="pen.btnCalc">Calculate Pension &amp; Retirement Benefits</button>
           </div>
 
@@ -2150,6 +2240,112 @@
       </div>
     </section>
 
+    <!-- TAB 9: AGNIVEER PAY STRUCTURE & SEVA NIDHI -->
+    <section class="hub-pane" id="pane-agniveer">
+      <div class="calc-card">
+        <div class="sfx-head-row">
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="agn.head">🎖️ Agniveer Pay Structure &amp; Seva Nidhi (After 4-Yr Engagement)</div>
+          <span class="yt-prompt-pill" style="background:#DBEAFE; color:#1E3A8A; border-color:#93C5FD;" data-i18n="agn.tag">4-Yr Engagement • No Pension</span>
+        </div>
+        <p class="small-muted" style="margin-bottom:8px;" data-i18n-html="agn.introHtml">Agnipath Scheme summary across Army, Navy &amp; Air Force: <strong>70% monthly in-hand</strong>, <strong>30% corpus match</strong>, and tax-free <strong>Seva Nidhi</strong> lump sum after 4 years (no pension or gratuity).</p>
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="agnService" data-i18n="agn.lblService">Service Wing</label>
+              <select id="agnService" onchange="renderAgniveerTab()">
+                <option value="Army" selected>Indian Army (Agniveer)</option>
+                <option value="Navy">Indian Navy (Agniveer)</option>
+                <option value="Air Force">Indian Air Force (Agniveer)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="agnPath" data-i18n="agn.lblRetain">Post-4-Yr Path Preview</label>
+              <select id="agnPath" onchange="renderAgniveerTab()">
+                <option value="exit" selected>Exit after 4 years with Seva Nidhi lump sum (75% cohort)</option>
+                <option value="retain">Re-enrolled into regular cadre (up to 25% merit cohort)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <div class="pf-sched-wrap" style="max-height:240px;">
+              <table class="pf-sched-tbl" style="min-width:320px;">
+                <thead>
+                  <tr><th>Year</th><th>Monthly Pkg</th><th>30% Corpus</th><th>In-Hand (70%)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Year 1</td><td>₹30,000</td><td>₹9,000</td><td>₹21,000</td></tr>
+                  <tr><td>Year 2</td><td>₹33,000</td><td>₹9,900</td><td>₹23,100</td></tr>
+                  <tr><td>Year 3</td><td>₹36,500</td><td>₹10,950</td><td>₹25,550</td></tr>
+                  <tr><td>Year 4</td><td>₹40,000</td><td>₹12,000</td><td>₹28,000</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small-muted" style="margin-top:8px; font-weight:700;" data-i18n="agn.lblNote">Policy / Allowance Note</div>
+            <div class="result-box" id="agnRes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 10: WHAT'S NEW — 8TH CPC PROPOSALS & ACTIONS -->
+    <section class="hub-pane" id="pane-whatsnew8cpc">
+      <div class="calc-card">
+        <div class="sfx-head-row">
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="cpc8.head">🆕 What's New — 8th CPC Proposals &amp; Actions</div>
+          <span class="yt-prompt-pill" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;" data-i18n="cpc8.tag">Status Update</span>
+        </div>
+        <p class="small-muted" style="margin-bottom:8px;" data-i18n-html="cpc8.introHtml">Latest official status on the <strong>8th Central Pay Commission (CPC)</strong>: Terms of Reference approved (Oct/Nov 2025) and Finance Ministry Lok Sabha clarification (28 Dec 2026) confirming pensions are within mandate — final recommendations pending.</p>
+        <div class="policy-box" style="margin-top:0;">
+          <strong>📌 Key Milestones &amp; Considerations:</strong><br />
+          • <strong>Constitution &amp; ToR:</strong> Announced in Jan 2025; Cabinet approved Terms of Reference (Oct 2025) and notified via resolution dated 03 Nov 2025 (18-month mandate).<br />
+          • <strong>Pension Scope:</strong> Finance Ministry confirmed in Lok Sabha (28 Dec 2026) that pension-related matters are within the 8th CPC scope — does <em>not</em> guarantee any hike yet.<br />
+          • <strong>Fiscal Guardrails:</strong> Commission weighs fiscal prudence, unfunded cost of non-contributory pensions, and state-government adoption impact.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 11: STAY FIT <KNOW YOUR WEIGHT> -->
+    <section class="hub-pane" id="pane-stayfit">
+      <div class="calc-card">
+        <div class="sfx-head-row">
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="fit.head">⚖️ Overweight / Underweight? Stay Fit &lt;Know Your Weight&gt;</div>
+          <span class="yt-prompt-pill" style="background:#ECFDF5; color:#065F46; border-color:#10B981;" data-i18n="fit.tag">Defence Ref + BMI</span>
+        </div>
+        <div class="da-layout">
+          <div>
+            <div class="field">
+              <label for="fitSex" data-i18n="fit.lblSex">Sex / Chart Reference</label>
+              <select id="fitSex" onchange="calcStayFit()">
+                <option value="male" selected>Male (Defence Height-Age Reference Table)</option>
+                <option value="female">Female (Defence Height-Age Reference Table)</option>
+              </select>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="fitHeight" data-i18n="fit.lblHeight">Height (cm)</label>
+                <input type="number" id="fitHeight" value="170" min="145" max="210" step="1" oninput="calcStayFit()" />
+              </div>
+              <div class="field">
+                <label for="fitAge" data-i18n="fit.lblAge">Age (Years)</label>
+                <input type="number" id="fitAge" value="25" min="17" max="65" step="1" oninput="calcStayFit()" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="fitWeight" data-i18n="fit.lblWeight">Current Weight (kg)</label>
+              <input type="number" id="fitWeight" value="66.5" min="30" max="180" step="0.5" oninput="calcStayFit()" />
+            </div>
+            <button class="btn-primary" onclick="calcStayFit()" data-i18n="fit.btnCalc">Check Weight &amp; BMI</button>
+          </div>
+          <div>
+            <div class="fit-verdict" id="fitRes"></div>
+            <div class="policy-box">
+              <strong>⚠️ Caution Note:</strong> If weight exceeds <strong>+20%</strong> above the authorised standard, verify <strong>Compulsory Medical Category (Obese)</strong> and discharge/retention implications with the Medical Board / Record Office. <em>Policy quote:</em> Will be provided in 1–2 days once attached.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
       </div>
       <aside class="side-matrix-desktop-slot" id="sideMatrixDesktopSlot"></aside>
     </div>
@@ -2193,14 +2389,17 @@
             <span class="upi-reveal-tag" id="calcOfferTag">🍬 Offer a Toffee — ₹2</span>
             <button type="button" class="upi-reveal-close" onclick="closeCalcOffer()" aria-label="Hide UPI">✕</button>
           </div>
+          <div class="upi-qr-first-note" data-i18n="support.qrFirstHint">Direct UPI links are blocked on many apps for personal IDs. Scan the QR (or save it) or copy arthaniti@ybl.</div>
           <div class="upi-id-line">UPI ID: <strong id="calcUpiText">arthaniti@ybl</strong></div>
           <img class="upi-qr-img" src="./upi-qr.png" alt="ArthaNiti UPI QR" onerror="this.style.display='none'" />
           <div class="upi-reveal-acts">
-            <a class="sup-btn sup-toffee" id="calcUpiPayBtn" href="#">📲 Pay ₹2 (UPI)</a>
-            <a class="sup-btn sup-tea" id="calcUpiManualBtn" href="#" style="background:#0F766E;" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
             <button type="button" class="sup-btn sup-fb" id="calcUpiCopyBtn" onclick="copyCalcOfferUpi()" data-i18n="thx.copyUpi">📋 Copy UPI ID</button>
+            <a class="sup-btn sup-toffee" id="calcQrSaveBtn" href="./upi-qr.png" download="ArthaNiti-UPI-QR.png" data-i18n="support.saveQr">⬇ Save QR</a>
           </div>
-          <p class="upi-fallback-note" data-i18n="support.upiManualNote">GPay / iMobile blocked pre-filled ₹? Copy UPI ID, open without ₹, or scan QR.</p>
+          <div class="upi-sec-launch-row">
+            <a class="upi-fallback-link" id="calcUpiPayBtn" href="#" data-i18n="support.tryDirectUpi">📲 Try Direct UPI (₹)</a>
+            <a class="upi-fallback-link" id="calcUpiManualBtn" href="#" data-i18n="support.upiManual">🔓 Open UPI (Enter ₹)</a>
+          </div>
         </div>
       </div>
     </div>
@@ -2610,22 +2809,8 @@
       window.openCalcOffer = function (kind) {
         activeCalcOffer = (kind === 'tea') ? 'tea' : 'toffee';
         refreshCalcOfferUi();
-        const m = offerMeta(activeCalcOffer);
-        const upi = getCleanUpi();
-        if (!upi) {
-          showCalcToast(getText('support.upiWait', 'UPI details still loading — tap again or use the fallback link below.'));
-          const box = document.getElementById('calcUpiReveal');
-          if (box) box.classList.add('open');
-          return;
-        }
-        const url = buildUpiUrl(upi, m.amt, m.note);
-        showCalcToast(getText('support.upiOpening', '📲 Opening your UPI app…'));
-        const a = document.createElement('a');
-        a.href = url;
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(() => { if (a.parentNode) a.parentNode.removeChild(a); }, 300);
+        const box = document.getElementById('calcUpiReveal');
+        if (box) box.classList.add('open');
       };
 
       window.toggleCalcUpiFallback = function () {
@@ -4298,6 +4483,167 @@
       renderOtherDedRows();
       window.renderPenOtherDedSummary();
       setTimeout(refreshGrand, 220);
+    })();
+  </script>
+
+  <script>
+    // Extended Insurance (EI) Deduction + Premature Retirement (PMR) + Agniveer + Stay Fit
+    (function () {
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function getEiState() {
+        const enabled = !!(document.getElementById('penIncEiDed')?.checked);
+        const amount = Math.max(0, Number(document.getElementById('penEiAmt')?.value) || 0);
+        const note = (document.getElementById('penEiNote')?.value || '').trim();
+        return { enabled, amount, note };
+      }
+
+      function renderPmrSummary() {
+        const isPmr = !!(document.getElementById('penIsPmr')?.checked);
+        const fields = document.getElementById('penPmrFields');
+        const hint = document.getElementById('penPmrHint');
+        if (fields) fields.style.display = isPmr ? 'block' : 'none';
+        if (!hint) return;
+        if (!isPmr) {
+          hint.className = 'pen-od-hint';
+          hint.innerHTML = 'Superannuation mode (normal). Toggle PMR above to review pension &amp; emoluments implications.';
+          return;
+        }
+        const t = document.getElementById('penPmrType')?.value || 'qs20';
+        const c = document.getElementById('penPmrComm')?.value || 'normal';
+        hint.className = 'pen-od-hint muted';
+        hint.innerHTML = (t === 'qs20'
+          ? '<strong>PMR (≥ 20 yrs):</strong> Proportionate pension &amp; gratuity apply based on qualifying service; last pensionary emoluments remain the base check.'
+          : '<strong>PMR (&lt; 20 yrs):</strong> Confirm minimum qualifying service / forfeiture rules with Record Office / PCDA / PAO.')
+          + (c === 'hold' ? '<br />⚠️ Commutation marked for provisional PCDA / PAO hold.' : '');
+      }
+
+      window.resetPenEi = function () {
+        const amtEl = document.getElementById('penEiAmt');
+        const noteEl = document.getElementById('penEiNote');
+        if (amtEl) amtEl.value = '0';
+        if (noteEl) noteEl.value = '';
+        window.onPenEiPmrChange();
+      };
+
+      window.onPenEiPmrChange = function () {
+        renderPmrSummary();
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      };
+
+      if (typeof window.renderPensionGrandTotal === 'function') {
+        const origRender = window.renderPensionGrandTotal;
+        window.renderPensionGrandTotal = function () {
+          origRender.apply(this, arguments);
+          const box = document.getElementById('penGrandTotalBox');
+          if (!box || !box.innerHTML.trim()) return;
+          const ei = getEiState();
+          const isPmr = !!(document.getElementById('penIsPmr')?.checked);
+          if ((!ei.enabled || ei.amount <= 0) && !isPmr) return;
+
+          const totalEl = box.querySelector('.pen-grand-total');
+          if (ei.enabled && ei.amount > 0 && totalEl) {
+            const lbl = esc(ei.note || 'Extended Insurance (EI) at Retirement');
+            const row = document.createElement('div');
+            row.className = 'pen-grand-row deduct';
+            row.innerHTML = `<span>− ${lbl}</span><strong>−${fmtINR(ei.amount)}</strong>`;
+            totalEl.parentNode.insertBefore(row, totalEl);
+
+            const amtSpans = totalEl.querySelectorAll('span');
+            if (amtSpans.length >= 2) {
+              const raw = amtSpans[1].textContent || '';
+              const neg = raw.trim().startsWith('−') || raw.trim().startsWith('-');
+              const num = Number(raw.replace(/[^\d]/g, '')) || 0;
+              const signed = (neg ? -num : num) - ei.amount;
+              amtSpans[1].textContent = (signed < 0 ? '−' : '') + fmtINR(Math.abs(signed));
+            }
+          }
+          if (isPmr) {
+            const pmrStrip = document.createElement('div');
+            pmrStrip.className = 'pen-grand-substrip';
+            pmrStrip.innerHTML = '<strong style="color:#FDE68A;">PMR Note:</strong> Verify proportionate pension, gratuity &amp; commutation eligibility with Record Office / PCDA / PAO.';
+            box.appendChild(pmrStrip);
+          }
+        };
+      }
+
+      window.renderAgniveerTab = function () {
+        const svc = document.getElementById('agnService')?.value || 'Army';
+        const path = document.getElementById('agnPath')?.value || 'exit';
+        const out = document.getElementById('agnRes');
+        if (!out) return;
+        out.innerHTML = path === 'retain'
+          ? `<strong>${esc(svc)} — Regular Retention Track:</strong> Up to 25% merit cohort transitions into regular service; pension &amp; gratuity follow regular rules from retention.`
+          : `<strong>${esc(svc)} — 4-Yr Exit Summary:</strong> Cumulative in-hand ~₹11.72L + tax-free Seva Nidhi ~₹11.71L (incl. est. interest; no pension/gratuity; ₹48L cover).`;
+      };
+
+      const DEF_WT_TABLE = {
+        160: { y20: 56.3, y30: 58.9 },
+        162: { y20: 57.7, y30: 60.4 },
+        165: { y20: 59.9, y30: 62.6 },
+        168: { y20: 62.1, y30: 64.9 },
+        170: { y20: 63.6, y30: 66.5 },
+        172: { y20: 65.1, y30: 68.0 },
+        175: { y20: 67.4, y30: 70.4 },
+        178: { y20: 69.7, y30: 72.9 },
+        180: { y20: 71.3, y30: 74.5 },
+        185: { y20: 75.3, y30: 78.7 }
+      };
+
+      function lookupAuthWeight(h, age, sex) {
+        const keys = Object.keys(DEF_WT_TABLE).map(Number).sort((a, b) => a - b);
+        let bestH = keys[0];
+        let bestDiff = Math.abs(h - bestH);
+        keys.forEach(k => {
+          const d = Math.abs(h - k);
+          if (d < bestDiff) { bestDiff = d; bestH = k; }
+        });
+        const row = DEF_WT_TABLE[bestH];
+        let base = age <= 20 ? row.y20 : row.y30;
+        if (sex === 'female') base = +(base * 0.96).toFixed(1);
+        return { refH: bestH, authWt: base };
+      }
+
+      window.calcStayFit = function () {
+        const sex = document.getElementById('fitSex')?.value || 'male';
+        const h = Math.max(120, Number(document.getElementById('fitHeight')?.value) || 170);
+        const age = Math.max(17, Number(document.getElementById('fitAge')?.value) || 25);
+        const wt = Math.max(25, Number(document.getElementById('fitWeight')?.value) || 66.5);
+        const res = document.getElementById('fitRes');
+        if (!res) return;
+
+        const { refH, authWt } = lookupAuthWeight(h, age, sex);
+        const low10 = (authWt * 0.9).toFixed(1);
+        const high10 = (authWt * 1.1).toFixed(1);
+        const pctDiff = ((wt - authWt) / authWt) * 100;
+        const bmi = wt / Math.pow(h / 100, 2);
+        const bmiLbl = bmi < 18.5 ? 'Underweight' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Overweight' : 'Obese'));
+
+        let cls = 'ok';
+        let status = 'Within ±10% relaxation band';
+        if (pctDiff > 20) {
+          cls = 'crit';
+          status = `Exceeds +20% (${pctDiff.toFixed(1)}%) — Compulsory Medical Category (Obese) / Discharge review`;
+        } else if (pctDiff > 10 || pctDiff < -10) {
+          cls = 'warn';
+          status = `Outside ±10% relaxation (${pctDiff >= 0 ? '+' : ''}${pctDiff.toFixed(1)}%)`;
+        }
+
+        res.className = 'fit-verdict ' + cls;
+        res.innerHTML = `<strong>${esc(status)}</strong><br />Auth Ref (nearest ${refH} cm): <strong>${authWt} kg</strong> • ±10% Band: <strong>${low10}–${high10} kg</strong><br />BMI: <strong>${bmi.toFixed(1)}</strong> (${bmiLbl}) • Caution: Policy quote pending (1–2 days).`;
+      };
+
+      renderPmrSummary();
+      window.renderAgniveerTab();
+      window.calcStayFit();
+      setTimeout(() => {
+        if (typeof window.renderPensionGrandTotal === 'function') window.renderPensionGrandTotal();
+      }, 260);
     })();
   </script>
 </body>
