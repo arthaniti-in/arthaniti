@@ -1507,7 +1507,7 @@
       <button class="hub-tab" data-tab="suffix" onclick="switchTab('suffix')" data-i18n="calc.tabSfx">🔤 No. Suffix</button>
       <button class="hub-tab" data-tab="agniveer" onclick="switchTab('agniveer')" data-i18n="calc.tabAgn">🎖️ Agniveer</button>
       <button class="hub-tab" data-tab="whatsnew8cpc" onclick="switchTab('whatsnew8cpc')" data-i18n="calc.tab8cpc">🆕 What's New (8th CPC)</button>
-      <button class="hub-tab" data-tab="stayfit" onclick="switchTab('stayfit')" data-i18n="calc.tabFit">⚖️ Stay Fit</button>
+      <button class="hub-tab" data-tab="stayfit" onclick="switchTab('stayfit')" data-i18n="calc.tabFit">⚖️ Know Your Weight &lt;Stay Fit&gt;</button>
     </nav>
 
     <div class="calc-workspace" id="calcWorkspace">
@@ -2308,7 +2308,7 @@
     <section class="hub-pane" id="pane-stayfit">
       <div class="calc-card">
         <div class="sfx-head-row">
-          <div class="calc-head" style="margin-bottom:0;" data-i18n="fit.head">⚖️ Overweight / Underweight? Stay Fit &lt;Know Your Weight&gt;</div>
+          <div class="calc-head" style="margin-bottom:0;" data-i18n="fit.head">⚖️ Know Your Weight &lt;Stay Fit&gt;</div>
           <span class="yt-prompt-pill" style="background:#ECFDF5; color:#065F46; border-color:#10B981;" data-i18n="fit.tag">Defence Ref + BMI</span>
         </div>
         <div class="da-layout">
@@ -2635,7 +2635,7 @@
       setTimeout(tagSuffixFormulaParts, 150);
 
       // Secure same-origin message listener for parent popup control (tab + language sync)
-      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'agif', 'pf', 'matrix', 'suffix'];
+      const ALLOWED_TABS = ['da', 'datable', 'fixation', 'pension', 'agif', 'pf', 'matrix', 'suffix', 'agniveer', 'whatsnew8cpc', 'stayfit'];
       window.addEventListener('message', function (e) {
         if (e.origin !== window.location.origin || !e.data || e.data.type !== 'arthaniti-calc') return;
         if (e.data.tab && ALLOWED_TABS.includes(e.data.tab) && typeof window.switchTab === 'function') {
@@ -3699,7 +3699,7 @@
 
       // Handle direct #agif or #pf URL hash on initial load
       const initHash = (window.location.hash || '').replace('#', '').split('?')[0];
-      if (initHash === 'agif' || initHash === 'pf') {
+      if (['agif', 'pf', 'agniveer', 'whatsnew8cpc', 'stayfit'].includes(initHash)) {
         setTimeout(() => {
           if (typeof window.switchTab === 'function') window.switchTab(initHash);
         }, 40);
