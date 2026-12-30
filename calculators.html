@@ -1493,7 +1493,8 @@
       border-color: #DC2626 !important;
       border-left-color: #DC2626 !important;
     }
-    .fit-caution-blink .fit-blink-head {
+    .fit-caution-blink .fit-blink-head,
+    .fit-var-blink {
       animation: fitRedBlink 1.1s ease-in-out infinite;
       font-weight: 900;
     }
@@ -2510,24 +2511,28 @@
                 <div class="pol-body">Biochemical parameters like blood sugar fasting and postprandial and lipid profile. Other investigations like thyroid profile may be carried out if necessary.</div>
               </details>
               <div style="font-size:10px; color:#334155; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:6px; padding:6px 8px; line-height:1.38;">
-                <strong>(b) Muscle Mass / Thick Bones Check:</strong> If overweight is due to increased muscle mass/thick bones — i.e., waist–hip ratio 0.9 or less, BMI less than 25, triceps skin fold 15 mm or less, sub scapular skin fold 20 mm or less, and no metabolic/ECG abnormality — the officer will be considered fit in P1 irrespective of percentage of overweight.
+                <strong>Muscle Mass / Thick Bones Check:</strong> If overweight is due to increased muscle mass/thick bones — i.e., waist–hip ratio 0.9 or less, BMI less than 25, triceps skin fold 15 mm or less, sub scapular skin fold 20 mm or less, and no metabolic/ECG abnormality — the officer will be considered fit in P1 irrespective of percentage of overweight.
               </div>
             </div>
           </div>
 
-          <!-- RIGHT COLUMN (Shown alongside IBW when user clicks Table button) -->
+          <!-- RIGHT COLUMN (Shown alongside IBW when user clicks Table button — single Appendix for selected gender) -->
           <div class="fit-tables-panel" id="fitTablesPanel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <strong style="font-size:11.5px; color:#162A45;">Appendix C &amp; D Reference Tables (kg)</strong>
+              <strong style="font-size:11.5px; color:#162A45;" id="fitPanelTitle">Appendix C Reference Table (kg)</strong>
               <button type="button" class="upi-reveal-close" onclick="toggleFitTables()">✕ Hide</button>
             </div>
-            <div style="font-size:10px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">Appendix C (Male) to Para 12 of AO 9/2011/DGMS</div>
-            <div class="pf-sched-wrap" style="max-height:240px; margin-bottom:10px;">
-              <table class="pf-sched-tbl" id="tblMaleIbw" style="min-width:440px;"></table>
+            <div id="fitMaleTableWrap">
+              <div style="font-size:10px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">Appendix C (Male) to Para 12 of AO 9/2011/DGMS</div>
+              <div class="pf-sched-wrap" style="max-height:320px;">
+                <table class="pf-sched-tbl" id="tblMaleIbw" style="min-width:440px;"></table>
+              </div>
             </div>
-            <div style="font-size:10px; font-weight:800; color:#9F1239; margin-bottom:4px;">Appendix D (Female) to Para 12 of AO 9/2011/DGMS</div>
-            <div class="pf-sched-wrap" style="max-height:220px;">
-              <table class="pf-sched-tbl" id="tblFemaleIbw" style="min-width:400px;"></table>
+            <div id="fitFemaleTableWrap" style="display:none;">
+              <div style="font-size:10px; font-weight:800; color:#9F1239; margin-bottom:4px;">Appendix D (Female) to Para 12 of AO 9/2011/DGMS</div>
+              <div class="pf-sched-wrap" style="max-height:320px;">
+                <table class="pf-sched-tbl" id="tblFemaleIbw" style="min-width:400px;"></table>
+              </div>
             </div>
           </div>
         </div>
@@ -4892,7 +4897,16 @@
         const pctDiff = ((wt - ibw) / ibw) * 100;
         const bmi = wt / Math.pow(h / 100, 2);
         const bmiCat = bmi < 18.5 ? 'Underweight' : (bmi <= 25 ? 'Normal (20–25)' : (bmi > 27 ? 'Obese (>27)' : 'Overweight'));
-        const isObese = (pctDiff > 20) || (bmi > 27);
+        const isOver10 = pctDiff > 10;
+
+        const panelTitle = document.getElementById('fitPanelTitle');
+        const maleWrap = document.getElementById('fitMaleTableWrap');
+        const femaleWrap = document.getElementById('fitFemaleTableWrap');
+        if (panelTitle) {
+          panelTitle.textContent = isFemale ? 'Appendix D Reference Table (kg)' : 'Appendix C Reference Table (kg)';
+        }
+        if (maleWrap) maleWrap.style.display = isFemale ? 'none' : 'block';
+        if (femaleWrap) femaleWrap.style.display = isFemale ? 'block' : 'none';
 
         const ibwValEl = document.getElementById('fitIbwVal');
         const ibwNoteEl = document.getElementById('fitIbwNote');
@@ -4911,8 +4925,9 @@
 
         if (varValEl && varSubEl) {
           if (pctDiff > 0) {
-            varValEl.innerHTML = `<span style="color:#DC2626;">+${pctDiff.toFixed(1)}%</span>`;
-            varSubEl.textContent = pctDiff > 10 ? 'Overweight' : 'Within +10%';
+            const blinkCls = isOver10 ? ' class="fit-var-blink"' : '';
+            varValEl.innerHTML = `<span${blinkCls} style="color:#DC2626;">+${pctDiff.toFixed(1)}%</span>`;
+            varSubEl.textContent = isOver10 ? 'Overweight' : 'Within +10%';
           } else if (pctDiff < 0) {
             varValEl.innerHTML = `<span style="color:#D97706;">${pctDiff.toFixed(1)}%</span>`;
             varSubEl.textContent = pctDiff < -10 ? 'Underweight' : 'Within −10%';
@@ -4923,8 +4938,8 @@
         }
 
         if (cBox) {
-          if (pctDiff > 10) {
-            cBox.className = isObese ? 'policy-box fit-caution-blink' : 'policy-box';
+          if (isOver10) {
+            cBox.className = 'policy-box fit-caution-blink';
             const invNote = pctDiff > 20
               ? '<br /><strong>Overweight &gt;20% of IBW:</strong> Investigations to carry out (BMI, Waist–Hip Ratio, Skin Fold Thickness, Body Fat %, Biochemical/Lipid/Thyroid profile, ECG).'
               : '';
