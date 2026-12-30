@@ -2321,44 +2321,87 @@
       </div>
     </section>
 
-    <!-- TAB 11: STAY FIT <KNOW YOUR WEIGHT> -->
+    <!-- TAB 11: KNOW YOUR WEIGHT <STAY FIT> (AO 9/2011/DGMS) -->
     <section class="hub-pane" id="pane-stayfit">
       <div class="calc-card">
         <div class="sfx-head-row">
           <div class="calc-head" style="margin-bottom:0;" data-i18n="fit.head">⚖️ Know Your Weight &lt;Stay Fit&gt;</div>
-          <span class="yt-prompt-pill" style="background:#ECFDF5; color:#065F46; border-color:#10B981;" data-i18n="fit.tag">Defence Ref + BMI</span>
+          <span class="yt-prompt-pill" style="background:#ECFDF5; color:#065F46; border-color:#10B981;">AO 9/2011/DGMS • IBW + BMI</span>
         </div>
         <div class="da-layout">
           <div>
             <div class="field">
               <label for="fitSex" data-i18n="fit.lblSex">Sex / Chart Reference</label>
               <select id="fitSex" onchange="calcStayFit()">
-                <option value="male" selected>Male (Defence Height-Age Reference Table)</option>
-                <option value="female">Female (Defence Height-Age Reference Table)</option>
+                <option value="male" selected>Male (App C to Para 12, AO 9/2011/DGMS)</option>
+                <option value="female">Female (App D to Para 12, AO 9/2011/DGMS)</option>
               </select>
             </div>
             <div class="two-col">
               <div class="field">
                 <label for="fitHeight" data-i18n="fit.lblHeight">Height (cm)</label>
-                <input type="number" id="fitHeight" value="170" min="145" max="210" step="1" oninput="calcStayFit()" />
+                <input type="number" id="fitHeight" value="170" min="145" max="210" step="0.5" oninput="calcStayFit()" />
               </div>
               <div class="field">
                 <label for="fitAge" data-i18n="fit.lblAge">Age (Years)</label>
-                <input type="number" id="fitAge" value="25" min="17" max="65" step="1" oninput="calcStayFit()" />
+                <input type="number" id="fitAge" value="25" min="15" max="70" step="1" oninput="calcStayFit()" />
               </div>
             </div>
             <div class="field">
               <label for="fitWeight" data-i18n="fit.lblWeight">Current Weight (kg)</label>
-              <input type="number" id="fitWeight" value="66.5" min="30" max="180" step="0.5" oninput="calcStayFit()" />
+              <input type="number" id="fitWeight" value="66.5" min="25" max="180" step="0.5" oninput="calcStayFit()" />
             </div>
             <button class="btn-primary" onclick="calcStayFit()" data-i18n="fit.btnCalc">Check Weight &amp; BMI</button>
           </div>
           <div>
             <div class="fit-verdict" id="fitRes"></div>
-            <div class="policy-box">
-              <strong>⚠️ Caution Note:</strong> If weight exceeds <strong>+20%</strong> above the authorised standard, verify <strong>Compulsory Medical Category (Obese)</strong> and discharge/retention implications with the Medical Board / Record Office. <em>Policy quote:</em> Will be provided in 1–2 days once attached.
+            <div class="policy-box" id="fitCautionBox"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <div style="font-size:11.5px; font-weight:800; color:#162A45; margin-bottom:6px;">Side-by-Side IBW Reference Tables (Odd Heights = Average of Adjacent Rows)</div>
+          <div class="da-layout">
+            <div>
+              <div style="font-size:10.5px; font-weight:800; color:#1E3A8A; margin-bottom:4px;">Appendix C (Male) to Para 12 of AO 9/2011/DGMS (kg)</div>
+              <div class="pf-sched-wrap" style="max-height:220px;">
+                <table class="pf-sched-tbl" id="tblMaleIbw" style="min-width:460px;"></table>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:10.5px; font-weight:800; color:#9F1239; margin-bottom:4px;">Appendix D (Female) to Para 12 of AO 9/2011/DGMS (kg)</div>
+              <div class="pf-sched-wrap" style="max-height:220px;">
+                <table class="pf-sched-tbl" id="tblFemaleIbw" style="min-width:420px;"></table>
+              </div>
             </div>
           </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; flex-direction:column; gap:6px;">
+          <details class="pol-item pol-navy">
+            <summary>BMI Formula &amp; Reference Range</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
+          <details class="pol-item">
+            <summary>Waist–Hip Ratio</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
+          <details class="pol-item pol-navy">
+            <summary>Skin Fold Thickness (Calipers)</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
+          <details class="pol-item">
+            <summary>Percentage of Body Fat</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
+          <details class="pol-item pol-navy">
+            <summary>Biochemical Parameters</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
+          <details class="pol-item">
+            <summary>ECG</summary>
+            <div class="pol-body">Heading index only — expand local policy notes for detailed evaluation.</div>
+          </details>
         </div>
       </div>
     </section>
@@ -4599,60 +4642,162 @@
           : `<strong>${esc(svc)} — 4-Yr Exit Summary:</strong> Cumulative in-hand ~₹11.72L + tax-free Seva Nidhi ~₹11.71L (incl. est. interest; no pension/gratuity; ₹48L cover).`;
       };
 
-      const DEF_WT_TABLE = {
-        160: { y20: 56.3, y30: 58.9 },
-        162: { y20: 57.7, y30: 60.4 },
-        165: { y20: 59.9, y30: 62.6 },
-        168: { y20: 62.1, y30: 64.9 },
-        170: { y20: 63.6, y30: 66.5 },
-        172: { y20: 65.1, y30: 68.0 },
-        175: { y20: 67.4, y30: 70.4 },
-        178: { y20: 69.7, y30: 72.9 },
-        180: { y20: 71.3, y30: 74.5 },
-        185: { y20: 75.3, y30: 78.7 }
+      // AO 9/2011/DGMS Appendix C (Male) & Appendix D (Female) IBW Tables + Odd-Height Interpolation
+      const MALE_COLS = [
+        { label: '15-17', min: 0, max: 17 },
+        { label: '18-22', min: 18, max: 22 },
+        { label: '23-27', min: 23, max: 27 },
+        { label: '28-32', min: 28, max: 32 },
+        { label: '33-37', min: 33, max: 37 },
+        { label: '38-42', min: 38, max: 42 },
+        { label: '43-47', min: 43, max: 47 },
+        { label: '48+',   min: 48, max: 999 }
+      ];
+      const MALE_IBW = {
+        156: [48, 49, 51, 52.5, 53.5, 54, 54.5, 55],
+        158: [49, 50, 52, 54, 55, 55.5, 56, 56.5],
+        160: [50, 51, 53, 55, 56, 56.5, 57, 57.5],
+        162: [51, 52.5, 54.5, 56, 57.5, 58, 58.5, 59],
+        164: [52.5, 53.5, 55.5, 57.5, 59, 59.5, 60, 60.5],
+        166: [53.5, 55, 57, 59, 60.5, 61, 61.5, 62],
+        168: [55, 56.5, 58.5, 60.5, 62, 63, 63.5, 64],
+        170: [56.5, 58, 60, 62, 64, 64.5, 65, 65.5],
+        172: [58, 60, 61.5, 63.5, 65.5, 66, 66.5, 67.5],
+        174: [59.5, 61, 63.5, 65.5, 67.5, 68, 68.5, 69],
+        176: [61, 62.5, 65, 67, 69, 69.5, 70, 71],
+        178: [62.5, 64, 66.5, 68.5, 70.5, 71.5, 72, 72.5],
+        180: [64, 65.5, 68, 70.5, 72.5, 73, 74, 74.5],
+        182: [66, 67.5, 69.5, 72, 74, 75, 75.5, 76.5],
+        184: [67, 70, 71.5, 74, 76, 76.5, 77.5, 78],
+        186: [69, 70.5, 73, 75.5, 78, 78.5, 79, 80],
+        188: [70.5, 72, 75, 77.6, 79.5, 80, 81, 82],
+        190: [72, 73.5, 76, 78.5, 80.5, 81, 82, 83]
       };
 
-      function lookupAuthWeight(h, age, sex) {
-        const keys = Object.keys(DEF_WT_TABLE).map(Number).sort((a, b) => a - b);
-        let bestH = keys[0];
-        let bestDiff = Math.abs(h - bestH);
-        keys.forEach(k => {
-          const d = Math.abs(h - k);
-          if (d < bestDiff) { bestDiff = d; bestH = k; }
-        });
-        const row = DEF_WT_TABLE[bestH];
-        let base = age <= 20 ? row.y20 : row.y30;
-        if (sex === 'female') base = +(base * 0.96).toFixed(1);
-        return { refH: bestH, authWt: base };
+      const FEMALE_COLS = [
+        { label: '20', min: 0, max: 22 },
+        { label: '25', min: 23, max: 27 },
+        { label: '30', min: 28, max: 32 },
+        { label: '35', min: 33, max: 37 },
+        { label: '40', min: 38, max: 42 },
+        { label: '45', min: 43, max: 47 },
+        { label: '50', min: 48, max: 999 }
+      ];
+      const FEMALE_IBW = {
+        148: [38.5, 41.0, 42.5, 44.0, 45.0, 46.5, 47.0],
+        150: [40.5, 41.5, 43.5, 45.0, 46.0, 47.0, 48.0],
+        153: [42.0, 43.5, 45.5, 46.5, 48.0, 48.5, 49.5],
+        155: [43.0, 44.5, 46.0, 47.5, 49.0, 49.5, 50.0],
+        158: [45.0, 46.5, 48.0, 49.5, 50.5, 51.5, 52.0],
+        160: [46.0, 47.5, 49.0, 50.5, 51.5, 52.5, 53.0],
+        163: [47.5, 49.0, 51.0, 52.0, 52.0, 54.0, 55.0],
+        165: [49.0, 50.5, 52.5, 54.0, 55.5, 56.0, 57.5],
+        168: [50.0, 52.0, 54.0, 55.5, 57.0, 58.0, 59.0]
+      };
+
+      function pickColIndex(cols, age) {
+        const idx = cols.findIndex(c => age >= c.min && age <= c.max);
+        return idx >= 0 ? idx : (cols.length - 1);
+      }
+
+      function lookupIbw(table, cols, h, age) {
+        const heights = Object.keys(table).map(Number).sort((a, b) => a - b);
+        const colIdx = pickColIndex(cols, age);
+        const colLbl = cols[colIdx].label;
+
+        if (table[h]) {
+          return { ibw: table[h][colIdx], note: `Exact chart height ${h} cm (${colLbl} yrs)`, colIdx };
+        }
+        let lo = null, hi = null;
+        for (let i = 0; i < heights.length; i++) {
+          if (heights[i] < h) lo = heights[i];
+          if (heights[i] > h && hi === null) { hi = heights[i]; break; }
+        }
+        if (lo !== null && hi !== null) {
+          const avg = +((table[lo][colIdx] + table[hi][colIdx]) / 2).toFixed(2);
+          return { ibw: avg, note: `Avg of ${lo} cm & ${hi} cm (${colLbl} yrs)`, colIdx };
+        }
+        const nearest = lo !== null ? lo : heights[0];
+        return { ibw: table[nearest][colIdx], note: `Nearest chart height ${nearest} cm (${colLbl} yrs)`, colIdx };
+      }
+
+      function renderReferenceTables(activeSex, activeH, activeColIdx) {
+        function buildHtml(table, cols, isActiveSex) {
+          const heights = Object.keys(table).map(Number).sort((a, b) => a - b);
+          let html = '<thead><tr><th>Ht (cm)</th>' + cols.map(c => `<th>${c.label}</th>`).join('') + '</tr></thead><tbody>';
+          heights.forEach(ht => {
+            html += `<tr><td>${ht}</td>`;
+            table[ht].forEach((val, ci) => {
+              const hi = isActiveSex && ht === Math.round(activeH) && ci === activeColIdx;
+              const style = hi ? ' style="background:#FEF3C7; color:#0F1E33; font-weight:900;"' : '';
+              html += `<td${style}>${val}</td>`;
+            });
+            html += '</tr>';
+          });
+          return html + '</tbody>';
+        }
+        const mTbl = document.getElementById('tblMaleIbw');
+        const fTbl = document.getElementById('tblFemaleIbw');
+        if (mTbl) mTbl.innerHTML = buildHtml(MALE_IBW, MALE_COLS, activeSex === 'male');
+        if (fTbl) fTbl.innerHTML = buildHtml(FEMALE_IBW, FEMALE_COLS, activeSex === 'female');
       }
 
       window.calcStayFit = function () {
         const sex = document.getElementById('fitSex')?.value || 'male';
         const h = Math.max(120, Number(document.getElementById('fitHeight')?.value) || 170);
-        const age = Math.max(17, Number(document.getElementById('fitAge')?.value) || 25);
+        const age = Math.max(15, Number(document.getElementById('fitAge')?.value) || 25);
         const wt = Math.max(25, Number(document.getElementById('fitWeight')?.value) || 66.5);
         const res = document.getElementById('fitRes');
+        const cBox = document.getElementById('fitCautionBox');
         if (!res) return;
 
-        const { refH, authWt } = lookupAuthWeight(h, age, sex);
-        const low10 = (authWt * 0.9).toFixed(1);
-        const high10 = (authWt * 1.1).toFixed(1);
-        const pctDiff = ((wt - authWt) / authWt) * 100;
+        const isFemale = sex === 'female';
+        const lookup = lookupIbw(isFemale ? FEMALE_IBW : MALE_IBW, isFemale ? FEMALE_COLS : MALE_COLS, h, age);
+        const ibw = lookup.ibw;
+        const pctDiff = ((wt - ibw) / ibw) * 100;
         const bmi = wt / Math.pow(h / 100, 2);
-        const bmiLbl = bmi < 18.5 ? 'Underweight' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Overweight' : 'Obese'));
+        const bmiCat = bmi < 18.5 ? 'Underweight' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Overweight' : 'Obese'));
 
+        let diffBadge = '';
         let cls = 'ok';
-        let status = 'Within ±10% relaxation band';
-        if (pctDiff > 20) {
-          cls = 'crit';
-          status = `Exceeds +20% (${pctDiff.toFixed(1)}%) — Compulsory Medical Category (Obese) / Discharge review`;
-        } else if (pctDiff > 10 || pctDiff < -10) {
+        if (pctDiff > 10) {
+          diffBadge = `<span style="color:#DC2626; font-weight:900;">+${pctDiff.toFixed(1)}% Overweight</span>`;
+          cls = pctDiff > 20 ? 'crit' : 'warn';
+        } else if (pctDiff < -10) {
+          diffBadge = `<span style="color:#D97706; font-weight:900;">${pctDiff.toFixed(1)}% Underweight</span>`;
           cls = 'warn';
-          status = `Outside ±10% relaxation (${pctDiff >= 0 ? '+' : ''}${pctDiff.toFixed(1)}%)`;
+        } else if (pctDiff > 0) {
+          diffBadge = `<span style="color:#DC2626; font-weight:800;">+${pctDiff.toFixed(1)}% vs IBW</span> (within ±10%)`;
+        } else if (pctDiff < 0) {
+          diffBadge = `<span style="color:#D97706; font-weight:800;">${pctDiff.toFixed(1)}% vs IBW</span> (within ±10%)`;
+        } else {
+          diffBadge = `<span style="color:#065F46; font-weight:800;">0.0% vs IBW</span>`;
         }
 
         res.className = 'fit-verdict ' + cls;
-        res.innerHTML = `<strong>${esc(status)}</strong><br />Auth Ref (nearest ${refH} cm): <strong>${authWt} kg</strong> • ±10% Band: <strong>${low10}–${high10} kg</strong><br />BMI: <strong>${bmi.toFixed(1)}</strong> (${bmiLbl}) • Caution: Policy quote pending (1–2 days).`;
+        res.innerHTML =
+          `IBW: <strong>${ibw} kg</strong> (${esc(lookup.note)})<br />` +
+          `Variance: ${diffBadge} • Acceptable Band: <strong>${(ibw * 0.9).toFixed(1)}–${(ibw * 1.1).toFixed(1)} kg</strong><br />` +
+          `BMI: <strong>${bmi.toFixed(1)} kg/m²</strong> (${bmiCat})`;
+
+        if (cBox) {
+          if (pctDiff > 10) {
+            const invNote = pctDiff > 20
+              ? '<br /><strong style="color:#991B1B;">Overweight &gt;20% of IBW:</strong> Investigations to carry out (BMI, Waist–Hip Ratio, Skin Fold Thickness, Body Fat %, Biochemical/Lipid/Thyroid profile, ECG).'
+              : '';
+            cBox.innerHTML =
+              `<strong>Caution (Disposal) — Ref: Para 63 of AO 9/2011/DGMS:</strong><br />` +
+              `• <strong>&lt; 12 weeks:</strong> Warning to lose weight within 12 weeks.<br />` +
+              `• <strong>12 weeks – 6 months:</strong> Low Medical Class P2 (T-24).<br />` +
+              `• <strong>6 months – 3 years:</strong> Low Medical Class P2.<br />` +
+              `• <strong>P2 for 3 years:</strong> Low Medical Class P3.${invNote}`;
+          } else {
+            cBox.innerHTML =
+              `<strong>Ref: Para 12 &amp; 63 of AO 9/2011/DGMS</strong> — ±10% variation around IBW is acceptable. If overweight exceeds <strong>10%</strong>, Para 63 disposal &amp; <strong>&gt;20%</strong> investigation guidance will appear here.`;
+          }
+        }
+
+        renderReferenceTables(sex, h, lookup.colIdx);
       };
 
       renderPmrSummary();

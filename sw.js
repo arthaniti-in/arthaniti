@@ -5,7 +5,7 @@
  * - Strictly same-origin GET caching only; external links (Drive, Forms, YouTube, UPI) bypass SW.
  */
 
-const CACHE_NAME = 'arthaniti-cache-v15';
+const CACHE_NAME = 'arthaniti-cache-v16';
 
 const CORE_ASSETS = [
   './',
