@@ -21,21 +21,21 @@
   "marketEquities": [
     {
       "name": "NIFTY 50",
-      "value": "25,310",
-      "change": "+0.9%",
-      "up": true
+      "value": "25,276",
+      "change": "-0.1%",
+      "up": false
     },
     {
       "name": "SENSEX",
-      "value": "82,115",
-      "change": "+0.7%",
-      "up": true
+      "value": "82,229",
+      "change": "-0.0%",
+      "up": false
     }
   ],
   "marketCommodities": [
     {
       "name": "USD/INR",
-      "value": "₹93.46",
+      "value": "₹93.56",
       "up": false
     }
   ],
@@ -48,9 +48,9 @@
       "boughtDate": "24 Dec 26",
       "soldPrice": "--",
       "soldDate": "",
-      "cmp": "₹32.78",
-      "profit": "-5.3%",
-      "pe": "13.7",
+      "cmp": "₹33.3",
+      "profit": "-3.8%",
+      "pe": "13.9",
       "roce": "14.5%",
       "qlyResult": "PAT +87.9%"
     },
@@ -62,8 +62,8 @@
       "boughtDate": "24 Dec 26",
       "soldPrice": "--",
       "soldDate": "",
-      "cmp": "₹93.53",
-      "profit": "-2.6%",
+      "cmp": "₹93.4",
+      "profit": "-2.7%",
       "pe": "6.7",
       "roce": "10.0%",
       "qlyResult": "PAT -2.4%"
@@ -76,7 +76,7 @@
       "boughtDate": "28 Nov 25",
       "soldPrice": "₹1,773.4",
       "soldDate": "27 Nov 26",
-      "cmp": "₹1,827.8",
+      "cmp": "₹1,827.6",
       "profit": "+26.1%",
       "pe": "78.1",
       "roce": "15.4%",
@@ -118,307 +118,307 @@
       "mrp": "₹499"
     }
   ],
-  "personalLogUpdated": "31 Dec 2026, 04:58 PM IST",
+  "personalLogUpdated": "01 Jan 2027, 04:57 PM IST",
   "nifty50Ticker": [
     {
       "sym": "RELIANCE",
       "price": "₹1,231",
-      "chg": "+0.8%",
-      "up": true
+      "chg": "-0.0%",
+      "up": false
     },
     {
       "sym": "TCS",
-      "price": "₹2,519",
-      "chg": "+3.6%",
-      "up": true
+      "price": "₹2,506",
+      "chg": "-0.5%",
+      "up": false
     },
     {
       "sym": "HDFCBANK",
-      "price": "₹847.9",
-      "chg": "+1.9%",
-      "up": true
+      "price": "₹842.5",
+      "chg": "-0.6%",
+      "up": false
     },
     {
       "sym": "ICICIBANK",
-      "price": "₹1,624",
-      "chg": "+0.7%",
-      "up": true
-    },
-    {
-      "sym": "BHARTIARTL",
-      "price": "₹1,962",
-      "chg": "+0.3%",
-      "up": true
-    },
-    {
-      "sym": "INFY",
-      "price": "₹1,086",
-      "chg": "-0.1%",
-      "up": false
-    },
-    {
-      "sym": "SBIN",
-      "price": "₹1,083",
-      "chg": "+1.1%",
-      "up": true
-    },
-    {
-      "sym": "LT",
-      "price": "₹4,200",
-      "chg": "+0.3%",
-      "up": true
-    },
-    {
-      "sym": "ITC",
-      "price": "₹296.3",
-      "chg": "+1.1%",
-      "up": true
-    },
-    {
-      "sym": "HINDUNILVR",
-      "price": "₹2,122",
-      "chg": "+0.9%",
-      "up": true
-    },
-    {
-      "sym": "BAJFINANCE",
-      "price": "₹1,104",
-      "chg": "-1.0%",
-      "up": false
-    },
-    {
-      "sym": "HCLTECH",
-      "price": "₹1,434",
-      "chg": "+2.7%",
-      "up": true
-    },
-    {
-      "sym": "SUNPHARMA",
-      "price": "₹2,136",
-      "chg": "-3.2%",
-      "up": false
-    },
-    {
-      "sym": "M&M",
-      "price": "₹3,480",
-      "chg": "+2.3%",
-      "up": true
-    },
-    {
-      "sym": "KOTAKBANK",
-      "price": "₹521.7",
-      "chg": "+3.0%",
-      "up": true
-    },
-    {
-      "sym": "MARUTI",
-      "price": "₹12,878",
-      "chg": "+0.6%",
-      "up": true
-    },
-    {
-      "sym": "AXISBANK",
-      "price": "₹1,402",
-      "chg": "+0.4%",
-      "up": true
-    },
-    {
-      "sym": "ULTRACEMCO",
-      "price": "₹11,590",
-      "chg": "-3.4%",
-      "up": false
-    },
-    {
-      "sym": "NTPC",
-      "price": "₹316.0",
-      "chg": "+1.2%",
-      "up": true
-    },
-    {
-      "sym": "TITAN",
-      "price": "₹4,721",
-      "chg": "-1.5%",
-      "up": false
-    },
-    {
-      "sym": "ONGC",
-      "price": "₹217.3",
-      "chg": "-1.0%",
-      "up": false
-    },
-    {
-      "sym": "ADANIPORTS",
-      "price": "₹1,858",
-      "chg": "+1.2%",
-      "up": true
-    },
-    {
-      "sym": "BEL",
-      "price": "₹406.3",
-      "chg": "+1.3%",
-      "up": true
-    },
-    {
-      "sym": "COALINDIA",
-      "price": "₹387.0",
-      "chg": "+0.5%",
-      "up": true
-    },
-    {
-      "sym": "POWERGRID",
-      "price": "₹272.9",
-      "chg": "-0.3%",
-      "up": false
-    },
-    {
-      "sym": "BAJAJFINSV",
-      "price": "₹1,823",
+      "price": "₹1,627",
       "chg": "+0.2%",
       "up": true
     },
     {
-      "sym": "JSWSTEEL",
-      "price": "₹1,307",
-      "chg": "+1.6%",
+      "sym": "BHARTIARTL",
+      "price": "₹1,963",
+      "chg": "+0.1%",
       "up": true
+    },
+    {
+      "sym": "INFY",
+      "price": "₹1,074",
+      "chg": "-1.1%",
+      "up": false
+    },
+    {
+      "sym": "SBIN",
+      "price": "₹1,070",
+      "chg": "-1.2%",
+      "up": false
+    },
+    {
+      "sym": "LT",
+      "price": "₹4,194",
+      "chg": "-0.2%",
+      "up": false
+    },
+    {
+      "sym": "ITC",
+      "price": "₹297.2",
+      "chg": "+0.3%",
+      "up": true
+    },
+    {
+      "sym": "HINDUNILVR",
+      "price": "₹2,135",
+      "chg": "+0.6%",
+      "up": true
+    },
+    {
+      "sym": "BAJFINANCE",
+      "price": "₹1,102",
+      "chg": "-0.2%",
+      "up": false
+    },
+    {
+      "sym": "HCLTECH",
+      "price": "₹1,418",
+      "chg": "-1.2%",
+      "up": false
+    },
+    {
+      "sym": "SUNPHARMA",
+      "price": "₹2,139",
+      "chg": "+0.1%",
+      "up": true
+    },
+    {
+      "sym": "M&M",
+      "price": "₹3,467",
+      "chg": "-0.4%",
+      "up": false
+    },
+    {
+      "sym": "KOTAKBANK",
+      "price": "₹519.1",
+      "chg": "-0.5%",
+      "up": false
+    },
+    {
+      "sym": "MARUTI",
+      "price": "₹13,000",
+      "chg": "+0.9%",
+      "up": true
+    },
+    {
+      "sym": "AXISBANK",
+      "price": "₹1,423",
+      "chg": "+1.5%",
+      "up": true
+    },
+    {
+      "sym": "ULTRACEMCO",
+      "price": "₹11,529",
+      "chg": "-0.5%",
+      "up": false
+    },
+    {
+      "sym": "NTPC",
+      "price": "₹315.9",
+      "chg": "-0.0%",
+      "up": false
+    },
+    {
+      "sym": "TITAN",
+      "price": "₹4,750",
+      "chg": "+0.6%",
+      "up": true
+    },
+    {
+      "sym": "ONGC",
+      "price": "₹216.6",
+      "chg": "-0.3%",
+      "up": false
+    },
+    {
+      "sym": "ADANIPORTS",
+      "price": "₹1,818",
+      "chg": "-2.2%",
+      "up": false
+    },
+    {
+      "sym": "BEL",
+      "price": "₹404.8",
+      "chg": "-0.4%",
+      "up": false
+    },
+    {
+      "sym": "COALINDIA",
+      "price": "₹390.0",
+      "chg": "+0.8%",
+      "up": true
+    },
+    {
+      "sym": "POWERGRID",
+      "price": "₹272.2",
+      "chg": "-0.2%",
+      "up": false
+    },
+    {
+      "sym": "BAJAJFINSV",
+      "price": "₹1,805",
+      "chg": "-1.0%",
+      "up": false
+    },
+    {
+      "sym": "JSWSTEEL",
+      "price": "₹1,297",
+      "chg": "-0.8%",
+      "up": false
     },
     {
       "sym": "TATASTEEL",
-      "price": "₹156.8",
-      "chg": "+1.1%",
-      "up": true
+      "price": "₹155.2",
+      "chg": "-1.0%",
+      "up": false
     },
     {
       "sym": "TRENT",
-      "price": "₹3,378",
-      "chg": "+2.1%",
+      "price": "₹3,423",
+      "chg": "+1.3%",
       "up": true
     },
     {
       "sym": "ASIANPAINT",
       "price": "₹2,451",
-      "chg": "+1.3%",
-      "up": true
+      "chg": "-0.0%",
+      "up": false
     },
     {
       "sym": "WIPRO",
-      "price": "₹185.3",
-      "chg": "-1.4%",
+      "price": "₹184.0",
+      "chg": "-0.7%",
       "up": false
     },
     {
       "sym": "NESTLEIND",
-      "price": "₹1,284",
-      "chg": "-0.5%",
-      "up": false
+      "price": "₹1,310",
+      "chg": "+2.0%",
+      "up": true
     },
     {
       "sym": "GRASIM",
-      "price": "₹3,120",
-      "chg": "-1.8%",
-      "up": false
+      "price": "₹3,132",
+      "chg": "+0.4%",
+      "up": true
     },
     {
       "sym": "TECHM",
-      "price": "₹918.0",
-      "chg": "+1.3%",
-      "up": true
+      "price": "₹914.5",
+      "chg": "-0.4%",
+      "up": false
     },
     {
       "sym": "HINDALCO",
-      "price": "₹909.0",
-      "chg": "+3.9%",
-      "up": true
-    },
-    {
-      "sym": "EICHERMOT",
-      "price": "₹8,486",
-      "chg": "+1.5%",
-      "up": true
-    },
-    {
-      "sym": "CIPLA",
-      "price": "₹1,508",
+      "price": "₹906.0",
       "chg": "-0.3%",
       "up": false
     },
     {
-      "sym": "DRREDDY",
-      "price": "₹1,315",
-      "chg": "-0.8%",
-      "up": false
-    },
-    {
-      "sym": "SBILIFE",
-      "price": "₹1,725",
-      "chg": "-0.4%",
-      "up": false
-    },
-    {
-      "sym": "HDFCLIFE",
-      "price": "₹581.8",
-      "chg": "+0.7%",
-      "up": true
-    },
-    {
-      "sym": "SHRIRAMFIN",
-      "price": "₹841.8",
-      "chg": "+2.9%",
-      "up": true
-    },
-    {
-      "sym": "BAJAJ-AUTO",
-      "price": "₹10,840",
+      "sym": "EICHERMOT",
+      "price": "₹8,846",
       "chg": "+4.2%",
       "up": true
     },
     {
+      "sym": "CIPLA",
+      "price": "₹1,482",
+      "chg": "-1.7%",
+      "up": false
+    },
+    {
+      "sym": "DRREDDY",
+      "price": "₹1,314",
+      "chg": "-0.1%",
+      "up": false
+    },
+    {
+      "sym": "SBILIFE",
+      "price": "₹1,678",
+      "chg": "-2.7%",
+      "up": false
+    },
+    {
+      "sym": "HDFCLIFE",
+      "price": "₹575.0",
+      "chg": "-1.2%",
+      "up": false
+    },
+    {
+      "sym": "SHRIRAMFIN",
+      "price": "₹845.0",
+      "chg": "+0.4%",
+      "up": true
+    },
+    {
+      "sym": "BAJAJ-AUTO",
+      "price": "₹10,845",
+      "chg": "+0.0%",
+      "up": true
+    },
+    {
       "sym": "ADANIENT",
-      "price": "₹2,248",
-      "chg": "-0.4%",
+      "price": "₹2,237",
+      "chg": "-0.5%",
       "up": false
     },
     {
       "sym": "TATACONSUM",
-      "price": "₹1,083",
-      "chg": "+2.4%",
+      "price": "₹1,088",
+      "chg": "+0.5%",
       "up": true
     },
     {
       "sym": "APOLLOHOSP",
-      "price": "₹9,618",
-      "chg": "+2.6%",
+      "price": "₹9,628",
+      "chg": "+0.1%",
       "up": true
     },
     {
       "sym": "INDUSINDBK",
-      "price": "₹1,008",
-      "chg": "-1.1%",
+      "price": "₹1,004",
+      "chg": "-0.4%",
       "up": false
     },
     {
       "sym": "JIOFIN",
-      "price": "₹199.9",
-      "chg": "+1.3%",
+      "price": "₹201.3",
+      "chg": "+0.7%",
       "up": true
     },
     {
       "sym": "ETERNAL",
-      "price": "₹417.0",
-      "chg": "+0.8%",
+      "price": "₹418.0",
+      "chg": "+0.2%",
       "up": true
     },
     {
       "sym": "MAXHEALTH",
-      "price": "₹1,116",
-      "chg": "+1.2%",
-      "up": true
+      "price": "₹1,100",
+      "chg": "-1.4%",
+      "up": false
     },
     {
       "sym": "INDIGO",
-      "price": "₹5,385",
-      "chg": "+0.4%",
-      "up": true
+      "price": "₹5,300",
+      "chg": "-1.6%",
+      "up": false
     }
   ]
 }
